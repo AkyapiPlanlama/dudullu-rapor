@@ -204,7 +204,7 @@ function ikGeometry(D) {
   return { P: new Float32Array(P), C: new Float32Array(C), T: new Float32Array(TT), seq, PH };
 }
 const IK_VS = `#version 300 es
-in vec3 aP; in float aC; in float aT; uniform mat4 uMVP; uniform int uSim; uniform float uTime; uniform vec3 uRig;
+in vec3 aP; in float aC; in float aT; uniform mat4 uMVP; uniform int uShow; uniform int uSim; uniform float uTime; uniform vec3 uRig;
 out vec3 vW; flat out int vC; out float vS;
 void main(){
   vec3 p = aP; vS = 1.0;
@@ -219,6 +219,9 @@ void main(){
     p.z += (1.0 - e) * 26.0;
   }
   vW = p; vC = int(aC + 0.5); gl_Position = uMVP * vec4(p, 1.0);
+  // gizli üçgenler (görünmeyecek kopyalar, kapalı katmanlar) ekrana hiç gönderilmez: sonuç aynı, iş azalır
+  int cat = vC / 4; int bit = (cat == 0 || cat == 6) ? 1 : (cat == 1 ? 4 : (cat == 4 ? 8 : 2));
+  if (vS < 0.0 || (cat != 5 && (uShow & bit) == 0)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
 }`;
 const IK_FS = `#version 300 es
 precision highp float; precision highp int; in vec3 vW; flat in int vC; in float vS; uniform int uPass; uniform int uShow; uniform int uGhost; uniform int uSim; uniform vec3 uEye; out vec4 o;
@@ -256,6 +259,10 @@ function ikCreate(canvas, D) {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
   const U = {}; ['uMVP', 'uPass', 'uShow', 'uGhost', 'uEye', 'uSim', 'uTime', 'uRig'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
   const g = ikGeometry(D); const nv = g.C.length;
+  // saydam geçişte yalnız arazi (kat. 4) çizilir; diğer her şey o geçişte zaten atılıyordu. Görüntü aynı, iş yarıya iner.
+  let a0 = -1, a1 = -1, cont = true;
+  for (let i = 0; i < nv; i++) { if (Math.floor((g.C[i] + 0.5) / 4) === 4) { if (a0 < 0) a0 = i; else if (i !== a1) cont = false; a1 = i + 1; } }
+  const TR = cont && a0 >= 0 ? [a0, a1 - a0] : null;
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, g.P, gl.STATIC_DRAW);
   let loc = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
@@ -280,7 +287,8 @@ function ikCreate(canvas, D) {
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.bindVertexArray(vao);
     gl.uniform1i(U.uPass, 0); gl.disable(gl.BLEND); gl.depthMask(true); gl.drawArrays(gl.TRIANGLES, 0, nv);
     gl.uniform1i(U.uPass, 1); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    gl.drawArrays(gl.TRIANGLES, 0, nv); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+    if (!V.ghost && !V.sim) { if (TR && (V.show & 8)) gl.drawArrays(gl.TRIANGLES, TR[0], TR[1]); else if (!TR) gl.drawArrays(gl.TRIANGLES, 0, nv); } else gl.drawArrays(gl.TRIANGLES, 0, nv);
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
   }
   // makinenin konumu: o an imal edilen elemanın yanında
   function rigPos() {
