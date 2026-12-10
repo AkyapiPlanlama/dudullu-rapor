@@ -355,7 +355,8 @@ function kvCreate(canvas, m, geo, zones) {
   const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (data, loc, size, type) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, false, 0, 0); };
-  buf(geo.P, 0, 3, gl.UNSIGNED_SHORT); buf(geo.Lv, 1, 1, gl.UNSIGNED_BYTE); buf(geo.Ty, 2, 1, gl.UNSIGNED_BYTE);
+  // ekran kartlarının doğrudan okuyabildiği biçim (Intel/ANGLE'da 16/8 bitlik 3'lü veriler her karede dönüştürülüyordu)
+  buf(Float32Array.from(geo.P), 0, 3, gl.FLOAT); buf(Float32Array.from(geo.Lv), 1, 1, gl.FLOAT); buf(Float32Array.from(geo.Ty), 2, 1, gl.FLOAT);
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.I, gl.STATIC_DRAW);
   gl.bindVertexArray(null);
   const znd = new Float32Array(64 * 2 * 4);
