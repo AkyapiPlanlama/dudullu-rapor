@@ -64,7 +64,7 @@ function acSend(e, done) {
   window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
 }
 // haftalık drone medyası: yayınlanan kalıcı liste (Claude günceller); sahibin yüklediği yeni dosyalar kendi tarayıcısında hemen görünür
-const SAHA_MEDIA = { photos: ['assets/576b311556e505ee0cbb435fd833d092.jpg', 'assets/6867e1fe62ae48e58f1b42e829383fb1.jpg', 'assets/01db6abfac93f9108d68c9d84985e53e.jpg', 'assets/e3c5e652b605fb0d52bb2f5d2697b58f.jpg'], video: '' };
+const SAHA_MEDIA = { photos: [], video: '' };
 const SAHA_KEY = 'saha_media_v1';
 // seçilen klasördeki fotoğraflar bu tarayıcıda (IndexedDB) saklanır
 function sahaDb() { return new Promise((res, rej) => { const q = indexedDB.open('saha_foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('p'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
