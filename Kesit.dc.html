@@ -179,6 +179,9 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+// sahadan bildirilen düzeltmeler (iş programının üstüne): bölge_kat -> 2 tamamlandı, 1 çalışma var, 0 başlanmadı
+const KV_FIX = { '17_1': 2, '18_1': 2, '19_1': 2, '20_1': 1, '18_3': 2, '16_6': 2, '16_7': 2, '8_0': 0 };
+function kvFix(st) { Object.keys(KV_FIX).forEach((k) => { if (KV_FIX[k]) st[k] = KV_FIX[k]; else delete st[k]; }); }
 function kvDecode(m) {
   const bin = atob(m.data);
   const u8 = new Uint8Array(bin.length);
@@ -671,11 +674,11 @@ const KV_EXT_C = [0,0,0,0,0,0,0,0,0,0];
 KV_EXT_C.forEach((a, L) => { if (!a) return; tot['2_' + L] = (tot['2_' + L] || 0) + a; tot[2] = (tot[2] || 0) + a; });
 this.area = area; this.tot = tot;
 let st = null;
-try { const r = window.localStorage.getItem('kesit3d_v5'); if (r) st = JSON.parse(r); } catch (e) {}
+try { const r = window.localStorage.getItem('kesit3d_v6'); if (r) st = JSON.parse(r); } catch (e) {}
 let plan = KV_PLAN;
 try { const pr = window.localStorage.getItem('kesit3d_plan'); if (pr) plan = JSON.parse(pr); } catch (e) {}
 this.plan = plan;
-try { const tag = plan.src + '|' + plan.date; if (window.localStorage.getItem('kesit3d_planApplied') !== tag) { if (!st) st = {}; this._applyPlan(st, plan); window.localStorage.setItem('kesit3d_planApplied', tag); window.localStorage.setItem('kesit3d_v5', JSON.stringify(st)); } } catch (e) { if (!st) st = {}; this._applyPlan(st, plan); }
+try { const tag = plan.src + '|' + plan.date; if (window.localStorage.getItem('kesit3d_planApplied6') !== tag) { if (!st) st = {}; this._applyPlan(st, plan); kvFix(st); window.localStorage.setItem('kesit3d_planApplied6', tag); window.localStorage.setItem('kesit3d_v6', JSON.stringify(st)); } } catch (e) { if (!st) st = {}; this._applyPlan(st, plan); kvFix(st); }
 if (!st) st = {};
 Object.keys(st).forEach((k) => { if (+k.split('_')[0] >= KV_ZN.zones.length) delete st[k]; });
 this.st = st;
@@ -694,7 +697,7 @@ this.setState({ ready: true });
 }).catch((e) => { this.setState({ err: 'Model Yüklenemedi' }); });
 }
 componentWillUnmount() { if (this.V) this.V.destroy(); }
-_save() { try { window.localStorage.setItem('kesit3d_v5', JSON.stringify(this.st)); } catch (e) {} }
+_save() { try { window.localStorage.setItem('kesit3d_v6', JSON.stringify(this.st)); } catch (e) {} }
 _applyPlan(st, plan) { Object.keys(plan.it || {}).forEach((k) => { const v = plan.it[k][1]; if (v) st[k] = v; else delete st[k]; }); }
 _late(all) { const p = this.plan; const out = {}; if (!p || !p.it || (this.hideLate && !all)) return out; Object.keys(p.it).forEach((k) => { const zz = KV_ZN.zones[+k.split('_')[0]]; if (!zz || zz.b === 1) return; const f = p.it[k][0]; if (f && f <= p.date && this.st[k] !== 2) out[k] = 3; }); return out; }
 _onFile(e) {
@@ -706,7 +709,7 @@ const rows = X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null });
 const plan = kvParsePlan(rows, KV_ZN.zones, file.name);
 if (!Object.keys(plan.it).length) throw new Error('Betonarme kalemleri bulunamadı');
 this.plan = plan; this._applyPlan(this.st, plan);
-try { window.localStorage.setItem('kesit3d_plan', JSON.stringify(plan)); window.localStorage.setItem('kesit3d_planApplied', plan.src + '|' + plan.date); } catch (er) {}
+try { window.localStorage.setItem('kesit3d_plan', JSON.stringify(plan)); window.localStorage.setItem('kesit3d_planApplied6', plan.src + '|' + plan.date); } catch (er) {}
 this._save(); this._sync(); this.setState({ planMsg: '' });
 }).catch((er) => this.setState({ planMsg: 'Okunamadı: ' + (er && er.message ? er.message : er) }));
 try { e.target.value = ''; } catch (er) {}
