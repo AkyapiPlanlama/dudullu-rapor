@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Altyüklenici Takip Raporu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">Altyüklenici Takip Raporu</h1>
+</div>
+</div>
+<div style="flex:1;min-height:560px;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="font-size:17px;font-weight:700;color:#1B2433">Kat Bazlı Kaba İnşaat İlerlemesi - Vedanta</div>
+<label title="Referans Çalışma" aria-label="Referans Çalışma" style="flex:0 0 auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ rfFg }};transition:color .25s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18"></path></svg><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ rfUp }}" style="display:none"></label>
+<span style="margin-left:auto;font-size:12px;font-weight:600;color:#5A6572">{{ src }}</span>
+</div>
+<div style="border-radius:14px;border:1px solid #D5DAE0;overflow-x:auto"><div style="min-width:1310px">
+<div style="display:grid;grid-template-columns:{{ cols }};background:#1F3B5C;color:#FFFFFF;font:700 10px Inter,Arial,sans-serif;line-height:1.25"><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);justify-content:flex-start;text-align:left;padding-left:10px">KAT</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);justify-content:flex-start;text-align:left;padding-left:10px">KABA İNŞAAT İŞLERİ İMALATLARI</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">KAT PURSANTAJI %</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">PLANLANAN BAŞLANGIÇ</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">PLANLANAN BİTİŞ</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">TOPLAM ADAM SAAT</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">BUGÜNE KADAR PLANLANAN AxS</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">BUGÜNE KADAR PLANLANAN % İLERLEME</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">BUGÜNE KADAR GERÇEKLEŞEN % İLERLEME</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">TOPLAM HARCANAN AxS</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">GERÇEKLEŞEN BAŞLANGIÇ</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">GERÇEKLEŞEN BİTİŞ</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">PURSANTAJA ETKİ EDEN İLERLEME</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">KRİTİK ANO</div><div style="padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;border-left:1px solid rgba(255,255,255,.12);">REVİZE BİTİŞ TARİHİ</div></div>
+<div style="display:grid;grid-template-columns:{{ cols }};background:#FF6A13;color:#FFFFFF;font:700 12px Inter,Arial,sans-serif"><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:left;padding-left:10px">{{ T.kat }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:left;padding-left:10px">{{ T.is }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.pur }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.ps }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.pe }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.ah }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.pax }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.pp }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.gp }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.hax }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.gs }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.ge }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.etki }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.ano }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;text-align:center;">{{ T.rev }}</div></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<div style="display:grid;grid-template-columns:{{ cols }};background:{{ r.bg }};border-top:{{ r.bt }};font:400 13px Inter,Arial,sans-serif;color:#1B2433;min-height:48px"><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:flex-start;padding-left:10px;font-weight:700;border-left:1px solid #EEF1F4">{{ r.kat }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:flex-start;padding-left:10px;border-left:1px solid #EEF1F4">{{ r.is }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.pur }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.ps }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.pe }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.ah }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.pax }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.pp }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.gp }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.hax }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.gs }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.ge }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.etki }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.ano }}</div><div style="padding:12px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;;border-left:1px solid #EEF1F4">{{ r.rev }}</div></div>
+</sc-for>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+// İlerleme Detay-2: referans çalışmadan Claude tarafından doldurulur (her satır: kat, imalat ve sayısal/tarih alanları)
+const IL2_FLOORS = ['TEMEL', '5.BODRUM KAT', '4.BODRUM KAT', '3.BODRUM KAT', '2.BODRUM KAT', '1.BODRUM KAT', 'ZEMİN KAT', '1.NORMAL KAT', '2.NORMAL KAT', 'ÇATI KATI'];
+const IL2_WORKS = ['KALIP/DEMİR/BETON İŞLERİ'];
+const IL2_DATA = {"src":"TD-Kaba Yapı Vedanta Takip Raporu-09.12.26.xlsx","rows":{"TEMEL|KALIP/DEMİR/BETON İŞLERİ":{"pur":9.263587794102536,"ah":6751.368,"pax":1125.7405714285715,"hax":998.64,"etki":1.370239233693461,"ps":"2026-11-05","pe":"2027-04-27","gs":"2026-11-12","ge":"2026-11-27","gp":14.791668888438608,"pp":19.54022988505747},"5.BODRUM KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":4.5284085071406555,"ah":8663.382000000001,"pax":374.4,"hax":0,"etki":0,"ps":"2026-12-01","pe":"2027-05-26","gp":0,"pp":4.519774011299435},"4.BODRUM KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":9.878762971334636,"ah":18099.244,"pax":2016.6890967741933,"hax":1489.1999999999998,"etki":0.8128214535873177,"ps":"2026-11-05","pe":"2027-06-16","gs":"2026-11-09","ge":"2026-11-26","gp":8.22796797479497,"pp":15.178571428571427},"3.BODRUM KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":2.9448782492551118,"ah":5633.901,"pax":835.3799999999998,"hax":192.72,"etki":0.10073605059734722,"ps":"2026-11-27","pe":"2027-07-02","gs":"2026-11-27","gp":3.4207203853954837,"pp":5.5045871559633035},"2.BODRUM KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":6.551166135826568,"ah":12333.157000000001,"pax":683.8552941176471,"hax":157.68,"etki":0.08375697125214032,"ps":"2026-11-27","pe":"2027-07-02","gs":"2026-11-27","gp":1.2785047656492168,"pp":5.5045871559633035},"1.BODRUM KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":0.9182677488955102,"ah":1756.7549999999997,"pax":0,"hax":0,"etki":0,"ps":"2026-12-31","pe":"2027-04-25","gp":0,"pp":0},"ZEMİN KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":4.854618308846194,"ah":9061.460000000001,"pax":1931.246,"hax":1752,"etki":0.9386226145785039,"ps":"2026-11-05","pe":"2027-05-05","gs":"2026-11-05","ge":"2026-12-03","gp":19.334632608873182,"pp":18.681318681318682},"1.NORMAL KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":1.4127196136854,"ah":2702.7,"pax":855.855,"hax":1296.48,"etki":0.6776788858366996,"ps":"2026-11-05","pe":"2027-05-28","gs":"2026-10-28","ge":"2026-11-07","gp":47.969807969807974,"pp":16.585365853658537},"2.NORMAL KAT|KALIP/DEMİR/BETON İŞLERİ":{"pur":9.596219048597556,"ah":16914.703999999998,"pax":8564.063,"hax":7183.2,"etki":4.075244868008684,"ps":"2026-11-05","pe":"2027-06-04","gs":"2026-10-07","ge":"2026-11-12","gp":42.46719304103696,"pp":16.037735849056602},"ÇATI KATI|KALIP/DEMİR/BETON İŞLERİ":{"pur":9.596219048597556,"ah":18358.703999999998,"pax":5156.180763157895,"hax":3539.04,"etki":1.8498802018785583,"ps":"2026-11-14","pe":"2027-06-26","gs":"2026-11-13","gp":19.277177735421848,"pp":11.11111111111111}}};
+const IL2_KEY = 'il2_referans_v3';
+function il2Xlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('Excel okuyucu yüklenemedi')); document.head.appendChild(sc); });
+}
+const il2Up = (v) => String(v === null || v === undefined ? '' : v).toLocaleUpperCase('tr-TR').replace(/\s+/g, ' ').trim();
+// kat adını 4D İlerleme katlarına eşle
+function il2Floor(t) {
+  const u = il2Up(t).replace(/\s/g, '');
+  if (!u) return null;
+  if (/MERD|^MK$/.test(u)) return 'MERDİVEN KATI';
+  if (/ÇATI|CATI|CATİ|^[ÇC]K$/.test(u)) return 'ÇATI KATI';
+  if (/ZEM[İI]N|^ZK$/.test(u)) return 'ZEMİN KAT';
+  if (/TEMEL|RADYE/.test(u)) return 'TEMEL';
+  let m = u.match(/([1-5])\.?(B|BODRUM|BK)/); if (m) return m[1] + '.BODRUM KAT';
+  m = u.match(/([1-2])\.?(N|NORMAL|NK)/); if (m) return m[1] + '.NORMAL KAT';
+  return null;
+}
+// başlık satırını bul, kolonları başlık adlarına göre eşle
+const IL2_COLS = [
+  ['etki', /ETK[İI]/], ['ano', /ANO|KR[İI]T[İI]K/], ['rev', /REV[İI]ZE/],
+  ['hax', /HARCANAN/], ['pax', /PLANLANAN.*(AXS|A ?X ?S|ADAM)|BUG[ÜU]NE.*PLANLANAN/],
+  ['gs', /GER[ÇC]EKLE[ŞS]EN.*BA[ŞS]/], ['ge', /GER[ÇC]EKLE[ŞS]EN.*B[İI]T/],
+  ['pp', /PLANLANAN.*(%|[İI]LERLEME)/], ['gp', /GER[ÇC]EKLE[ŞS]EN.*(%|[İI]LERLEME)|^[İI]LERLEME|GER[ÇC]EKLE[ŞS]EN ?%/], ['ps', /PLAN.*BA[ŞS]/], ['pe', /PLAN.*B[İI]T/],
+  ['pur', /PURSANTAJ|A[ĞG]IRLIK/], ['ah', /ADAM ?SAAT|A\/S|AXS/], ['kat', /^KAT|KAT ADI|KATLAR/]
+];
+function il2Parse(rows, src) {
+  let hr = -1, map = null;
+  for (let r = 0; r < Math.min(rows.length, 40) && hr < 0; r++) {
+    const row = rows[r] || []; const m = {}; let n = 0;
+    row.forEach((v, c) => { const u = il2Up(v); if (!u) return; const hit = IL2_COLS.find((x) => !(x[0] in m) && x[1].test(u)); if (hit) { m[hit[0]] = c; n++; } });
+    if (n >= 4 && ('pur' in m || 'gp' in m)) { hr = r; map = m; }
+  }
+  if (!map) throw new Error('Başlık satırı bulunamadı');
+  const out = {}; let fl = null;
+  for (let r = hr + 1; r < rows.length; r++) {
+    const row = rows[r] || [];
+    const cand = 'kat' in map ? row[map.kat] : null;
+    let f = il2Floor(cand); if (!f && !('kat' in map)) for (let c = 0; c < Math.min(row.length, 4) && !f; c++) f = il2Floor(row[c]);
+    if (f) fl = f; else if ('kat' in map && il2Up(cand)) { fl = null; continue; }
+    if (!fl) continue;
+    if (/TOPLAM/.test(il2Up(row.join(' ')))) continue;
+    const k = fl + '|KALIP/DEMİR/BETON İŞLERİ'; const o = out[k] || (out[k] = {});
+    const get = (key) => (key in map ? row[map[key]] : null);
+    const num = (v) => { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return v; const n = parseFloat(String(v).replace('%', '').replace(/\./g, '').replace(',', '.')); return isFinite(n) ? n : null; };
+    const day = (v) => { if (v instanceof Date) return v.getFullYear() < 1950 ? null : new Date(v.getTime() - v.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); if (typeof v === 'number') { if (v < 30000) return null; const d = new Date(Date.UTC(1899, 11, 30) + v * 864e5); return d.toISOString().slice(0, 10); } return v ? String(v) : null; };
+    ['pur', 'ah', 'pax', 'hax', 'etki'].forEach((x) => { const v = num(get(x)); if (v !== null) o[x] = (o[x] || 0) + v; });
+    const gp = num(get('gp')), pur = num(get('pur'));
+    if (gp !== null) { o._gw = (o._gw || 0) + gp * (pur || 1); o._w = (o._w || 0) + (pur || 1); }
+    const pp = num(get('pp')); if (pp !== null) { o._pw = (o._pw || 0) + pp * (pur || 1); o._pv = (o._pv || 0) + (pur || 1); }
+    const lo = (x) => { const v = day(get(x)); if (v && (!o[x] || v < o[x])) o[x] = v; }, hi = (x) => { const v = day(get(x)); if (v && (!o[x] || v > o[x])) o[x] = v; };
+    lo('ps'); hi('pe'); lo('gs'); hi('ge'); hi('rev');
+    const a = get('ano'); if (a !== null && a !== undefined && String(a).trim() && !/^(0|HAYIR|YOK|-)$/i.test(String(a).trim())) o.ano = String(a).trim();
+  }
+  const vals = Object.values(out);
+  const frac = (x) => vals.every((o) => o[x] === undefined || o[x] <= 1.0001);
+  const pf = frac('pur'), gf = vals.every((o) => !o._w || o._gw / o._w <= 1.0001), ef = frac('etki'), qf = vals.every((o) => !o._pv || o._pw / o._pv <= 1.0001);
+  vals.forEach((o) => { if (o._w) { o.gp = o._gw / o._w; if (gf) o.gp *= 100; } delete o._gw; delete o._w; if (o._pv) { o.pp = o._pw / o._pv; if (qf) o.pp *= 100; } delete o._pw; delete o._pv; if (pf && o.pur !== undefined) o.pur *= 100; if (ef && o.etki !== undefined) o.etki *= 100; });
+  if (!vals.length) throw new Error('Kat satırları bulunamadı');
+  return { src, rows: out };
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+_data() {
+  if (this._d === undefined) { this._d = null; try { const r = window.localStorage.getItem(IL2_KEY); if (r) this._d = JSON.parse(r); } catch (e) {} }
+  return this._d || IL2_DATA;
+}
+_rv0() {
+  const st = this.state || {}; const rf = st.rfSt || 0;
+  const num = (v) => { if (v === null || v === undefined || v === '') return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/%/g, '').replace(/\./g, '').replace(',', '.')); return isFinite(n) ? n : null; };
+  const f2 = (n) => n === null ? '' : n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f0 = (n) => n === null ? '' : Math.round(n).toLocaleString('tr-TR');
+  const pc = (n) => n === null ? '' : '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const dt = (v) => { if (!v) return null; const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/) || String(v).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/); if (!m) return null; return m[1].length === 4 ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(+(m[3].length === 2 ? '20' + m[3] : m[3]), +m[2] - 1, +m[1]); };
+  const fd = (d) => d ? String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear() : '';
+  const S = { pp: 0, pur: 0, ah: 0, pax: 0, hax: 0, etki: 0, ano: 0 }; let ps = null, pe = null, gs = null, ge = null, rv = null;
+  const mn = (a, b) => (!a ? b : (!b ? a : (b < a ? b : a))), mx = (a, b) => (!a ? b : (!b ? a : (b > a ? b : a)));
+  const rows = [];
+  IL2_FLOORS.forEach((fl, fi) => IL2_WORKS.forEach((w, wi) => {
+    const DATA = this._data(); const d = DATA.rows[fl + '|' + w] || {};
+    const pur = num(d.pur), gp = num(d.gp), pp = num(d.pp), ah = num(d.ah), pax = num(d.pax), hax = num(d.hax);
+    const etki = num(d.etki) !== null ? num(d.etki) : (pur !== null && gp !== null ? pur * gp / 100 : null);
+    const D = { ps: dt(d.ps), pe: dt(d.pe), gs: dt(d.gs), ge: dt(d.ge), rev: dt(d.rev) };
+    if (pur !== null) S.pur += pur; if (pp !== null && pur !== null) S.pp += pp * pur / 100; if (ah !== null) S.ah += ah; if (pax !== null) S.pax += pax; if (hax !== null) S.hax += hax; if (etki !== null) S.etki += etki; if (d.ano) S.ano++;
+    ps = mn(ps, D.ps); pe = mx(pe, D.pe); gs = mn(gs, D.gs); ge = mx(ge, D.ge); rv = mx(rv, D.rev);
+    rows.push({ kat: wi === 0 ? fl : '', is: w, pur: pc(pur), ps: fd(D.ps), pe: fd(D.pe), ah: f0(ah), pax: f0(pax), pp: pc(pp), gp: pc(gp), hax: f0(hax), gs: fd(D.gs), ge: fd(D.ge), etki: pc(etki), ano: d.ano ? String(d.ano) : '', rev: fd(D.rev),
+      bg: fi % 2 ? '#F6F8FA' : '#FFFFFF', bt: '1px solid #E3E7EB' });
+  }));
+  const T = { kat: 'TOPLAM', is: '', pur: S.pur ? pc(S.pur) : '', ps: fd(ps), pe: fd(pe), ah: S.ah ? f0(S.ah) : '', pax: S.pax ? f0(S.pax) : '', pp: S.ah && S.pax ? pc(S.pax / S.ah * 100) : '', gp: S.pur ? pc(S.etki / S.pur * 100) : '', hax: S.hax ? f0(S.hax) : '', gs: fd(gs), ge: fd(ge), etki: S.etki ? pc(S.etki) : '', ano: S.ano ? String(S.ano) : '', rev: fd(rv) };
+  return {
+    rows, T, src: st.rfMsg || '',
+    cols: 'minmax(96px,.9fr) minmax(150px,1.3fr) minmax(76px,.7fr) minmax(84px,.8fr) minmax(84px,.8fr) minmax(76px,.7fr) minmax(84px,.8fr) minmax(84px,.8fr) minmax(84px,.8fr) minmax(84px,.8fr) minmax(88px,.8fr) minmax(84px,.8fr) minmax(84px,.8fr) minmax(60px,.5fr) minmax(84px,.8fr)',
+    rfFg: ['#5A6572', '#2FA866', '#C9302C', '#8A96A3'][rf],
+    rfUp: (e) => {
+      const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return; try { e.target.value = ''; } catch (er) {}
+      this.setState({ rfSt: 3, rfMsg: 'Okunuyor…' });
+      Promise.all([il2Xlsx(), file.arrayBuffer()]).then(([X, buf]) => {
+        const wb = X.read(buf, { type: 'array', cellDates: true }); let res = null, err = null;
+        wb.SheetNames.some((n) => { try { res = il2Parse(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null }), file.name); return true; } catch (x) { err = x; return false; } });
+        if (!res) throw err || new Error('Tablo bulunamadı');
+        res.at = new Date().toISOString(); try { window.localStorage.setItem(IL2_KEY, JSON.stringify(res)); } catch (er) {}
+        this._d = res; this.setState({ rfSt: 1, rfMsg: '' });
+      }).catch((x) => this.setState({ rfSt: 2, rfMsg: 'Okunamadı: ' + (x && x.message ? x.message : x) }));
+      clearTimeout(this._rfT); this._rfT = setTimeout(() => this.setState({ rfSt: 0 }), 6000);
+    }
+  };
+}
+}
+</script>
+</body>
+</html>

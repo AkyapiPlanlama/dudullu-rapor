@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>2 Haftalık Plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">2 Haftalık Plan</h1>
+</div>
+</div>
+<div data-p2grid="1" style="flex:1;min-height:560px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px;margin-right:auto">
+<div style="font-size:17px;font-weight:700;color:#1B2433">Gelecek 2 Haftalık Saha Planı</div>
+<div style="font-size:13px;font-weight:700;color:#B42318">{{ rangeText }}</div>
+</div>
+<label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#3D4B5C">Plan Başlangıcı<input value="{{ startText }}" onChange="{{ onStart }}" onBlur="{{ onStartBlur }}" readOnly="{{ ro }}" aria-label="Plan Başlangıç Tarihi" style="width:104px;min-height:36px;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid #CBD1D7;font:600 12.5px Inter,Arial,sans-serif;color:#1B2433;background:#FFFFFF"></label>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ addRow }}" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1B1B1D;background:#1B1B1D;color:#FFFFFF;font:600 12px Inter,Arial,sans-serif;cursor:pointer">+ Satır Ekle</button>
+<button type="button" onClick="{{ delRow }}" title="Seçili satırı siler (seçili satır yoksa son satırı)" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD1D7;background:#FFFFFF;color:#3D4B5C;font:600 12px Inter,Arial,sans-serif;cursor:pointer">− Satır Sil</button>
+</sc-if>
+</div>
+<div style="border-radius:16px;border:1px solid #D5DAE0;background:#FFFFFF;overflow:hidden">
+<div>
+<div style="display:grid;grid-template-columns:{{ cols }};align-items:stretch;background:#1F4E79;color:#FFFFFF;font:700 11.5px Inter,Arial,sans-serif">
+<div style="padding:10px 10px;display:flex;align-items:center">İMALAT</div>
+<div style="padding:8px 6px;text-align:center;display:flex;align-items:center;justify-content:center">BAŞLANGIÇ</div>
+<div style="padding:8px 6px;text-align:center;display:flex;align-items:center;justify-content:center">BİTİŞ</div>
+<div style="padding:8px 6px;text-align:center;display:flex;align-items:center;justify-content:center">SÜRE</div>
+<div style="background:#FFFFFF"></div>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="14"><div style="height:74px;display:flex;align-items:center;justify-content:center;background:{{ d.bg }}"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px Inter,Arial,sans-serif;white-space:nowrap">{{ d.label }}</span></div></sc-for>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<div style="display:grid;grid-template-columns:{{ cols }};align-items:stretch;background:{{ r.bg }};color:{{ r.fg }};font:{{ r.font }}">
+<input data-r="{{ r.i }}" data-c="0" onFocus="{{ r.foc }}" value="{{ r.name }}" onChange="{{ r.chName }}" onPaste="{{ r.paste0 }}" onKeyDown="{{ r.key0 }}" readOnly="{{ ro }}" aria-label="İmalat" placeholder="İmalat adı" style="min-width:0;min-height:30px;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;padding:0 10px 0 {{ r.indent }}px;outline-offset:-2px">
+<input data-r="{{ r.i }}" data-c="1" onFocus="{{ r.foc }}" value="{{ r.s }}" onChange="{{ r.chS }}" onBlur="{{ r.blS }}" onPaste="{{ r.paste1 }}" onKeyDown="{{ r.key1 }}" readOnly="{{ ro }}" aria-label="Başlangıç" placeholder="gg.aa.yyyy" style="min-width:0;min-height:30px;box-sizing:border-box;border:0;background:transparent;color:{{ r.sfg }};font:inherit;text-align:center;outline-offset:-2px">
+<input data-r="{{ r.i }}" data-c="2" onFocus="{{ r.foc }}" value="{{ r.e }}" onChange="{{ r.chE }}" onBlur="{{ r.blE }}" onPaste="{{ r.paste2 }}" onKeyDown="{{ r.key2 }}" readOnly="{{ ro }}" aria-label="Bitiş" placeholder="gg.aa.yyyy" style="min-width:0;min-height:30px;box-sizing:border-box;border:0;background:transparent;color:{{ r.efg }};font:inherit;text-align:center;outline-offset:-2px">
+<div style="display:flex;align-items:center;justify-content:center">{{ r.dur }}</div>
+<div style="background:#FFFFFF"></div>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="14"><div style="background:{{ c.bg }}"></div></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const P2_KEY = 'plan2hafta_v2';
+const P2_DOC = 'plan2hafta/tablo';
+const P2_DAY = 86400000;
+function p2Parse(v) {
+  if (v === null || v === undefined) return null;
+  v = String(v).trim(); if (!v) return null;
+  let m = v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/);
+  if (m) { let y = +m[3]; if (y < 100) y += 2000; const d = new Date(y, +m[2] - 1, +m[1]); return (d.getMonth() === +m[2] - 1) ? d : null; }
+  m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  if (/^\d{5}$/.test(v)) { const d = new Date(1899, 11, 30); d.setDate(d.getDate() + +v); return d; }
+  return null;
+}
+function p2Fmt(d) { return d ? String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear() : ''; }
+function p2Dn(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / P2_DAY); }
+function p2Guess(name, s, e) {
+  const n = String(name || '').trim();
+  if (n && /[A-ZÇĞİÖŞÜ]/.test(n) && n === n.toLocaleUpperCase('tr-TR')) return /\bBLOK\b/.test(n) ? 'b' : 'g';
+  return 'i';
+}
+// başlangıç verisi: kullanıcının örnek tablosu
+const P2_SEED = {
+  start: '04.12.2026',
+  rows: [
+    { t: 'g', name: 'KABA İNŞAAT İŞLERİ', s: '', e: '' },
+    { t: 'b', name: 'B BLOK', s: '', e: '' },
+    { t: 'i', name: 'Hafriyat İşleri', s: '01.08.2026', e: '19.01.2027' },
+    { t: 'b', name: 'C BLOK', s: '', e: '' },
+    { t: 'i', name: 'Kat Betonarme İşleri (Çatı Katı - T3)', s: '13.11.2026', e: '14.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (Çatı Katı - T2)', s: '13.11.2026', e: '14.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (1. kat - T3.1)', s: '25.11.2026', e: '14.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (2.kat - T4.1)', s: '29.10.2026', e: '05.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (3.bd kat - T5.1)', s: '27.11.2026', e: '13.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (Çatı Katı - T5)', s: '17.11.2026', e: '25.12.2026' },
+    { t: 'i', name: 'Kat Betonarme İşleri (Temel - T6.1)', s: '26.11.2026', e: '21.12.2026' },
+    { t: 'g', name: 'ALTYAPI', s: '', e: '' },
+    { t: 'i', name: 'Pis Su Hattı (Yerden İtme Atıksu İşleri)', s: '20.08.2026', e: '30.12.2026' }
+  ]
+};
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+  _boot() {
+    if (this._booted) return; this._booted = true;
+    let d = null;
+    try { const r = window.localStorage.getItem(P2_KEY); if (r) d = JSON.parse(r); } catch (e) {}
+    if (!d || !Array.isArray(d.rows)) d = JSON.parse(JSON.stringify(P2_SEED));
+    this.state = Object.assign({ rows: d.rows, start: d.start || P2_SEED.start, canEdit: true, saved: 'local' }, this.state || {});
+  }
+  componentDidMount() {
+    this._alive = true;
+    const C = window.claude;
+    if (!C || typeof C.use !== 'function') return;
+    // paylaşılan kayıt: yalnızca düzenleme yetkisi olan yazabilir, herkes okur
+    C.use('user').then((u) => (u ? u.canEdit() : true)).then((ok) => { if (this._alive) this.setState({ canEdit: !!ok }); }).catch(() => {});
+    C.use('db').then((db) => {
+      if (!db || !this._alive) return;
+      this._db = db;
+      this._unsub = db.doc(P2_DOC).onSnapshot((snap) => {
+        if (!this._alive || !snap.exists || snap.metadata.hasPendingWrites || this._pending) return;
+        const v = snap.data() || {};
+        if (Array.isArray(v.rows)) this.setState({ rows: v.rows, start: v.start || this.state.start, saved: 'shared' });
+      }, () => {});
+    }).catch(() => {});
+  }
+  componentWillUnmount() { this._alive = false; if (this._unsub) this._unsub(); clearTimeout(this._t); }
+  _commit(rows, start) {
+    const st = { rows: rows || this.state.rows, start: start !== undefined ? start : this.state.start };
+    this.setState(Object.assign({ saved: 'saving' }, st));
+    this._pending = true;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => {
+      try { window.localStorage.setItem(P2_KEY, JSON.stringify(st)); } catch (e) {}
+      const done = (k) => { this._pending = false; if (this._alive) this.setState({ saved: k }); };
+      if (this._db && this.state.canEdit) this._db.doc(P2_DOC).set({ rows: st.rows, start: st.start, at: new Date().toISOString() }).then(() => done('shared'), () => done('local'));
+      else done('local');
+    }, 600);
+  }
+  _set(i, k, v) { const rows = this.state.rows.slice(); rows[i] = Object.assign({}, rows[i], { [k]: v }); this._commit(rows); }
+  _norm(i, k) { const d = p2Parse(this.state.rows[i][k]); if (d) { const f = p2Fmt(d); if (f !== this.state.rows[i][k]) this._set(i, k, f); } }
+  _paste(e, i, c) {
+    if (!this.state.canEdit) return;
+    const cd = e.clipboardData || window.clipboardData; if (!cd) return;
+    const t = String(cd.getData('text') || '').replace(/\r/g, '').replace(/\n+$/, '');
+    if (!/[\t\n]/.test(t)) return;
+    e.preventDefault();
+    const rows = this.state.rows.slice();
+    t.split('\n').forEach((line, k) => {
+      const r = i + k;
+      while (rows.length <= r) rows.push({ t: 'i', name: '', s: '', e: '' });
+      const row = Object.assign({}, rows[r]);
+      line.split('\t').forEach((v, j) => {
+        const col = c + j; v = v.trim();
+        if (col === 0) row.name = v;
+        else if (col === 1) { const d = p2Parse(v); row.s = d ? p2Fmt(d) : v; }
+        else if (col === 2) { const d = p2Parse(v); row.e = d ? p2Fmt(d) : v; }
+      });
+      if (c === 0) row.t = p2Guess(row.name, row.s, row.e);
+      rows[r] = row;
+    });
+    this._commit(rows);
+  }
+  _key(e, i, c) {
+    let r = i, col = c;
+    if (e.key === 'Enter' || e.key === 'ArrowDown') r = i + 1;
+    else if (e.key === 'ArrowUp') r = i - 1;
+    else if (e.key === 'Tab') return;
+    else return;
+    e.preventDefault();
+    if (r >= this.state.rows.length && this.state.canEdit && e.key === 'Enter') { this._commit(this.state.rows.concat([{ t: 'i', name: '', s: '', e: '' }])); }
+    const root = e.target.closest('[data-p2grid]');
+    setTimeout(() => { const n = root && root.querySelector('input[data-r="' + r + '"][data-c="' + col + '"]'); if (n) { n.focus(); n.select(); } }, 30);
+  }
+  _rv0() {
+    this._boot();
+    const S = this.state; const can = !!S.canEdit;
+    const P = p2Parse(S.start) || p2Parse(P2_SEED.start); const p0 = p2Dn(P);
+    const days = []; for (let k = 0; k < 14; k++) { const d = new Date(P.getFullYear(), P.getMonth(), P.getDate() + k); const wd = d.getDay(); days.push({ label: String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getFullYear()).slice(2), bg: wd === 0 ? '#163A5C' : '#1F4E79' }); }
+    const endD = new Date(P.getFullYear(), P.getMonth(), P.getDate() + 13);
+    // satır türü adından çıkar: tamamı büyük harf = başlık (içinde BLOK geçen alt başlık)
+    const rows = S.rows.map((r) => Object.assign({}, r, { t: p2Guess(r.name) }));
+    // ana/alt başlık tarihleri boşsa altındaki iş kalemlerinden hesaplanır
+    const agg = rows.map((r, i) => {
+      if (r.t === 'i') return null;
+      let lo = null, hi = null;
+      for (let j = i + 1; j < rows.length; j++) {
+        const q = rows[j]; if (q.t === 'g' || (r.t === 'b' && q.t === 'b')) break;
+        if (q.t !== 'i') continue;
+        const a = p2Parse(q.s), b = p2Parse(q.e);
+        if (a && (!lo || a < lo)) lo = a; if (b && (!hi || b > hi)) hi = b;
+      }
+      return { lo, hi };
+    });
+    const TY = { g: ['A', 'Ana Başlık'], b: ['B', 'Alt Başlık'], i: ['İ', 'İş Kalemi'] };
+    const NX = { g: 'b', b: 'i', i: 'g' };
+    const out = rows.map((r, i) => {
+      const own = [p2Parse(r.s), p2Parse(r.e)];
+      const a = own[0] || (agg[i] && agg[i].lo), b = own[1] || (agg[i] && agg[i].hi);
+      const dur = a && b && b >= a ? String(p2Dn(b) - p2Dn(a) + 1) : '';
+      const head = r.t !== 'i';
+      const bar = r.t === 'g' ? '#2F3B4C' : r.t === 'b' ? '#465569' : '#F8CBAD';
+      const cells = days.map((_, k) => ({ bg: a && b && p0 + k >= p2Dn(a) && p0 + k <= p2Dn(b) ? (head ? bar : '#F8CBAD') : 'transparent' }));
+      return {
+        i, name: r.name, s: r.s || (head && agg[i] && agg[i].lo ? p2Fmt(agg[i].lo) : ''), e: r.e || (head && agg[i] && agg[i].hi ? p2Fmt(agg[i].hi) : ''),
+        sfg: !r.s && head ? 'rgba(255,255,255,.7)' : (r.s && !own[0] ? '#B42318' : 'inherit'), efg: !r.e && head ? 'rgba(255,255,255,.7)' : (r.e && !own[1] ? '#B42318' : 'inherit'),
+        dur, cells, tag: TY[r.t][0], typeAria: 'Satır türü: ' + TY[r.t][1],
+        bg: r.t === 'g' ? '#2F3B4C' : r.t === 'b' ? '#465569' : (i % 2 ? '#F7F9FA' : '#FFFFFF'),
+        fg: head ? '#FFFFFF' : '#1B2433', font: head ? '700 12.5px Inter,Arial,sans-serif' : '400 12.5px Inter,Arial,sans-serif',
+        indent: r.t === 'g' ? 10 : r.t === 'b' ? 18 : 28,
+        tbg: head ? 'rgba(255,255,255,.14)' : '#FFFFFF', tfg: head ? '#FFFFFF' : '#3D4B5C', tbd: head ? 'rgba(255,255,255,.35)' : '#CBD1D7',
+        cycle: () => { if (can) this._set(i, 't', NX[r.t]); },
+        chName: (e) => { if (can) this._set(i, 'name', e.target.value); },
+        chS: (e) => { if (can) this._set(i, 's', e.target.value); }, chE: (e) => { if (can) this._set(i, 'e', e.target.value); },
+        blS: () => this._norm(i, 's'), blE: () => this._norm(i, 'e'),
+        paste0: (e) => this._paste(e, i, 0), paste1: (e) => this._paste(e, i, 1), paste2: (e) => this._paste(e, i, 2),
+        foc: () => { this._focus = i; },
+        key0: (e) => this._key(e, i, 0), key1: (e) => this._key(e, i, 1), key2: (e) => this._key(e, i, 2),
+        ins: () => { const x = rows.slice(); x.splice(i + 1, 0, { t: 'i', name: '', s: '', e: '' }); this._commit(x); },
+        del: () => { const x = rows.slice(); x.splice(i, 1); this._commit(x.length ? x : [{ t: 'i', name: '', s: '', e: '' }]); }
+      };
+    });
+    const sv = { saving: 'Kaydediliyor…', shared: 'Kaydedildi', local: can ? 'Bu tarayıcıda kaydedildi' : '' }[S.saved] || '';
+    return {
+      rows: out, days, canEdit: can, ro: !can, saveText: can ? sv : 'Salt okunur',
+      cols: 'minmax(330px,3.4fr) 88px 88px 46px 8px repeat(14,minmax(0,1fr))',
+      rangeText: p2Fmt(P) + ' - ' + p2Fmt(endD), startText: S.start,
+      onStart: (e) => { if (can) this._commit(null, e.target.value); },
+      onStartBlur: () => { const d = p2Parse(this.state.start); if (d) this._commit(null, p2Fmt(d)); },
+      addRow: () => this._commit(rows.concat([{ t: 'i', name: '', s: '', e: '' }])),
+      delRow: () => { if (!can) return; const x = rows.slice(); const k = (this._focus !== undefined && this._focus < x.length) ? this._focus : x.length - 1; if (k < 0) return; x.splice(k, 1); this._focus = undefined; this._commit(x.length ? x : [{ t: 'i', name: '', s: '', e: '' }]); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

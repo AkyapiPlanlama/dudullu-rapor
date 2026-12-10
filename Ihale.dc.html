@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İhale Durum Raporu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">İhale Durum Raporu</h1>
+</div>
+<div style="flex:0 0 auto;padding:10px 18px;border-radius:999px;background:#1B1B1D;color:#fff;font:600 13px Inter,Arial,sans-serif;display:flex;gap:8px;align-items:center"><span style="color:#B9C0C7;font-weight:400">Rapor Tarihi</span>{{ reportDate }}</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+<div style="background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:16px 20px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#5A6572"><span style="width:10px;height:10px;border-radius:50%;background:{{ k.color }}"></span>{{ k.label }}</div>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:36px;font-weight:700;line-height:1;color:#1B2433">{{ k.value }}</span><span style="font-size:13px;color:#5A6572">{{ k.sub }}</span></div>
+<div style="height:8px;border-radius:4px;background:#D5DAE0;margin-top:4px"><div style="height:8px;border-radius:4px;min-width:4px;width:{{ k.pct }};background:{{ k.color }}"></div></div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+
+<div style="flex:999 1 640px;min-width:0;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<sc-for list="{{ statusChips }}" as="c" hint-placeholder-count="5">
+<a onClick="{{ c.pick }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font:600 12px Inter,Arial,sans-serif;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};white-space:nowrap">{{ c.label }}<span style="font-weight:700;opacity:.8">{{ c.count }}</span></a>
+</sc-for>
+<span style="width:1px;height:22px;background:#CBD1D7;margin:0 4px"></span>
+<sc-for list="{{ blockChips }}" as="b" hint-placeholder-count="5">
+<a onClick="{{ b.pick }}" style="cursor:pointer;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;font:600 12px Inter,Arial,sans-serif;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};white-space:nowrap">{{ b.label }}</a>
+</sc-for>
+<input type="text" value="{{ q }}" onInput="{{ onQ }}" placeholder="İmalat Ara…" style="margin-left:auto;flex:0 1 200px;min-width:120px;padding:8px 14px;border-radius:999px;border:1px solid #CBD1D7;background:#fff;font:400 13px Inter,Arial,sans-serif;color:#1B2433;outline:none">
+</div>
+
+<div style="border-radius:18px;border:1px solid #E3E7EB;background:#fff">
+<div>
+<div style="display:grid;grid-template-columns:34px minmax(130px,1.5fr) 50px 84px 84px 84px minmax(118px,1.1fr) 112px;align-items:center;gap:0;background:#1B2433;color:#fff;border-radius:17px 17px 0 0;font:600 11.5px Inter,Arial,sans-serif;line-height:1.25">
+<div style="padding:12px 6px;text-align:center">No</div>
+<div style="padding:12px 6px">İmalat</div>
+<div style="padding:12px 6px;text-align:center">Blok</div>
+<div style="padding:12px 6px;text-align:center">Planlanan Başlangıç</div>
+<div style="padding:12px 6px;text-align:center">İhale Sonuç Son Tarih</div>
+<div style="padding:12px 6px;text-align:center">Tasarım Son Tarih</div>
+<div style="padding:12px 6px">İhale Durumu</div>
+<div style="padding:12px 6px;text-align:center">Süresel Durum</div>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<div style="display:grid;grid-template-columns:34px minmax(130px,1.5fr) 50px 84px 84px 84px minmax(118px,1.1fr) 112px;align-items:center;font:400 12.5px Inter,Arial,sans-serif;color:#111111;border-top:1px solid #EDF0F3;background:{{ r.zebra }}">
+<div style="padding:10px 6px;text-align:center;color:#5A6572;font-weight:600">{{ r.no }}</div>
+<div style="padding:10px 6px;font-weight:600">{{ r.name }}</div>
+<div style="padding:10px 6px;text-align:center"><span style="display:inline-block;min-width:26px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;background:{{ r.blockBg }};color:{{ r.blockFg }}">{{ r.block }}</span></div>
+<div style="padding:10px 6px;text-align:center">{{ r.start }}</div>
+<div style="padding:10px 6px;text-align:center;color:#111111;font-weight:400">{{ r.tender }}</div>
+<div style="padding:10px 6px;text-align:center;color:#111111;font-weight:400">{{ r.design }}</div>
+<div style="padding:8px 4px 8px 6px;position:relative">
+<div style="display:flex;align-items:center;gap:4px;line-height:1.3;font-size:12px;color:#3D4B5C"><span style="flex:1;min-width:0"><span style="display:block">{{ r.ts1 }}</span><span style="display:block;color:{{ r.tsFg }};font-weight:600">{{ r.ts2 }}</span></span><a role="button" onClick="{{ r.toggle }}" aria-haspopup="listbox" aria-expanded="{{ r.openTxt }}" aria-label="İhale Durumunu Seç" title="İhale Durumunu Seç" style="flex:0 0 auto;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5A6572"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a></div>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position:absolute;z-index:30;left:0;top:calc(100% - 4px);width:250px;background:#FFFFFF;border:1px solid #CBD1D7;border-radius:10px;box-shadow:0 10px 28px rgba(27,36,51,.2);padding:4px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="5"><a role="option" aria-selected="{{ o.sel }}" onClick="{{ o.pick }}" style="display:block;padding:6px 9px;border-radius:7px;cursor:pointer;background:{{ o.bg }};line-height:1.3;font-size:12px;color:#1B2433;font-weight:{{ o.fw }}"><span style="display:block">{{ o.l1 }}</span><span style="display:block">{{ o.l2 }}</span></a></sc-for>
+</div></sc-if>
+</div>
+<div style="padding:10px 6px;text-align:center"><span style="display:inline-block;padding:5px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.stLabel }}</span></div>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px;text-align:center;color:#5A6572;font-size:13px;border-top:1px solid #EDF0F3">Bu Filtreye Uyan İmalat Bulunamadı.</div>
+</sc-if>
+</div>
+</div>
+<div style="font-size:12px;color:#5A6572">{{ countText }}</div>
+</div>
+
+<div style="flex:1 1 260px;min-width:240px;max-width:340px;display:flex;flex-direction:column;gap:16px">
+<div style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div style="font-size:16px;font-weight:700;color:#1B2433">Yaklaşan Terminler Ve Gecikmeler</div>
+</div>
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="6">
+<div style="display:flex;gap:10px;align-items:stretch;background:#fff;border:1px solid #E3E7EB;border-radius:16px;padding:10px 12px">
+<div style="flex:0 0 4px;border-radius:2px;background:{{ e.color }}"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px">
+<div style="font-size:13px;font-weight:600;line-height:1.3;color:#1B2433">{{ e.name }}</div>
+<div style="font-size:12px;color:#5A6572">{{ e.type }} · {{ e.date }}</div>
+<div style="padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:{{ e.bg }};color:{{ e.fg }}">{{ e.rel }}</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}">
+<div style="padding:14px;text-align:center;color:#5A6572;font-size:13px;background:#fff;border:1px solid #E3E7EB;border-radius:16px">30 Gün İçinde İhale Sonuç Son Tarihi Gelen İş Yok</div>
+</sc-if>
+</div>
+
+<div style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:16px 16px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.45;color:#3D4B5C">
+<div style="font-size:14px;font-weight:700;color:#1B2433">Durum Kuralları</div>
+<div><b style="color:#1E7A3C">Tamamlandı</b> · İhale Edildi Ve Sözleşme İmzalandı</div>
+<div><b style="color:#B45309">Yaklaşan İmalat</b> · İhale Sonuç Son Tarihine {{ gecDays }}-{{ yakDays }} Gün Kaldı</div>
+<div><b style="color:#B42323">Gecikme</b> · İhale Sonuç Son Tarihine {{ gecDays }} Günden Az Kaldı Ya Da Geçti</div>
+<div><b style="color:#3D4B5C">Termini Var</b> · İhale Sonuç Son Tarihine {{ yakDays }} Günden Fazla Var</div>
+<div style="margin-top:4px;padding-top:8px;border-top:1px solid #E3E7EB;color:#5A6572">Tarihler İş Programından Referans Alınmaktadır.</div>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"reportDate":{"editor":"text","default":"04.12.2026"}}'>
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+_rv0() {
+const st = this.state || {};
+const fl = st.filter || 'all';
+const bk = st.block || 'all';
+const q = (st.q || '').toLowerCase();
+const GEC = 10;
+const YAK = 25;
+const PANEL = 30;
+const D = (s) => { if (!s) return null; const p = s.split('.'); return new Date(+p[2], +p[1] - 1, +p[0]); };
+const repText = this.props.reportDate || '04.12.2026';
+const TODAY = D(repText) || new Date(2026, 11, 4);
+const pad = (n) => (n < 10 ? '0' + n : '' + n);
+const fmt = (d) => (d ? d.getDate() + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() : '-');
+const days = (d) => Math.round((d - TODAY) / 86400000);
+const rel = (n) => (n === 0 ? 'Bugün' : n > 0 ? (n >= 120 ? Math.round(n / 30) + ' Ay Kaldı' : n + ' Gün Kaldı') : (-n >= 120 ? Math.round(-n / 30) + ' Ay Gecikti' : -n + ' Gün Gecikti'));
+// [no, imalat, planlanan başlangıç, ihale sonuç son tarih, tasarım son tarih, ihale durumu: 2 sözleşme imzalandı, 1 imza aşamasında, 0 yok]
+// Lityum Silikat Ve Perdah: 1.NK T2.1 döşeme betonu bitişine bağlı (4D İlerleme'ye yüklenen iş programından okunur)
+let LIT = '25.05.2027';
+try { const pr = window.localStorage.getItem('kesit3d_plan'); const pl = pr ? JSON.parse(pr) : null; const v = pl && pl.it && pl.it['14_7'] && pl.it['14_7'][0]; if (v) { const q = v.split('-'); LIT = (+q[2]) + '.' + q[1] + '.' + q[0]; } } catch (e) {}
+const RAW = [
+[1, 'Kazı Ve Dolgu İşleri', '4.07.2025', null, null, 2],
+[2, 'İksa İşleri', '9.11.2027', null, null, 2],
+[3, 'C Blok Kaba İşler', '13.04.2026', null, null, 2],
+[4, 'Perde İzolasyon İşleri', '23.04.2026', null, null, 2],
+[5, 'Temel Topraklama İşleri', '21.04.2026', null, null, 2],
+[6, 'Temel Borulama İşleri', '21.04.2026', null, null, 2],
+[7, 'Yüzey Sertleştirici İşleri', '26.04.2026', null, null, 2],
+[8, 'Lityum Silikat Ve Perdah İşleri', LIT, null, null, 2],
+[9, 'C Blok Merdiven Korkuluk İşleri', '12.01.2027', '13.12.2026', '3.12.2026', 1],
+[10, 'C Blok Duvar İşleri', '6.07.2027', '22.05.2027', '23.03.2027', 0],
+[11, 'C Blok Cephe İşleri', '28.03.2027', '21.02.2027', '23.12.2026', 0],
+[12, 'C Blok Alçı Sıva Boya İşleri', '18.10.2027', '18.09.2027', '20.07.2027', 0],
+[13, 'C Blok PVC Doğrama İşleri', '26.08.2027', '12.07.2027', '13.05.2027', 0],
+[14, 'C Blok Litum Silikat İşleri', '11.09.2027', '28.07.2027', '28.06.2027', 2],
+[15, 'B Blok Kaba İşler', '31.08.2026', '1.08.2026', '2.06.2026', 2],
+[16, 'B Blok Temel Topraklama İşleri', '24.06.2027', null, null, 2],
+[17, 'B Blok Temel Mekanik Borulama İşleri', '1.07.2027', '21.06.2027', null, 1],
+[18, 'B Blok Duvar İşleri', '25.10.2028', '5.09.2028', '7.07.2028', 0],
+[19, 'B Blok Cephe İşleri', '7.11.2028', '24.08.2028', '25.06.2028', 0],
+[20, 'B Blok Alçı Sıva Boya İşleri', '27.05.2029', '27.04.2029', '26.02.2029', 0],
+[21, 'B Blok PVC Doğrama İşleri', '3.04.2029', '17.02.2029', '19.12.2028', 0],
+[22, 'A Blok Kaba İşler', '14.05.2029', '14.04.2029', '13.02.2029', 0],
+[23, 'A Blok Duvar İşleri', '24.08.2030', '5.07.2030', '6.05.2030', 0],
+[24, 'A Blok Cephe İşleri', '21.12.2030', '7.10.2030', '8.08.2030', 0],
+[25, 'A Blok Alçı Sıva Boya İşleri', '13.10.2030', '13.09.2030', '15.07.2030', 0],
+[26, 'A Blok PVC Doğrama İşleri', '9.01.2031', '25.11.2030', '26.09.2030', 0],
+[27, 'Elektrik Tesisat İmalatları', '11.10.2027', '13.07.2027', '14.05.2027', 0],
+[28, 'Mekanik Tesisat İmalatları', '11.10.2027', '13.07.2027', '14.05.2027', 0]
+];
+const ST = {
+done: { label: 'Tamamlandı', bg: '#DDF3E4', fg: '#1E7A3C', color: '#3FB65F' },
+soon: { label: 'Yaklaşan İmalat', bg: '#FFE8CC', fg: '#B45309', color: '#FF8A1F' },
+late: { label: 'Gecikme', bg: '#FBDADA', fg: '#B42323', color: '#E04444' },
+ok: { label: 'Termini Var', bg: '#E6EBF2', fg: '#3D4B5C', color: '#7D8B9C' }
+};
+const TSO = [
+{ l1: 'İhale Paketi Hazırlık Aşamasında', l2: '', fg: '#3D4B5C', bg: '#F1F3F5', bd: '#D5DAE0' },
+{ l1: 'Şahit Teklif Bekleniyor', l2: '', fg: '#3D4B5C', bg: '#E8EEF9', bd: '#B9CBEA' },
+{ l1: 'Satınalmaya İletildi', l2: '', fg: '#3D4B5C', bg: '#F0EBFB', bd: '#D2C4F2' },
+{ l1: 'İhale Edildi', l2: 'Sözleşme İmza Aşamasında', fg: '#B45309', bg: '#FFF1DE', bd: '#F5CF9B' },
+{ l1: 'İhale Edildi', l2: 'Sözleşme İmzalandı', fg: '#1E7A3C', bg: '#DDF3E4', bd: '#A9DDBA' }
+];
+const OLD = [0, 3, 4];
+let saved = this._ts;
+if (!saved) { saved = {}; try { const r = window.localStorage.getItem('ihale_durum_v1'); if (r) saved = JSON.parse(r) || {}; } catch (e) {} this._ts = saved; }
+const setTs = (no, v) => { this._ts[no] = v; try { window.localStorage.setItem('ihale_durum_v1', JSON.stringify(this._ts)); } catch (e) {} this.setState({ open: null }); };
+const BLK = { C: ['#E8EEF9', '#2F5FA8'], B: ['#FDEBDD', '#B8571A'], A: ['#E5F3EA', '#2E7D4F'], G: ['#ECEEF1', '#4A5663'] };
+const all = RAW.map((x) => {
+const name = x[1];
+const block = name.indexOf('C Blok') === 0 ? 'C' : name.indexOf('B Blok') === 0 ? 'B' : name.indexOf('A Blok') === 0 ? 'A' : 'G';
+const start = D(x[2]), design = D(x[4]);
+// C Blok Merdiven Korkuluk: ihale sonuç son tarihi = planlanan başlangıç - 14 gün
+const tender = x[0] === 9 && start ? new Date(start.getFullYear(), start.getMonth(), start.getDate() - 14) : D(x[3]);
+const tstate = saved[x[0]] !== undefined ? saved[x[0]] : OLD[x[5]];
+const tdays = tender ? days(tender) : null, ddays = design ? days(design) : null, sdays = days(start);
+let status = 'ok';
+if (tstate === 4) status = 'done';
+else {
+const td = tdays !== null ? tdays : sdays;
+if (td < GEC) status = 'late';
+else if (td <= YAK) status = 'soon';
+}
+return { no: x[0], name, block, start, tender, design, tdays, ddays, sdays, tstate, status };
+});
+const count = (s) => all.filter((r) => r.status === s).length;
+const total = all.length;
+const pct = (n) => Math.round((n / total) * 100) + '%';
+const kpis = [
+{ label: 'Toplam İmalat Paketi', value: total, sub: 'Paket', color: '#1B2433', pct: '100%' },
+{ label: 'Tamamlandı', value: count('done'), sub: '%' + Math.round((count('done') / total) * 100) + ' · Sözleşmeli', color: ST.done.color, pct: pct(count('done')) },
+{ label: 'Yaklaşan İmalat', value: count('soon'), sub: YAK + ' Gün Veya Altı', color: ST.soon.color, pct: pct(count('soon')) },
+{ label: 'Gecikme', value: count('late'), sub: GEC + ' Günden Az', color: ST.late.color, pct: pct(count('late')) },
+{ label: 'Termini var', value: count('ok'), sub: 'Zamanında', color: ST.ok.color, pct: pct(count('ok')) }
+];
+const chip = (key, label, n) => {
+const on = fl === key;
+const c = key === 'all' ? '#1B2433' : ST[key].fg;
+return { label, count: n, bg: on ? (key === 'all' ? '#1B2433' : ST[key].bg) : '#FFFFFF', fg: on ? (key === 'all' ? '#FFFFFF' : ST[key].fg) : '#3D4B5C', bd: on ? c : '#CBD1D7', pick: () => this.setState({ filter: key }) };
+};
+const statusChips = [chip('all', 'Tümü', total), chip('done', 'Tamamlandı', count('done')), chip('soon', 'Yaklaşan', count('soon')), chip('late', 'Gecikme', count('late')), chip('ok', 'Termini var', count('ok'))];
+const bchip = (key, label) => {
+const on = bk === key;
+return { label, bg: on ? '#1B2433' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4B5C', bd: on ? '#1B2433' : '#CBD1D7', pick: () => this.setState({ block: key }) };
+};
+const blockChips = [bchip('all', 'Tüm Bloklar'), bchip('C', 'C Blok'), bchip('B', 'B Blok'), bchip('A', 'A Blok'), bchip('G', 'Genel')];
+const vis = all.filter((r) => (fl === 'all' || r.status === fl) && (bk === 'all' || r.block === bk) && (!q || r.name.toLowerCase().indexOf(q) >= 0));
+const rows = vis.map((r, i) => {
+const s = ST[r.status];
+return {
+no: r.no, name: r.name, block: r.block === 'G' ? 'Genel' : r.block, blockBg: BLK[r.block][0], blockFg: BLK[r.block][1],
+start: fmt(r.start), tender: fmt(r.tender), design: fmt(r.design),
+ts1: TSO[r.tstate].l1, ts2: TSO[r.tstate].l2, tsFg: TSO[r.tstate].fg, tsBg: TSO[r.tstate].bg, tsBd: TSO[r.tstate].bd,
+open: st.open === r.no, openTxt: st.open === r.no ? 'true' : 'false',
+toggle: () => this.setState({ open: st.open === r.no ? null : r.no }),
+opts: TSO.map((o, k) => ({ l1: o.l1, l2: o.l2, bg: k === r.tstate ? '#EEF1F4' : '#FFFFFF', fw: k === r.tstate ? '700' : '500', sel: k === r.tstate ? 'true' : 'false', pick: () => setTs(r.no, k) })),
+stLabel: s.label, stBg: s.bg, stFg: s.fg,
+zebra: i % 2 === 0 ? '#FFFFFF' : '#F6F8FA'
+};
+});
+const rel2 = (n) => (n === 0 ? 'Bugün' : n > 0 ? n + ' Gün Kaldı' : (-n) + ' Gün Gecikti');
+const evSrc = all.filter((r) => r.status !== 'done' && r.tdays !== null && r.tdays < PANEL);
+evSrc.sort((a, b) => a.tdays - b.tdays);
+const events = evSrc.map((r) => { const s = r.tdays < GEC ? ST.late : r.tdays <= YAK ? ST.soon : ST.ok; return { name: r.name, type: 'İhale Sonuç Son Tarihi', date: fmt(r.tender), rel: rel2(r.tdays), color: s.color, bg: s.bg, fg: s.fg }; });
+return {
+reportDate: repText, gecDays: GEC, yakDays: YAK, kpis, statusChips, blockChips, rows, events, noEvents: events.length === 0,
+empty: vis.length === 0, q: st.q || '',
+countText: vis.length + ' / ' + total + ' İmalat Gösteriliyor',
+onQ: (e) => this.setState({ q: (e && e.target && e.target.value) || '' })
+};
+}
+}
+</script>
+</body>
+</html>

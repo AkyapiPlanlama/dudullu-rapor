@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Saha Görselleri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flipNext{0%{transform:rotateY(0deg)}100%{transform:rotateY(-180deg)}}
+@keyframes flipPrev{0%{transform:rotateY(-180deg)}100%{transform:rotateY(0deg)}}
+@keyframes leafShade{0%{opacity:0}50%{opacity:.35}100%{opacity:0}}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(27,36,51,.35)}
+.leaf.n{animation:flipNext .9s cubic-bezier(.45,.05,.3,1) both}
+.leaf.p{animation:flipPrev .9s cubic-bezier(.45,.05,.3,1) both}
+.leaf .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%);animation:leafShade .9s both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}.leaf.n,.leaf.p{animation-duration:.01s}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">Saha Görselleri</h1>
+</div>
+</div>
+<div style="flex:1;min-height:560px;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div style="flex:1 1 100%;min-width:0;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><div style="display:flex;align-items:center;gap:10px"><div style="font-size:17px;font-weight:700;color:#1B2433">Drone Fotoğrafları</div><label title="Fotoğraf Klasörü Seç" aria-label="Fotoğraf Klasörü Seç" style="flex:0 0 auto;width:28px;height:28px;background:transparent;color:{{ upFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .25s"><sc-if value="{{ upIdle }}" hint-placeholder-val="{{ true }}"><svg width="17" height="19" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 1.5h9.5L17 6v14.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12.5 1.5V6H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><text x="10" y="16.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="5.6" font-weight="700" fill="currentColor">JPG</text></svg></sc-if><sc-if value="{{ upBusy }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path dc-d="{{ upIcon }}"></path></svg></sc-if><input type="file" multiple webkitdirectory directory accept="image/*" onChange="{{ onUp }}" style="display:none"></label></div><div style="font-size:12.5px;font-weight:700;color:#5A6572">{{ counter }}</div></div>
+<div style="width:100%;aspect-ratio:4/3;position:relative;border-radius:18px;background:#1B2433;perspective:2400px;overflow:hidden">
+<sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
+<img dc-src="{{ under }}" alt="Drone fotoğrafı" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+<sc-if value="{{ flipping }}" hint-placeholder-val="{{ false }}"><div class="leaf {{ leafCls }}"><img dc-src="{{ leafSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1B2433;display:block"><div class="sh"></div></div></sc-if>
+<button type="button" onClick="{{ prev }}" aria-label="Önceki fotoğraf" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.72);color:#1B1B1D;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{ next }}" aria-label="Sonraki fotoğraf" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.72);color:#1B1B1D;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div style="position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:3"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{ d.go }}" aria-label="{{ d.aria }}" style="width:{{ d.w }};height:10px;border-radius:999px;border:0;padding:0;background:{{ d.bg }};cursor:pointer;transition:width .3s"></button></sc-for></div>
+</sc-if>
+<sc-if value="{{ noPhotos }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#B9C0C7;font:600 14px Inter,Arial,sans-serif"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Bu haftanın drone fotoğrafları henüz yüklenmedi</div></sc-if>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+// haftalık drone medyası: yayınlanan kalıcı liste (Claude günceller); sahibin yüklediği yeni dosyalar kendi tarayıcısında hemen görünür
+const SAHA_MEDIA = { photos: ['assets/576b311556e505ee0cbb435fd833d092.jpg', 'assets/6867e1fe62ae48e58f1b42e829383fb1.jpg', 'assets/01db6abfac93f9108d68c9d84985e53e.jpg', 'assets/e3c5e652b605fb0d52bb2f5d2697b58f.jpg'], video: '' };
+const SAHA_KEY = 'saha_media_v1';
+// seçilen klasördeki fotoğraflar bu tarayıcıda (IndexedDB) saklanır
+function sahaDb() { return new Promise((res, rej) => { const q = indexedDB.open('saha_foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('p'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+function sahaSave(blobs) { return sahaDb().then((db) => new Promise((res, rej) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').put(blobs, 'list'); t.oncomplete = () => res(); t.onerror = () => rej(t.error); })); }
+function sahaLoad() { return sahaDb().then((db) => new Promise((res) => { const t = db.transaction('p', 'readonly'); const g = t.objectStore('p').get('list'); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); })); }
+// büyük drone fotoğraflarını ekran için 2560 px'e küçült
+function sahaShrink(file) {
+  return new Promise((res) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => { const k = Math.min(1, 2560 / Math.max(im.naturalWidth, im.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob((b) => res(b || file), 'image/jpeg', 0.9); }; im.onerror = () => { URL.revokeObjectURL(u); res(null); }; im.src = u; });
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+componentDidMount() {
+  this._alive = true;
+  // GitHub: herkes için kaydedilmiş fotoğraf listesi
+  try { const r = window.localStorage.getItem(SAHA_KEY); const m = r ? JSON.parse(r) : null; if (m && m.photos && m.photos.length) { this.setState({ local: { photos: m.photos } }); return; } } catch (e) {}
+  try { sahaLoad().then((b) => { if (this._alive && b && b.length) this._show(b); }).catch(() => {}); } catch (e) {}
+}
+componentWillUnmount() { this._alive = false; clearTimeout(this._ft); clearTimeout(this._ut); (this._urls || []).forEach((u) => URL.revokeObjectURL(u)); }
+_show(blobs) { (this._urls || []).forEach((u) => URL.revokeObjectURL(u)); this._urls = blobs.map((b) => URL.createObjectURL(b)); this.setState({ local: { photos: this._urls }, idx: 0, flip: null }); }
+_media() { const l = (this.state || {}).local; return { photos: (l && l.photos && l.photos.length) ? l.photos : SAHA_MEDIA.photos, video: (l && l.video) || SAHA_MEDIA.video }; }
+_go(to, dir) {
+  const s = this.state || {}; const n = this._media().photos.length; if (n < 2 || s.flip) return;
+  to = ((to % n) + n) % n; const from = s.idx || 0; if (to === from) return;
+  if (!dir) dir = to > from ? 1 : -1;
+  this.setState({ flip: { from, to, dir } });
+  clearTimeout(this._ft); this._ft = setTimeout(() => this.setState({ idx: to, flip: null }), 900);
+}
+_upload(e) {
+  const files = Array.from((e && e.target && e.target.files) || []).filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name)); try { e.target.value = ''; } catch (er) {}
+  const done = (ok) => { this.setState({ upSt: ok ? 1 : 2 }); clearTimeout(this._ut); this._ut = setTimeout(() => this.setState({ upSt: 0 }), 5000); };
+  if (!files.length) { done(false); return; }
+  files.sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, 'tr', { numeric: true }));
+  this.setState({ upSt: 3 });
+  files.reduce((p, f) => p.then((acc) => sahaShrink(f).then((b) => { if (b) acc.push(b); return acc; })), Promise.resolve([])).then((blobs) => {
+    if (!blobs.length) { done(false); return; }
+    this._show(blobs);
+    if (window.ghEnabled && window.ghEnabled()) {
+      const stamp = Date.now();
+      blobs.reduce((p, b, i) => p.then((acc) => window.ghPutFile('assets/saha/' + stamp + '_' + String(i + 1).padStart(2, '0') + '.jpg', b, 'Saha fotoğrafı').then((path) => { acc.push(path); return acc; })), Promise.resolve([]))
+        .then((paths) => { try { window.localStorage.setItem(SAHA_KEY, JSON.stringify({ photos: paths })); } catch (er) {} done(true); }, () => done(false));
+      return;
+    }
+    sahaSave(blobs).catch(() => {}); done(true);
+  }).catch(() => done(false));
+}
+_rv0() {
+  const s = this.state || {}; const M = this._media(); const n = M.photos.length; const idx = Math.min(s.idx || 0, Math.max(0, n - 1)); const f = s.flip;
+  const up = s.upSt || 0;
+  const o = {
+    canUp: true, onUp: (e) => this._upload(e),
+    upBg: ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][up],
+    upIdle: up === 0, upBusy: up !== 0, upFg: ['#5A6572', '#2FA866', '#C9302C', '#8A96A3'][up],
+    upIcon: ['M12 16V4M7 9l5-5 5 5M5 20h14', 'M5 12.5l4.5 4.5L19 7.5', 'M6 6l12 12M18 6L6 18', 'M12 3a9 9 0 1 0 9 9'][up],
+    hasPhotos: n > 0, noPhotos: n === 0, counter: n ? (((f ? f.to : idx) + 1) + ' / ' + n) : '',
+    flipping: !!f, under: n ? M.photos[f ? (f.dir > 0 ? f.to : f.from) : idx] : '',
+    leafSrc: f ? M.photos[f.dir > 0 ? f.from : f.to] : '', leafCls: f ? (f.dir > 0 ? 'n' : 'p') : '',
+    prev: () => this._go(idx - 1, -1), next: () => this._go(idx + 1, 1),
+    dots: M.photos.map((_, i) => { const on = i === (f ? f.to : idx); return { w: on ? '26px' : '10px', bg: on ? '#FF6A13' : 'rgba(255,255,255,.7)', aria: (i + 1) + '. fotoğraf', go: () => this._go(i) }; }),
+    hasVideo: !!M.video, noVideo: !M.video, video: M.video
+  };
+  return o;
+}
+}
+</script>
+</body>
+</html>

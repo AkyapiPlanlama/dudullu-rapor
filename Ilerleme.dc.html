@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İlerleme Detay-1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">İlerleme Detay-1</h1>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+<sc-for list="{{ cards }}" as="k" hint-placeholder-count="4">
+<div style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:16px">
+<svg width="84" height="84" viewBox="0 0 84 84" style="flex:0 0 auto" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#E3E7EB" stroke-width="9"></circle><circle cx="42" cy="42" r="34" fill="none" stroke="{{ k.color }}" stroke-width="9" pathLength="100" stroke-dasharray="{{ k.dash }} 100" transform="rotate(-90 42 42)"></circle><text x="42" y="47" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#1B2433">{{ k.pct }}</text></svg>
+<div style="min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:18px;font-weight:700;color:#1B2433">{{ k.title }}</span><span style="padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:{{ k.tagBg }};color:{{ k.tagFg }}">{{ k.tag }}</span></div>
+<div style="font-size:12.5px;color:#3D4B5C;line-height:1.4">{{ k.l1 }}</div>
+<div style="font-size:12.5px;color:#5A6572;line-height:1.4">{{ k.l2 }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<div style="font-size:17px;font-weight:700;color:#1B2433;margin-right:6px">Blok Bazlı Disiplin İlerlemesi</div>
+<sc-for list="{{ groupChips }}" as="g" hint-placeholder-count="5">
+<a onClick="{{ g.pick }}" style="cursor:pointer;padding:7px 14px;border-radius:999px;font:600 12px Inter,Arial,sans-serif;border:1px solid {{ g.bd }};background:{{ g.bg }};color:{{ g.fg }};white-space:nowrap">{{ g.label }}</a>
+</sc-for>
+<label title="İş Programı Excel'ini Yükle" aria-label="İş Programı Excel'ini Yükle" style="flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ upFg }};transition:color .25s"><svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 1.5h9.5L17 6v14.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12.5 1.5V6H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><text x="10" y="16.2" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="5.6" font-weight="700" fill="currentColor">XLS</text></svg><input type="file" accept=".xlsx,.xlsm,.xls" onChange="{{ onUp }}" style="display:none"></label>
+<span style="margin-left:auto;font-size:11.5px;font-weight:600;color:#5A6572">{{ upMsg }}</span>
+</div>
+<div style="overflow-x:auto;border-radius:18px;border:1px solid #E3E7EB;background:#fff">
+<div style="min-width:700px">
+<div style="display:grid;grid-template-columns:minmax(230px,2.2fr) repeat(3,minmax(150px,1fr));align-items:center;background:#1B2433;color:#fff;font:600 12px Inter,Arial,sans-serif">
+<div style="padding:11px 12px">Disiplin</div>
+<div style="padding:8px 10px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6FA0F0;margin-right:6px"></span>C Blok<div style="font-weight:400;font-size:10.5px;color:#B9C0C7">1. Sıra</div></div>
+<div style="padding:8px 10px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF9A4D;margin-right:6px"></span>B Blok<div style="font-weight:400;font-size:10.5px;color:#B9C0C7">2. Sıra</div></div>
+<div style="padding:8px 10px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#5BC184;margin-right:6px"></span>A Blok<div style="font-weight:400;font-size:10.5px;color:#B9C0C7">3. Sıra</div></div>
+</div>
+<sc-for list="{{ mrows }}" as="r" hint-placeholder-count="10">
+<div style="display:grid;grid-template-columns:minmax(230px,2.2fr) repeat(3,minmax(150px,1fr));align-items:center;border-top:1px solid #EDF0F3;font:400 13px Inter,Arial,sans-serif;color:#1B2433;background:{{ r.bg }}">
+<div style="padding:9px 12px;font-weight:{{ r.fw }};color:{{ r.nameColor }}">{{ r.name }}</div>
+<div style="padding:7px 10px;display:{{ r.disp }};flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:5px;border-radius:3px;background:#EEF1F4"><div style="height:5px;border-radius:3px;background:#9AA6B4;width:{{ r.p1 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:10.5px;font-weight:600;color:#7A8694">{{ r.pt1 }}</span></div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;border-radius:5px;background:#E3E7EB"><div style="height:10px;border-radius:5px;background:#3F73C9;width:{{ r.c1 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:12px;font-weight:700">{{ r.t1 }}</span></div></div>
+<div style="padding:7px 10px;display:{{ r.disp }};flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:5px;border-radius:3px;background:#EEF1F4"><div style="height:5px;border-radius:3px;background:#9AA6B4;width:{{ r.p2 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:10.5px;font-weight:600;color:#7A8694">{{ r.pt2 }}</span></div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;border-radius:5px;background:#E3E7EB"><div style="height:10px;border-radius:5px;background:#F28A30;width:{{ r.c2 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:12px;font-weight:700">{{ r.t2 }}</span></div></div>
+<div style="padding:7px 10px;display:{{ r.disp }};flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:5px;border-radius:3px;background:#EEF1F4"><div style="height:5px;border-radius:3px;background:#9AA6B4;width:{{ r.p3 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:10.5px;font-weight:600;color:#7A8694">{{ r.pt3 }}</span></div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;border-radius:5px;background:#E3E7EB"><div style="height:10px;border-radius:5px;background:#3FA66B;width:{{ r.c3 }}"></div></div><span style="flex:0 0 44px;text-align:right;font-size:12px;font-weight:700">{{ r.t3 }}</span></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#5A6572"><span><span style="display:inline-block;width:22px;height:5px;border-radius:3px;background:#9AA6B4;vertical-align:middle;margin-right:6px"></span>Üstteki İnce Çubuk: Planlanan</span><span><span style="display:inline-block;width:22px;height:10px;border-radius:5px;background:#3F73C9;vertical-align:middle;margin-right:6px"></span>Alttaki Çubuk: Gerçekleşen</span><span>Yüzdeler, Disiplinin Toplamı İçinde O Blokta Planlanan / Gerçekleşen Payı Gösterir.</span></div>
+</div>
+
+<div style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:17px;font-weight:700;color:#1B2433">Fiziksel İlerleme Tablosu</div>
+<div style="overflow-x:auto;border-radius:14px;border:2px solid #1B2433;background:#fff">
+<div style="min-width:900px;font:400 13px Inter,Arial,sans-serif;color:#111111">
+<div style="display:grid;grid-template-columns:minmax(260px,3fr) 100px repeat(6,88px) minmax(170px,1.4fr);grid-template-rows:auto auto;background:#DCE3F3;font-weight:700;font-size:12.5px;text-align:center">
+<div style="grid-column:1;grid-row:1 / span 2;border-right:2px solid #1B2433;border-bottom:2px solid #1B2433"></div>
+<div style="grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;border-right:2px solid #1B2433;border-bottom:2px solid #1B2433;padding:8px 6px">İmalat Yüzdesi</div>
+<div style="grid-column:3 / span 3;grid-row:1;padding:7px;border-right:2px solid #1B2433;border-bottom:1px solid #1B2433">Haftalık</div>
+<div style="grid-column:6 / span 3;grid-row:1;padding:7px;border-right:2px solid #1B2433;border-bottom:1px solid #1B2433">Kümülatif</div>
+<div style="grid-column:9;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #1B2433;padding:8px 6px">Disiplin İlerlemesi</div>
+<div style="grid-column:3;grid-row:2;padding:7px 4px;border-right:1px solid #1B2433;border-bottom:2px solid #1B2433">Planlanan</div>
+<div style="grid-column:4;grid-row:2;padding:7px 4px;border-right:1px solid #1B2433;border-bottom:2px solid #1B2433">Gerçekleşen</div>
+<div style="grid-column:5;grid-row:2;padding:7px 4px;border-right:2px solid #1B2433;border-bottom:2px solid #1B2433">Fark</div>
+<div style="grid-column:6;grid-row:2;padding:7px 4px;border-right:1px solid #1B2433;border-bottom:2px solid #1B2433">Planlanan</div>
+<div style="grid-column:7;grid-row:2;padding:7px 4px;border-right:1px solid #1B2433;border-bottom:2px solid #1B2433">Gerçekleşen</div>
+<div style="grid-column:8;grid-row:2;padding:7px 4px;border-right:2px solid #1B2433;border-bottom:2px solid #1B2433">Fark</div>
+</div>
+<sc-for list="{{ trows }}" as="t" hint-placeholder-count="10">
+<div style="display:grid;grid-template-columns:minmax(260px,3fr) 100px repeat(6,88px) minmax(170px,1.4fr);align-items:stretch;border-top:1px solid #1B2433;font-weight:{{ t.fw }}">
+<div style="padding:8px 8px;background:#DCE3F3;border-right:2px solid #1B2433;display:flex;align-items:center">{{ t.name }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:2px solid #1B2433;display:flex;align-items:center;justify-content:center">{{ t.w }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:1px solid #CBD3E1;display:flex;align-items:center;justify-content:center">{{ t.wp }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:1px solid #CBD3E1;display:flex;align-items:center;justify-content:center">{{ t.wa }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:2px solid #1B2433;font-weight:700;display:flex;align-items:center;justify-content:center">{{ t.wd }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:1px solid #CBD3E1;display:flex;align-items:center;justify-content:center">{{ t.kp }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:1px solid #CBD3E1;display:flex;align-items:center;justify-content:center">{{ t.ka }}</div>
+<div style="padding:8px 4px;text-align:center;border-right:2px solid #1B2433;font-weight:700;display:flex;align-items:center;justify-content:center;background:{{ t.kdBg }};color:{{ t.kdFg }}">{{ t.kd }}</div>
+<div style="padding:6px 8px;display:flex;align-items:center"><div style="position:relative;width:100%;height:22px;display:{{ t.barDisp }};align-items:center"><div style="position:absolute;left:0;top:2px;height:18px;width:{{ t.bar }};background:linear-gradient(90deg,#3F73C9,#C9D8F5)"></div><span style="position:relative;width:100%;text-align:center;font-size:12px;font-weight:700">{{ t.barText }}</span></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="font-size:12.5px;font-weight:700;color:#D11919">* İş Programına Göre Kümülatifte Geride Kalan Disiplinler Kırmızı İle Gösterilmiştir.</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+// İş programı Excel'inin en altındaki özet tablo: disiplin bazında ağırlık, kümülatif ve haftalık planlanan/gerçekleşen, blok payları (oranlar 0-1)
+const IL1_KEY = 'il1_isprogrami_v2';
+const IL1_DATA = {"src":"Kitap3.xlsx","rows":{"KAZIVEDOLGUİŞLERİ":{"w":0.10910923688616574,"kp":0.026064491234416513,"ka":0.03677451431031222,"cp":0.0177,"ca":0.0189,"bp":0.008364491234416512,"ba":0.01787451431031222,"wp":0,"wa":0,"wd":0},"ZEMİNİYİLEŞTİRMEVEİKSAİŞLERİ":{"w":0.029810731204758075,"kp":0,"ka":0.002347707237228824,"cp":0,"ca":0.0021,"bp":0,"ba":0.00024770723722882405,"wp":0,"wa":0,"wd":0},"BETONARMEİŞLERİ":{"w":0.47646949404488365,"kp":0.05262089314786385,"ka":0.05605212623264726,"cp":0.05179788105696112,"ca":0.050945368392241355,"bp":0.0008230120909027278,"ba":0.005106757840405908,"wp":0.0018978810569611204,"wa":0.0007453683922413606,"wd":-0.0011525126647197598},"ÇELİKİŞLERİ":{"w":0.023742473191421254,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"İNCEİŞLER":{"w":0.08400171684475355,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"TERASİŞLERİ":{"w":0.00807890519667157,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"MOBİLYAİŞLERİ":{"w":0.0010829089281110646,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"TEZGAHİŞLERİ":{"w":0.0003317754254905062,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"KAPIİŞLERİ":{"w":0.017216433137465112,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"DOĞRAMAİŞLERİ":{"w":0.00614695687663724,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"DIŞCEPHEİŞLERİ":{"w":0.0390679359825467,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"İZOLASYONİŞLERİ":{"w":0.023053909065471827,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"TEMİZLİKİŞLERİ":{"w":0.0031448162551817103,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"ELEKTRİK":{"w":0.07054871132457637,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"MEKANİK":{"w":0.062024267578799905,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"DOĞALGAZİŞLERİ":{"w":0.007337904595423991,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"ALTYAPIİŞLERİ":{"w":0.024473930940741004,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0},"ÇEVREDÜZENLEMEVEDIŞSAHAPEYZAJİŞLERİ":{"w":0.01435789252090054,"kp":0,"ka":0,"cp":0,"ca":0,"bp":0,"ba":0,"wp":0,"wa":0,"wd":0}},"total":{"w":0.9999999999999996,"kp":0.07868538438228036,"ka":0.0951743477801883,"cp":0.06949788105696111,"ca":0.07194536839224136,"bp":0.00918750332531924,"ba":0.023228979387946953,"wp":0.0018978810569611204,"wa":0.0007453683922413606,"wd":-0.0011525126647197598},"date":"2026-12-04"};
+const il1N = (v) => String(v === null || v === undefined ? '' : v).toLocaleUpperCase('tr-TR').replace(/\(.*?\)/g, '').replace(/[^A-ZÇĞİÖŞÜ0-9]/g, '');
+const IL1_COLS = [
+  ['w', /[İI]MALAT Y[ÜU]ZDES/], ['kp', /K[ÜU]M[ÜU]LAT[İI]F PLAN/], ['ka', /K[ÜU]M[ÜU]LAT[İI]F GER/],
+  ['cp', /^C BLOK PLAN/], ['ca', /^C BLOK GER/], ['bp', /^B BLOK PLAN/], ['ba', /^B BLOK GER/], ['ap', /^A BLOK PLAN/], ['aa', /^A BLOK GER/],
+  ['wp', /HAFTALIK PLAN/], ['wa', /HAFTALIK GER/], ['wd', /HAFTALIK SAPMA/], ['name', /[İI]MALAT SINIFI/]
+];
+function il1Parse(rows, src) {
+  const U = (v) => String(v === null || v === undefined ? '' : v).toLocaleUpperCase('tr-TR').replace(/\s+/g, ' ').trim();
+  let hr = -1, map = null;
+  for (let r = rows.length - 1; r >= 0 && hr < 0; r--) {
+    const row = rows[r] || []; const m = {};
+    row.forEach((v, c) => { const u = U(v); if (!u) return; const hit = IL1_COLS.find((x) => !(x[0] in m) && x[1].test(u)); if (hit) m[hit[0]] = c; });
+    if ('name' in m && 'kp' in m && 'ka' in m) { hr = r; map = m; }
+  }
+  if (!map) throw new Error('Alttaki özet tablo bulunamadı');
+  const num = (v) => { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return v; const n = parseFloat(String(v).replace('%', '').replace(',', '.')); return isFinite(n) ? n : null; };
+  const out = { src, rows: {}, total: null, date: null };
+  for (let r = hr + 1; r < rows.length; r++) {
+    const row = rows[r] || []; const nm = U(row[map.name]); if (!nm) { if (Object.keys(out.rows).length) break; continue; }
+    const o = {}; Object.keys(map).forEach((k) => { if (k !== 'name') o[k] = num(row[map[k]]); });
+    if (/^TOPLAM/.test(nm)) { out.total = o; break; }
+    out.rows[il1N(nm)] = o;
+  }
+  for (let r = 0; r < Math.min(rows.length, 20) && !out.date; r++) { const row = rows[r] || []; row.forEach((v, c) => { if (!out.date && /RAPOR TAR/.test(U(v))) { for (let k = r; k < r + 3; k++) { const x = (rows[k] || [])[c]; if (x instanceof Date) { out.date = x.toISOString().slice(0, 10); break; } if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}/.test(x)) { out.date = x.slice(0, 10); break; } if (typeof x === 'number' && x > 30000) { out.date = new Date(Date.UTC(1899, 11, 30) + x * 864e5).toISOString().slice(0, 10); break; } } } }); }
+  if (!Object.keys(out.rows).length) throw new Error('Disiplin satırları bulunamadı');
+  return out;
+}
+function il1Xlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('Excel okuyucu yüklenemedi')); document.head.appendChild(sc); });
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+_data() {
+  if (this._d === undefined) { this._d = null; try { const r = window.localStorage.getItem(IL1_KEY); if (r) this._d = JSON.parse(r); } catch (e) {} }
+  return this._d || IL1_DATA;
+}
+_rv0() {
+const st = this.state || {};
+const gsel = st.group || 'all';
+const f2 = (n) => (n === null || n === undefined ? '' : n.toFixed(2).replace('.', ',') + '%');
+const f1 = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
+// disiplin listesi ve grupları sabit; değerler yüklenen iş programından gelir
+const DEF = [
+['Zemin İyileştirme Ve İksa İşleri', 'k'], ['Kazı Ve Dolgu İşleri', 'k'], ['Betonarme İşleri (Temel İzolasyon Dahil)', 'k'], ['Çelik İşleri', 'k'],
+['İnce İşler', 'i'], ['Teras İşleri', 'i'], ['Mobilya İşleri', 'i'], ['Tezgah İşleri', 'i'], ['Kapı İşleri', 'i'], ['Doğrama İşleri', 'i'], ['Dış Cephe İşleri', 'i'], ['İzolasyon İşleri', 'i'], ['Temizlik İşleri', 'i'],
+['Elektrik', 't'], ['Mekanik', 't'], ['Doğalgaz İşleri', 't'],
+['Altyapı İşleri', 'd'], ['Çevre Düzenleme Ve Dış Saha Peyzaj İşleri', 'd']
+];
+const D = this._data();
+const pct = (v) => (v === null || v === undefined ? null : v * 100);
+// [ad, grup, ağırlık, hP, hG, hFark, kP, kG, kFark, kritik, [C,B,A gerçekleşen pay %], [C,B,A planlanan pay %]]
+const RAW = DEF.map(([nm, g]) => {
+  const o = D.rows[il1N(nm)] || {}; const w = pct(o.w) || 0; const kp = pct(o.kp), ka = pct(o.ka);
+  const started = (kp || 0) > 0 || (ka || 0) > 0;
+  const kd = started ? (ka || 0) - (kp || 0) : null;
+  const wp = started ? (pct(o.wp) || 0) : null, wa = started ? (pct(o.wa) || 0) : null, wd = started ? (o.wd !== null && o.wd !== undefined ? pct(o.wd) : (wa - wp)) : null;
+  const share = (x) => (w > 0 && x ? (pct(x) / w) * 100 : 0);
+  return [nm, g, w, wp, wa, wd, started ? (kp || 0) : null, started ? (ka || 0) : null, kd, kd !== null && kd < -0.005, [share(o.ca), share(o.ba), share(o.aa)], [share(o.cp), share(o.bp), share(o.ap)]];
+});
+const sm = (i) => Math.round(RAW.reduce((a, r) => a + (r[i] || 0), 0) * 100) / 100;
+const T0 = D.total || {}; const TOTAL = T0.kp !== undefined && T0.kp !== null ? { w: 100, wp: pct(T0.wp) || 0, wa: pct(T0.wa) || 0, wd: T0.wd !== null && T0.wd !== undefined ? pct(T0.wd) : (pct(T0.wa) || 0) - (pct(T0.wp) || 0), kp: pct(T0.kp), ka: pct(T0.ka), kd: pct(T0.ka) - pct(T0.kp) } : { w: 100, wp: sm(3), wa: sm(4), wd: sm(5), kp: sm(6), ka: sm(7), kd: sm(8) };
+try { window.localStorage.setItem('ilerleme_toplam', JSON.stringify({ kp: TOTAL.kp, ka: TOTAL.ka, wa: TOTAL.wa })); } catch (e) {}
+const GN = { k: 'Kaba Yapı', i: 'İnce İşler Ve Cephe', t: 'Tesisat', d: 'Dış Saha' };
+const BC = ['#3F73C9', '#F28A30', '#3FA66B'];
+const BN = ['C Blok', 'B Blok', 'A Blok'];
+// blok genel ilerlemesi: disiplin ağırlıklarına göre
+const wsum = RAW.reduce((s, r) => s + r[2], 0);
+const bov = [0, 1, 2].map((i) => RAW.reduce((s, r) => s + r[2] * r[10][i], 0) / wsum);
+const bstart = [0, 1, 2].map((i) => RAW.filter((r) => r[10][i] > 0).length);
+const tags = [['1. Sıra', '#E8EEF9', '#2F5FA8'], ['2. Sıra', '#FDEBDD', '#B8571A'], ['3. Sıra', '#E5F3EA', '#2E7D4F']];
+const OVR = { kp: TOTAL.kp, ka: TOTAL.ka, kd: TOTAL.kd };
+// blok genel ilerlemeleri (C, B, A): kullanıcı her hafta bildirir; null = henüz girilmedi
+// blok bazında planlanan / gerçekleşen (C, B, A): Excel'in alt tablosundaki TOPLAM satırından; sütunu olmayan blok boş kalır
+const BP = [['cp', 'ca'], ['bp', 'ba'], ['ap', 'aa']].map(([kp, ka]) => { const a = T0[ka], p = T0[kp]; return (a === null || a === undefined) && (p === null || p === undefined) ? null : { kp: pct(p) || 0, ka: pct(a) || 0 }; });
+const BLOCKPCT = BP.map((b) => (b ? b.ka : null));
+// Ana Sayfa'daki Blok Genel İlerlemeleri bu değerleri okur
+try { window.localStorage.setItem('blok_genel', JSON.stringify({ C: BLOCKPCT[0], B: BLOCKPCT[1], A: BLOCKPCT[2] })); } catch (e) {}
+const pf = (v) => (v === 0 ? '%0' : '%' + v.toFixed(2).replace('.', ','));
+const cards = [{ title: 'Proje Geneli', color: '#2E9B4E', dash: OVR.ka, pct: pf(OVR.ka), tag: 'Kümülatif', tagBg: '#E1F3E7', tagFg: '#1E7A3C', l1: 'Planlanan ' + pf(OVR.kp) + ' · Gerçekleşen ' + pf(OVR.ka), l2: 'Fark ' + (OVR.kd >= 0 ? '+' : '−') + Math.abs(OVR.kd).toFixed(2).replace('.', ',') + ' Puan' }];
+[0, 1, 2].forEach((i) => { const b = BP[i]; const d = b ? b.ka - b.kp : 0; cards.push({ title: BN[i], color: BC[i], dash: b ? b.ka : 0, pct: b ? pf(b.ka) : '—', tag: tags[i][0], tagBg: tags[i][1], tagFg: tags[i][2], l1: b ? 'Planlanan ' + pf(b.kp) + ' · Gerçekleşen ' + pf(b.ka) : bstart[i] + ' / ' + RAW.length + ' Disiplin Başladı', l2: b ? 'Fark ' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2).replace('.', ',') + ' Puan' : 'İlerleme Henüz Girilmedi' }); });
+const chip = (key, label) => { const on = gsel === key; return { label, bg: on ? '#1B2433' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4B5C', bd: on ? '#1B2433' : '#CBD1D7', pick: () => this.setState({ group: key }) }; };
+const groupChips = [chip('all', 'Tümü'), chip('k', GN.k), chip('i', GN.i), chip('t', GN.t), chip('d', GN.d)];
+const mrows = [];
+let last = '';
+RAW.forEach((r) => {
+if (gsel !== 'all' && r[1] !== gsel) return;
+if (r[1] !== last) {
+last = r[1];
+mrows.push({ name: GN[r[1]], fw: '700', nameColor: '#1B2433', bg: '#EEF1F4', w: '', disp: 'none', gdisp: 'none', c1: '0%', c2: '0%', c3: '0%', t1: '', t2: '', t3: '', p1: '0%', p2: '0%', p3: '0%', pt1: '', pt2: '', pt3: '', g: '' });
+}
+const p = (i) => r[10][i];
+const tx = (v) => (v > 0 ? f1(v) + '%' : '—'); const q = (i) => r[11][i]; const ptx = (v) => (v > 0 ? 'P ' + f1(v) + '%' : '');
+mrows.push({ name: r[0], fw: '600', nameColor: '#1B2433', bg: '#FFFFFF', w: f2(r[2]), disp: 'flex', gdisp: 'flex',
+c1: Math.min(100, p(0)) + '%', c2: Math.min(100, p(1)) + '%', c3: Math.min(100, p(2)) + '%', t1: tx(p(0)), t2: tx(p(1)), t3: tx(p(2)),
+p1: Math.min(100, q(0)) + '%', p2: Math.min(100, q(1)) + '%', p3: Math.min(100, q(2)) + '%', pt1: ptx(q(0)), pt2: ptx(q(1)), pt3: ptx(q(2)),
+g: r[7] === null ? '—' : Math.round((r[7] / r[2]) * 100) + '%' });
+});
+const trows = RAW.map((r) => {
+const pc = r[7] === null ? null : Math.round((r[7] / r[2]) * 100);
+const crit = r[9];
+return { name: r[0], fw: '400', w: f2(r[2]), wp: f2(r[3]), wa: f2(r[4]), wd: f2(r[5]), kp: f2(r[6]), ka: f2(r[7]), kd: f2(r[8]),
+kdBg: crit ? '#C00000' : 'transparent', kdFg: crit ? '#FFFFFF' : '#111111', bar: pc === null ? '0%' : Math.min(100, pc) + '%', barText: pc === null ? '' : pc + '%', barDisp: pc === null ? 'none' : 'flex' };
+});
+trows.push({ name: 'Fiziksel İlerleme', fw: '700', w: f2(TOTAL.w), wp: f2(TOTAL.wp), wa: f2(TOTAL.wa), wd: f2(TOTAL.wd), kp: f2(TOTAL.kp), ka: f2(TOTAL.ka), kd: f2(TOTAL.kd), kdBg: 'transparent', kdFg: '#111111', bar: '0%', barText: '', barDisp: 'none' });
+const up = st.upSt || 0;
+return { cards, groupChips, mrows, trows,
+  upFg: ['#5A6572', '#2FA866', '#C9302C', '#8A96A3'][up], upMsg: st.upMsg || '',
+  onUp: (e) => {
+    const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return; try { e.target.value = ''; } catch (er) {}
+    this.setState({ upSt: 3, upMsg: 'Okunuyor…' });
+    Promise.all([il1Xlsx(), file.arrayBuffer()]).then(([X, buf]) => {
+      const wb = X.read(buf, { type: 'array', cellDates: true }); let res = null, err = null;
+      wb.SheetNames.some((n) => { try { res = il1Parse(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null }), file.name); return true; } catch (x) { err = x; return false; } });
+      if (!res) throw err || new Error('Tablo bulunamadı');
+      try { window.localStorage.setItem(IL1_KEY, JSON.stringify(res)); } catch (er) {}
+      this._d = res; this.setState({ upSt: 1, upMsg: '' });
+    }).catch((x) => this.setState({ upSt: 2, upMsg: 'Okunamadı: ' + (x && x.message ? x.message : x) }));
+    clearTimeout(this._upT); this._upT = setTimeout(() => this.setState({ upSt: 0 }), 6000);
+  } };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>4D İlerleme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">4D İlerleme</h1>
+</div>
+</div>
+<div style="display:flex;gap:16px;align-items:stretch;flex-wrap:wrap">
+<div style="flex:0 0 360px;max-width:100%;display:flex;flex-direction:column;gap:12px">
+<div style="background:#FFFFFF;border-radius:22px;padding:16px 18px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><span style="font-size:15px;font-weight:700;color:#1B2433">Blok Betonarme İlerlemesi</span><span style="font-size:11px;font-weight:600;color:#5A6572">Dökülen / Toplam Alan</span></div>
+<sc-for list="{{ sums }}" as="m" hint-placeholder-count="4">
+<div style="margin-bottom:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#1B2433"><b>{{ m.name }}</b><span><sc-if value="{{ m.hasIn }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:#5A6572;margin-right:8px"><input value="{{ m.dv }}" onChange="{{ m.onD }}" onBlur="{{ m.onDB }}" onKeyDown="{{ m.onDK }}" inputmode="decimal" aria-label="Dökülen alan" style="width:{{ m.dw }};padding:0;margin:0;border:0;outline:none;background:transparent;font:inherit;color:inherit;text-align:right;cursor:text">{{ m.tot }}</span></sc-if><sc-if value="{{ m.noIn }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;font-weight:600;color:#5A6572;margin-right:8px">{{ m.sub }}</span></sc-if><b>%{{ m.t }}</b></span></div>
+<div style="height:6px;border-radius:999px;background:#E9ECEF;margin-top:4px;overflow:hidden"><div style="height:100%;width:{{ m.w }};background:{{ m.col }}"></div></div>
+</div>
+</sc-for>
+</div>
+<div style="background:#FFFFFF;border-radius:22px;padding:14px 14px 10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px"><span style="font-size:15px;font-weight:700;color:#1B2433">Kat Bazlı İlerleme</span><span style="font-size:11px;font-weight:600;color:#5A6572">Gerçekleşen %</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;gap:0;font-size:10.5px;font-weight:700;color:#5A6572;padding:0 8px 4px"><span>Kat · Kot</span><span style="text-align:center">C</span><span style="text-align:center">B</span><span style="text-align:center">A</span></div>
+<a role="button" onClick="{{ pick9 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg9 }};color:{{ fg9 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Çatı <span style="font-weight:500;opacity:.7">172,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg9 }}">{{ cC9 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg9 }}">{{ cB9 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg9 }}">{{ cA9 }}</span>
+</a>
+<a role="button" onClick="{{ pick8 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg8 }};color:{{ fg8 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2.NK <span style="font-weight:500;opacity:.7">167,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg8 }}">{{ cC8 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg8 }}">{{ cB8 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg8 }}">{{ cA8 }}</span>
+</a>
+<a role="button" onClick="{{ pick7 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg7 }};color:{{ fg7 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.NK (Asma Kat) <span style="font-weight:500;opacity:.7">163,50</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg7 }}">{{ cC7 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg7 }}">{{ cB7 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg7 }}">{{ cA7 }}</span>
+</a>
+<a role="button" onClick="{{ pick6 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg6 }};color:{{ fg6 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ZK <span style="font-weight:500;opacity:.7">160,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg6 }}">{{ cC6 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg6 }}">{{ cB6 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg6 }}">{{ cA6 }}</span>
+</a>
+<a role="button" onClick="{{ pick5 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg5 }};color:{{ fg5 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.BK (Asma Kat) <span style="font-weight:500;opacity:.7">156,20</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg5 }}">{{ cC5 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg5 }}">{{ cB5 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg5 }}">{{ cA5 }}</span>
+</a>
+<a role="button" onClick="{{ pick4 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg4 }};color:{{ fg4 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2.BK <span style="font-weight:500;opacity:.7">152,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg4 }}">{{ cC4 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg4 }}">{{ cB4 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg4 }}">{{ cA4 }}</span>
+</a>
+<a role="button" onClick="{{ pick3 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg3 }};color:{{ fg3 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3.BK (Asma Kat) <span style="font-weight:500;opacity:.7">148,20</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg3 }}">{{ cC3 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg3 }}">{{ cB3 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg3 }}">{{ cA3 }}</span>
+</a>
+<a role="button" onClick="{{ pick2 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg2 }};color:{{ fg2 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4.BK <span style="font-weight:500;opacity:.7">144,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg2 }}">{{ cC2 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg2 }}">{{ cB2 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg2 }}">{{ cA2 }}</span>
+</a>
+<a role="button" onClick="{{ pick1 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg1 }};color:{{ fg1 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5.BK (Asma Kat) <span style="font-weight:500;opacity:.7">140,50</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg1 }}">{{ cC1 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg1 }}">{{ cB1 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg1 }}">{{ cA1 }}</span>
+</a>
+<a role="button" onClick="{{ pick0 }}" style="display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px;align-items:center;min-height:30px;padding:0 8px;border-radius:10px;cursor:pointer;background:{{ bg0 }};color:{{ fg0 }};text-decoration:none">
+<span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Temel <span style="font-weight:500;opacity:.7">137,00</span></span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg0 }}">{{ cC0 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg0 }}">{{ cB0 }}</span>
+<span style="text-align:center;font-size:12px;font-weight:700;color:{{ fg0 }}">{{ cA0 }}</span>
+</a>
+
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 4px 4px">
+<sc-for list="{{ modeChips }}" as="c" hint-placeholder-count="3"><a role="button" onClick="{{ c.pick }}" style="min-height:32px;padding:0 11px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:1px solid rgba(27,36,51,.14)">{{ c.label }}</a></sc-for>
+</div>
+</div>
+<div style="background:#FFFFFF;border-radius:22px;padding:16px 18px">
+<div style="font-size:15px;font-weight:700;color:#1B2433;margin-bottom:8px">İlerleme Giriş Paneli</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:8px 10px;border-radius:12px;background:#F7F8FA;border:1px solid rgba(27,36,51,.1)">
+<span style="font:600 11px Inter,Arial,sans-serif;color:#5A6572">{{ planInfo }}</span>
+<sc-if value="{{ hasPlanMsg }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px Inter,Arial,sans-serif;color:#B42318">{{ planMsg }}</span></sc-if>
+</div>
+<div style="font-size:11px;font-weight:600;color:#5A6572;margin-bottom:5px">Blok</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<sc-for list="{{ blkChips }}" as="c" hint-placeholder-count="4"><a role="button" onClick="{{ c.pick }}" style="min-height:32px;padding:0 12px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:1px solid rgba(27,36,51,.14)">{{ c.label }}</a></sc-for>
+</div>
+<sc-if value="{{ noBlk }}" hint-placeholder-val="{{ false }}"><div style="font-size:11.5px;color:#5A6572;margin-bottom:8px">Döküm Bölgelerini Görmek İçin Bir Blok Seçin Veya Modelde Döşemeye Tıklayın.</div></sc-if>
+<sc-if value="{{ hasBlk }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:11px;font-weight:600;color:#5A6572;margin-bottom:5px">{{ zoneTitle }}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<sc-for list="{{ zoneChips }}" as="c" hint-placeholder-count="10"><a role="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:44px;border-radius:12px;padding:4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;background:{{ c.bg }};color:{{ c.fg }};border:{{ c.bd }};text-decoration:none"><span style="font:800 13px Inter,Arial,sans-serif">{{ c.label }}</span><span style="font:600 10.5px Inter,Arial,sans-serif;opacity:.85">{{ c.sub }}</span></a></sc-for>
+</div>
+<sc-if value="{{ hasAz }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:10px;border:1px solid rgba(27,36,51,.12);border-radius:14px;padding:10px;background:#F7F8FA">
+<div style="font:700 12.5px Inter,Arial,sans-serif;color:#1B2433;margin-bottom:2px">{{ azTitle }}</div>
+<div style="font:600 11px Inter,Arial,sans-serif;color:#5A6572;margin-bottom:8px">Hangi Kata Kadar Yükseldi? Seçilen Kat Ve Altındakiler Tamamlandı Sayılır.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+<sc-for list="{{ reachBtns }}" as="r" hint-placeholder-count="11"><a role="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="min-height:32px;border-radius:9px;padding:0 9px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 11.5px Inter,Arial,sans-serif;background:{{ r.bg }};color:{{ r.fg }};border:{{ r.bd }};text-decoration:none"><span>{{ r.label }}</span><span style="opacity:.7;font-size:10.5px">{{ r.kot }}</span></a></sc-for>
+</div>
+<a role="button" onClick="{{ resetAz }}" style="min-height:32px;border-radius:999px;margin-top:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font:600 11.5px Inter,Arial,sans-serif;background:#fff;color:#1B2433;border:1px solid rgba(27,36,51,.18)">Henüz Başlanmadı</a>
+</div>
+</sc-if>
+</sc-if>
+<div style="font-size:11.5px;color:#5A6572;margin:9px 0">Seçili Bölge: <b style="color:#1B2433">{{ selCnt }}</b> <span style="opacity:.85">{{ lastCell }}</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<a role="button" onClick="{{ paintDone }}" style="min-height:34px;padding:0 12px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;background:#2FA866;color:#fff">Tamamlandı</a>
+<a role="button" onClick="{{ paintWork }}" style="min-height:34px;padding:0 12px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;background:#FF6A13;color:#fff">Çalışma Var</a>
+<a role="button" onClick="{{ paintNone }}" style="min-height:34px;padding:0 12px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;background:#E3E7EB;color:#1B2433">Boyamayı Kaldır</a>
+<a role="button" onClick="{{ clearSel }}" style="min-height:34px;padding:0 12px;border-radius:999px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;background:#fff;color:#1B2433;border:1px solid rgba(27,36,51,.2)">Seçimi Temizle</a>
+</div>
+<a role="button" onClick="{{ clearAll }}" style="min-height:34px;border-radius:999px;margin-top:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font:600 11.5px Inter,Arial,sans-serif;background:#FFF4F0;color:#B8470A;border:1px dashed #F0A57A">Tüm Boyamaları Temizle (Geliştirme)</a>
+</div>
+</div>
+<div style="flex:1 1 560px;min-width:0;position:relative;height:820px;background:linear-gradient(180deg,#F6F7F9 0%,#E6EAEE 100%);border:1px solid rgba(255,255,255,.9);border-radius:28px;overflow:hidden">
+<canvas ref="{{ cvRef }}" aria-label="Ticarethane Dudullu Betonarme 3B Modeli" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab"></canvas>
+<div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden">
+<sc-for list="{{ zLines }}" as="l" hint-placeholder-count="0"><div style="position:absolute;left:{{ l.x }};top:{{ l.y }};width:{{ l.w }};height:1px;background:#1B1B1D;opacity:{{ l.o }};transform-origin:0 50%;transform:rotate({{ l.a }})"></div><div style="position:absolute;left:{{ l.x }};top:{{ l.y }};width:{{ l.d }};height:{{ l.d }};margin:{{ l.dm }};border-radius:50%;background:#1B1B1D;box-shadow:0 0 0 1px rgba(255,255,255,.9)"></div></sc-for>
+<sc-for list="{{ zLabels }}" as="z" hint-placeholder-count="0"><span style="position:absolute;left:{{ z.x }};top:{{ z.y }};transform:translate(-50%,-50%);padding:1px 6px;border-radius:6px;background:{{ z.bg }};color:{{ z.fg }};font:700 {{ z.fs }} Inter,Arial,sans-serif;white-space:nowrap;letter-spacing:.3px">{{ z.t }}</span></sc-for>
+</div>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font:600 14px Inter,Arial,sans-serif;color:#5A6572;pointer-events:none">{{ loadMsg }}</div></sc-if>
+
+<div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px">
+<a role="button" onClick="{{ toggleSpin }}" aria-label="Modeli 360 Derece Döndür" title="Modeli 360° Döndür" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18);background:{{ spinBg }};color:{{ spinFg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9"></path><path d="M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"></path></svg></a>
+<a role="button" onClick="{{ zoomIn }}" aria-label="Yakınlaştır" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18)">+</a>
+<a role="button" onClick="{{ zoomOut }}" aria-label="Uzaklaştır" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18)">−</a>
+<a role="button" onClick="{{ goHome }}" aria-label="Başa Dön" title="Başa Dön" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18);background:#fff;color:#1B2433"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg></a>
+<a role="button" onClick="{{ toggleLate }}" aria-pressed="{{ lateOn }}" aria-label="Gecikmedeki Yerleri Göster/Gizle" title="Gecikmedeki Yerleri Göster/Gizle" style="width:44px;height:44px;border-radius:50%;background:{{ lateBg }};color:{{ lateFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></a>
+</div>
+<div style="position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;flex-wrap:nowrap;white-space:nowrap;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 15px;font:600 11.5px Inter,Arial,sans-serif;color:#2F3943;pointer-events:none">
+<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2FA866;margin-right:5px;vertical-align:-1px"></i>Tamamlandı</span>
+<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#FF6A13;margin-right:5px;vertical-align:-1px"></i>Çalışma Var</span>
+<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#DB3333;margin-right:5px;vertical-align:-1px"></i>Gecikmede (Planlanan)</span>
+<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#DCDFE3;border:1px solid #B9BFC6;margin-right:5px;vertical-align:-1px"></i>Başlanmadı</span>
+<span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2978D6;margin-right:5px;vertical-align:-1px"></i>Seçili</span>
+</div>
+<div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px)">
+<div style="background:rgba(255,255,255,.94);border-radius:16px;padding:8px 12px;box-shadow:0 4px 14px rgba(27,36,51,.12);font:600 11.5px Inter,Arial,sans-serif;color:#5A6572;white-space:nowrap;flex:0 0 auto;height:52px;box-sizing:border-box;display:flex;align-items:center">
+<div style="display:flex;align-items:center;gap:6px"><span>Bloklar</span><sc-for list="{{ visChips }}" as="c" hint-placeholder-count="3"><a role="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:30px;padding:0 12px;border-radius:999px;font:700 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:{{ c.bg }};color:{{ c.fg }};border:1px solid rgba(27,36,51,.16)"><i style="width:10px;height:10px;border-radius:50%;background:{{ c.dot }};box-shadow:inset 0 0 0 1px rgba(27,36,51,.25)"></i>{{ c.label }}</a></sc-for></div>
+</div>
+<div style="background:rgba(255,255,255,.94);border-radius:16px;padding:8px 12px;box-shadow:0 4px 14px rgba(27,36,51,.12);font:600 11.5px Inter,Arial,sans-serif;color:#5A6572;white-space:nowrap;flex:0 1 auto;height:52px;box-sizing:border-box;display:flex;align-items:center">
+<a role="button" onClick="{{ toggleGhost }}" aria-pressed="{{ ghostOn }}" title="Dökülmemiş alanları hayalet göster" style="min-height:30px;padding:0 12px;margin-right:12px;border-radius:999px;font:700 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:{{ ghostBg }};color:{{ ghostFg }};border:1px solid rgba(27,36,51,.16)"><i style="width:10px;height:10px;border-radius:50%;background:#2FA866;box-shadow:0 0 0 3px rgba(47,168,102,.22)"></i>Sadece Dökülenler</a><label style="display:flex;align-items:center;gap:6px"><span>Katları Ayır</span><input type="range" min="0" max="1" step="0.01" value="{{ explode }}" onInput="{{ setExplode }}" aria-label="Katları Birbirinden Ayır" style="width:130px;accent-color:#1B1B1D"></label>
+</div>
+</div>
+
+
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+function kvDecode(m) {
+  const bin = atob(m.data);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const ds = new DecompressionStream('gzip');
+  const stream = new Blob([u8]).stream().pipeThrough(ds);
+  return new Response(stream).arrayBuffer().then((buf) => {
+    const nv = m.nv, nt = m.nt;
+    let o = 0;
+    const P = new Uint16Array(buf, o, nv * 3); o += nv * 6;
+    const Lv = new Uint8Array(buf, o, nv); o += nv;
+    const Ty = new Uint8Array(buf, o, nv); o += nv;
+    const pad = new Uint8Array(buf.slice(o, o + nt * 12));
+    const D = new Int32Array(pad.buffer);
+    const I = new Uint32Array(nt * 3);
+    let acc = 0;
+    for (let i = 0; i < D.length; i++) { acc += D[i]; I[i] = acc; }
+    return { P: new Uint16Array(P), Lv: new Uint8Array(Lv), Ty: new Uint8Array(Ty), I };
+  });
+}
+
+function kvMat4Persp(fovy, asp, n, f) {
+  const t = 1 / Math.tan(fovy / 2), r = new Float32Array(16);
+  r[0] = t / asp; r[5] = t; r[10] = (f + n) / (n - f); r[11] = -1; r[14] = 2 * f * n / (n - f);
+  return r;
+}
+function kvMat4Look(e, c, u) {
+  let zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2];
+  let l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
+  let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx;
+  l = Math.hypot(xx, xy, xz); xx /= l; xy /= l; xz /= l;
+  const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+  return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+    -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]);
+}
+function kvMul(a, b) {
+  const r = new Float32Array(16);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; r[i * 4 + j] = s;
+  }
+  return r;
+}
+
+const KV_VS = `#version 300 es
+in vec3 aP; in float aL; in float aT;
+uniform mat4 uMVP; uniform vec3 uO; uniform float uQ; uniform float uExp;
+out vec3 vW; flat out int vL; flat out int vT;
+void main(){ int L = int(aL + 0.5); int T = int(aT + 0.5); if (T == 0 && (L == 1 || L == 3 || L == 5 || L == 7)) L += 1; if (L > 10) L = 10; vec3 w = uO + aP * uQ; vW = w; vL = L; vT = T; vec3 q = w; q.z += uExp * float(min(L, 9)) * 9.0; gl_Position = uMVP * vec4(q, 1.0); }`;
+
+const KV_FS = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+in vec3 vW; flat in int vL; flat in int vT;
+uniform sampler2D uZn; uniform sampler2D uSt;
+uniform int uNZ;
+uniform int uMaxL; uniform int uOnlyL; uniform int uMask; uniform int uMode; uniform int uGhost; uniform int uPass;
+uniform vec3 uEye;
+out vec4 o;
+// gerçekçi beton yüzeyi: değer gürültüsü
+float kh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float kn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(kh(i), kh(i + vec2(1.0, 0.0)), f.x), mix(kh(i + vec2(0.0, 1.0)), kh(i + vec2(1.0, 1.0)), f.x), f.y); }
+float kfbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * kn(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }
+int zoneOf(vec2 p){
+  if (p.y < 86.0 || (p.y < 96.5 && p.x > 169.5 && p.x < 280.0) || (vL >= 3 && (p.y < 88.0 || (p.y < 91.5 && p.x < 72.0) || (p.y < 96.5 && p.x > 137.0)))) return 0;
+  int bb = p.x >= 214.0 ? 2 : 1;
+  if (bb == 2) {
+    if (p.y > 238.5) return p.x > 247.0 ? 24 : 23;
+    if (p.x > 278.6) { if (p.y < 121.5) return 26; if (p.y < 142.2) return 25; if (p.y < 173.6) return 32; if (p.y < 206.6) return 33; return 14; }
+  } else {
+    if (p.x < 73.0) { if (p.y < 127.0) return 29; if (p.y < 183.0) return 30; return 31; }
+    if (p.y > 264.0) return p.x < 104.5 ? 27 : 28;
+  }
+  int best = bb == 1 ? 1 : 13; float bd = 1e18;
+  for (int i = 1; i < 23; i++) {
+    if (i >= uNZ) break;
+    if (int(texelFetch(uZn, ivec2(i, 1), 0).r + 0.5) != bb) continue;
+    vec4 r = texelFetch(uZn, ivec2(i, 0), 0);
+    float dx = max(max(r.x - p.x, 0.0), p.x - r.z);
+    float dy = max(max(r.y - p.y, 0.0), p.y - r.w);
+    float d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+void main(){
+  if (vL > uMaxL) discard;
+  if (uOnlyL >= 0 && vL != uOnlyL) discard;
+  int z = zoneOf(vW.xy);
+  int b = int(texelFetch(uZn, ivec2(z, 1), 0).r + 0.5);
+  if (((uMask >> b) & 1) == 0) discard;
+  bool paint = (vT == 0 || vT == 1 || vT == 3);
+  if (uMode == 1) {
+    if (!paint) { o = vec4(0.0, 0.0, 0.0, 1.0); return; }
+    o = vec4(float(z + 1) / 255.0, float(vL + 1) / 255.0, 1.0, 1.0);
+    return;
+  }
+  vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+  vec3 V = normalize(uEye - vW);
+  if (dot(n, V) < 0.0) n = -n;
+  vec3 bc = b == 0 ? vec3(0.87, 0.83, 0.77) : (b == 1 ? vec3(0.75, 0.80, 0.87) : vec3(0.85, 0.78, 0.81));
+  int gst = 0;
+  if (paint) gst = int(texelFetch(uSt, ivec2(z, vL), 0).r * 255.0 + 0.5);
+  bool solid = uGhost == 0 || gst > 0 || vT == 5 || texelFetch(uSt, ivec2(z, vL), 0).g > 0.5;
+  if (uPass == 0 && !solid) discard;
+  if (uPass == 1 && solid) discard;
+  vec3 col = vT == 0 ? bc * 0.86 : (vT == 3 ? bc * 0.78 : (vT == 4 ? vec3(0.36, 0.40, 0.45) : (vT == 5 ? vec3(0.87, 0.885, 0.90) : bc)));
+  if (paint) {
+    vec4 s = texelFetch(uSt, ivec2(z, vL), 0);
+    int st = int(s.r * 255.0 + 0.5);
+    if (st == 2) col = vT == 0 ? vec3(0.15, 0.56, 0.34) : vec3(0.184, 0.659, 0.400);
+    else if (st == 1) col = vT == 0 ? vec3(0.90, 0.36, 0.06) : vec3(1.0, 0.416, 0.075);
+    else if (st == 3) col = vT == 0 ? vec3(0.72, 0.13, 0.13) : vec3(0.86, 0.20, 0.20);
+    if (s.g > 0.5) col = mix(col, vec3(0.16, 0.47, 0.84), 0.6);
+    if (vT == 1 && z > 0 && n.z > 0.9) {
+      vec4 r = texelFetch(uZn, ivec2(z, 0), 0);
+      float dd = min(min(vW.x - r.x, r.z - vW.x), min(vW.y - r.y, r.w - vW.y));
+      float w = max(0.04, 0.28 * (fwidth(vW.x) + fwidth(vW.y)));
+      if (dd >= 0.0 && dd < w) col = mix(col, vec3(0.106, 0.106, 0.114), 0.45);
+    }
+  }
+  vec3 L1 = normalize(vec3(-0.45, -0.7, 0.85));
+  vec3 L2 = normalize(vec3(0.6, 0.35, 0.4));
+  // beton dokusu: döşeme ve elemanlarda hafif leke, agrega ve kalıp izi
+  if (vT != 4 && vT != 5) {
+    vec2 tp = abs(n.z) > 0.7 ? vW.xy : (abs(n.x) > abs(n.y) ? vW.yz : vW.xz);
+    float g = kfbm(tp * 0.18) * 0.55 + kfbm(tp * 1.7) * 0.45;
+    bool stc = paint && gst > 0;
+    if (!stc) { float lu = dot(col, vec3(0.333)); col = mix(col, vec3(lu * 1.02, lu, lu * 0.95), 0.35); }
+    float k = stc ? 0.08 : 0.24;
+    col *= 1.0 + (g - 0.5) * k;
+    col *= 1.0 + (kh(floor(tp * 9.0)) - 0.5) * (stc ? 0.025 : 0.06);
+    if (vT == 1 && n.z < -0.7) {
+      vec2 f = fract(vW.xy / vec2(1.25, 2.5));
+      float e = min(min(f.x, 1.0 - f.x) * 1.25, min(f.y, 1.0 - f.y) * 2.5);
+      col *= mix(0.86, 1.0, smoothstep(0.0, 0.05, e));
+    }
+    if (vT == 1 && abs(n.z) < 0.35) col *= 0.88;
+  }
+  vec3 sky = vec3(0.93, 0.96, 1.02), gnd = vec3(0.80, 0.76, 0.70);
+  float up = n.z * 0.5 + 0.5;
+  vec3 amb = mix(gnd, sky, up) * 0.46;
+  vec3 sun = vec3(1.04, 0.99, 0.92);
+  vec3 dl = amb + sun * 0.48 * max(dot(n, L1), 0.0) + vec3(0.80, 0.86, 0.95) * 0.15 * max(dot(n, L2), 0.0);
+  vec3 c = col * dl * mix(0.90, 1.04, up);
+  if (vT != 4 && vT != 5 && n.z > 0.7) { vec3 H = normalize(L1 + V); c += vec3(1.0, 0.98, 0.94) * pow(max(dot(n, H), 0.0), 36.0) * 0.07; }
+  float dist = length(uEye - vW);
+  c = mix(c, vec3(0.91, 0.92, 0.94), clamp((dist - 380.0) / 900.0, 0.0, 0.45));
+  if (uPass == 1) {
+    float rim = 1.0 - abs(dot(n, V));
+    o = vec4(mix(vec3(0.62, 0.68, 0.76), c, 0.35), 0.04 + 0.11 * rim);
+    return;
+  }
+  o = vec4(c, 1.0);
+}`;
+
+function kvCreate(canvas, m, geo, zones) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, KV_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, KV_FS));
+  gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aL'); gl.bindAttribLocation(pr, 2, 'aT');
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const buf = (data, loc, size, type) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, false, 0, 0); };
+  buf(geo.P, 0, 3, gl.UNSIGNED_SHORT); buf(geo.Lv, 1, 1, gl.UNSIGNED_BYTE); buf(geo.Ty, 2, 1, gl.UNSIGNED_BYTE);
+  const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.I, gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+  const znd = new Float32Array(64 * 2 * 4);
+  zones.forEach((zz, i) => { znd[i * 4] = zz.r[0]; znd[i * 4 + 1] = zz.r[1]; znd[i * 4 + 2] = zz.r[2]; znd[i * 4 + 3] = zz.r[3]; znd[(64 + i) * 4] = zz.b; });
+  const axT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, axT);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 64, 2, 0, gl.RGBA, gl.FLOAT, znd);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const stD = new Uint8Array(64 * 16 * 4);
+  const stT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, stT);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 64, 16, 0, gl.RGBA, gl.UNSIGNED_BYTE, stD);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const V = {
+    yaw: 2.42, pitch: 0.48, dist: 600, tgt: [186, 140, 18],
+    maxL: 10, onlyL: -1, blk: -1, mask: 7, explode: 0, ghost: 0, dirty: true, raf: 0
+  };
+  let fbo = null, fbT = null, fbD = null, fbW = 0, fbH = 0;
+  function mats() {
+    const w = canvas.width, h = canvas.height;
+    const cp = Math.cos(V.pitch);
+    const e = [V.tgt[0] + V.dist * cp * Math.sin(V.yaw), V.tgt[1] - V.dist * cp * Math.cos(V.yaw), V.tgt[2] + V.dist * Math.sin(V.pitch)];
+    const P = kvMat4Persp(0.62, w / Math.max(1, h), 2, 4000);
+    return { mvp: kvMul(P, kvMat4Look(e, V.tgt, [0, 0, 1])), e };
+  }
+  function draw(mode, pass) {
+    const M = mats();
+    gl.useProgram(pr);
+    gl.uniformMatrix4fv(U.uMVP, false, M.mvp);
+    gl.uniform3f(U.uO, m.origin[0], m.origin[1], m.origin[2]);
+    gl.uniform1f(U.uQ, m.q);
+    gl.uniform1i(U.uNZ, zones.length);
+    gl.uniform1i(U.uMaxL, V.maxL); gl.uniform1i(U.uOnlyL, V.onlyL); gl.uniform1i(U.uMask, V.mask); gl.uniform1f(U.uExp, V.explode);
+    gl.uniform1i(U.uMode, mode);
+    gl.uniform1i(U.uGhost, mode === 0 ? (V.ghost ? 1 : 0) : 0); gl.uniform1i(U.uPass, pass || 0);
+    gl.uniform3f(U.uEye, M.e[0], M.e[1], M.e[2]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, axT); gl.uniform1i(U.uZn, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, stT); gl.uniform1i(U.uSt, 1);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    if (pass === 1) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+    gl.bindVertexArray(vao);
+    gl.drawElements(gl.TRIANGLES, geo.I.length, gl.UNSIGNED_INT, 0);
+    gl.bindVertexArray(null);
+    if (pass === 1) { gl.disable(gl.BLEND); gl.depthMask(true); }
+  }
+  function frame() {
+    V.raf = 0;
+    if (V.spinOn) { V.yaw += 0.0045; V.dirty = true; }
+    if (!V.dirty) return;
+    V.dirty = false;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    draw(0, 0);
+    if (V.ghost) draw(0, 1);
+    if (api.onFrame) api.onFrame();
+    if (V.spinOn && !V.raf) V.raf = requestAnimationFrame(frame);
+  }
+  function req() { V.dirty = true; if (!V.raf) V.raf = requestAnimationFrame(frame); }
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    req();
+  }
+  function pick(cx, cy) {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.round((cx - r.left) / r.width * canvas.width), y = Math.round((cy - r.top) / r.height * canvas.height);
+    const w = canvas.width, h = canvas.height;
+    if (!fbo || fbW !== w || fbH !== h) {
+      if (fbo) { gl.deleteFramebuffer(fbo); gl.deleteTexture(fbT); gl.deleteRenderbuffer(fbD); }
+      fbo = gl.createFramebuffer(); fbT = gl.createTexture(); fbD = gl.createRenderbuffer();
+      gl.bindTexture(gl.TEXTURE_2D, fbT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, fbD); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fbT, 0);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, fbD);
+      fbW = w; fbH = h;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    draw(1);
+    const px = new Uint8Array(4);
+    gl.readPixels(x, h - y - 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    req();
+    if (!px[2]) return null;
+    return { z: px[0] - 1, L: px[1] - 1 };
+  }
+  function setCells(st, sel) {
+    stD.fill(0);
+    const put = (k, ch, val) => {
+      const p = k.split('_'); const z = +p[0], L = +p[1];
+      if (z < 0 || z > 63 || L < 0 || L > 15) return;
+      stD[(L * 64 + z) * 4 + ch] = val;
+    };
+    Object.keys(st).forEach((k) => put(k, 0, st[k]));
+    Object.keys(sel).forEach((k) => put(k, 1, 255));
+    gl.bindTexture(gl.TEXTURE_2D, stT);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 64, 16, gl.RGBA, gl.UNSIGNED_BYTE, stD);
+    req();
+  }
+  // input
+  let drag = null, moved = false;
+  const onDown = (e) => { if (V.spinOn) { V.spinOn = false; if (api.onSpinStop) api.onSpinStop(); } drag = { x: e.clientX, y: e.clientY, yaw: V.yaw, pitch: V.pitch, tgt: V.tgt.slice(), pan: e.button === 1 || e.button === 2 || e.shiftKey }; if (e.button === 1) e.preventDefault(); moved = false; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} };
+  const onMove = (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    if (!moved) return;
+    if (drag.pan) {
+      const s = V.dist / Math.max(300, canvas.clientHeight) * 1.1;
+      const cy = Math.cos(V.yaw), sy = Math.sin(V.yaw);
+      V.tgt = [drag.tgt[0] - cy * dx * s - sy * dy * s, drag.tgt[1] - sy * dx * s + cy * dy * s, drag.tgt[2]];
+    } else {
+      V.yaw = drag.yaw - dx * 0.006;
+      V.pitch = Math.max(-0.35, Math.min(1.5, drag.pitch + dy * 0.005));
+    }
+    req();
+  };
+  const api = { V, req, resize, pick, setCells, onClickCell: null, destroy: null };
+  const onUp = (e) => {
+    const was = drag; drag = null;
+    if (was && !moved && e.button === 0 && api.onClickCell) api.onClickCell(pick(e.clientX, e.clientY));
+  };
+  const onWheel = (e) => {
+    e.preventDefault();
+    const nd = Math.max(25, Math.min(1600, V.dist * Math.exp(e.deltaY * 0.0012)));
+    const k = nd / V.dist;
+    const r0 = canvas.getBoundingClientRect();
+    const nx = ((e.clientX - r0.left) / r0.width) * 2 - 1, ny = 1 - ((e.clientY - r0.top) / r0.height) * 2;
+    const cp = Math.cos(V.pitch);
+    const ex = V.tgt[0] + V.dist * cp * Math.sin(V.yaw), ey = V.tgt[1] - V.dist * cp * Math.cos(V.yaw), ez = V.tgt[2] + V.dist * Math.sin(V.pitch);
+    let fx = V.tgt[0] - ex, fy = V.tgt[1] - ey, fz = V.tgt[2] - ez; let fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+    let rx = fy * 1 - fz * 0, ry = fz * 0 - fx * 1, rz = 0; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+    const ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;
+    const th = Math.tan(0.31), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const dx = fx + rx * nx * th * asp + ux * ny * th, dy = fy + ry * nx * th * asp + uy * ny * th, dz = fz + rz * nx * th * asp + uz * ny * th;
+    if (dz < -0.02) {
+      const t = (V.tgt[2] - ez) / dz;
+      const px = ex + dx * t, py = ey + dy * t;
+      V.tgt = [V.tgt[0] + (px - V.tgt[0]) * (1 - k), V.tgt[1] + (py - V.tgt[1]) * (1 - k), V.tgt[2]];
+    }
+    V.dist = nd;
+    req();
+  };
+  const onAux = (e) => { if (e.button === 1) e.preventDefault(); };
+  const onCtx = (e) => e.preventDefault();
+  const onDbl = () => { V.yaw = 2.42; V.pitch = 0.48; V.dist = 600; V.tgt = [186, 140, 18]; req(); };
+  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('wheel', onWheel, { passive: false }); canvas.addEventListener('contextmenu', onCtx); canvas.addEventListener('mousedown', onAux); canvas.addEventListener('auxclick', onAux);
+  canvas.addEventListener('dblclick', onDbl);
+  let ro = null;
+  if (window.ResizeObserver) { ro = new ResizeObserver(resize); ro.observe(canvas); }
+  api.destroy = () => {
+    if (ro) ro.disconnect();
+    canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp);
+    canvas.removeEventListener('wheel', onWheel); canvas.removeEventListener('contextmenu', onCtx); canvas.removeEventListener('mousedown', onAux); canvas.removeEventListener('auxclick', onAux);
+    canvas.removeEventListener('dblclick', onDbl);
+  };
+  api.home = onDbl;
+  api.project = (x, y, z) => {
+    const M = mats(); const m4 = M.mvp;
+    const cx = m4[0] * x + m4[4] * y + m4[8] * z + m4[12], cy = m4[1] * x + m4[5] * y + m4[9] * z + m4[13], cw = m4[3] * x + m4[7] * y + m4[11] * z + m4[15];
+    if (cw <= 0.1) return null;
+    const nx = cx / cw, ny = cy / cw;
+    if (nx < -1.05 || nx > 1.05 || ny < -1.05 || ny > 1.05) return null;
+    return { x: (nx * 0.5 + 0.5) * canvas.clientWidth, y: (0.5 - ny * 0.5) * canvas.clientHeight };
+  };
+  api.spin = (on) => { V.spinOn = !!on; req(); };
+  resize();
+  return api;
+}
+
+const KV_URL = 'assets/049d30a84de5e62329b750e2c9907859.json';
+const KV_ZN = {"zones":[{"n":"A","b":0,"r":[0,0,372,85]},{"n":"T3","b":1,"r":[73,233.9,104.5,264]},{"n":"T4","b":1,"r":[104.5,233.9,136,264]},{"n":"T5","b":1,"r":[73,198.5,104.5,233.9]},{"n":"T6","b":1,"r":[104.5,198.5,136,233.9]},{"n":"T7","b":1,"r":[73,161.4,104.5,198.5]},{"n":"T8","b":1,"r":[104.5,161.4,136,198.5]},{"n":"T9","b":1,"r":[73,137.8,104.5,161.4]},{"n":"T10","b":1,"r":[104.5,137.8,136,161.4]},{"n":"T11","b":1,"r":[73,114.2,104.5,137.8]},{"n":"T12","b":1,"r":[104.5,114.2,136,137.8]},{"n":"T13","b":1,"r":[73,88,104.5,114.2]},{"n":"T14","b":1,"r":[104.5,88,136,114.2]},{"n":"T2","b":2,"r":[216,206.6,247,238]},{"n":"T2.1","b":2,"r":[247,206.6,278,238]},{"n":"T3","b":2,"r":[216,173.6,247,206.6]},{"n":"T3.1","b":2,"r":[247,173.6,278,206.6]},{"n":"T4","b":2,"r":[216,142.2,247,173.6]},{"n":"T4.1","b":2,"r":[247,142.2,278,173.6]},{"n":"T5","b":2,"r":[216,121.5,247,142.2]},{"n":"T5.1","b":2,"r":[247,121.5,278,142.2]},{"n":"T6","b":2,"r":[216,98.5,247,121.5]},{"n":"T6.1","b":2,"r":[247,98.5,278,121.5]},{"n":"T1","b":2,"r":[216,238.5,247,300],"hid":true},{"n":"T1.1","b":2,"r":[247,238.5,380,300],"hid":true},{"n":"TX1","b":2,"r":[278.6,121.5,380,142.2],"hid":true},{"n":"TX2","b":2,"r":[278.6,86,380,121.5],"hid":true},{"n":"T1","b":1,"r":[73,264,104.5,300],"hid":true},{"n":"T2","b":1,"r":[104.5,264,214,300],"hid":true},{"n":"TX1","b":1,"r":[0,86,73,127],"hid":true},{"n":"TX2","b":1,"r":[0,127,73,183],"hid":true},{"n":"TX3","b":1,"r":[0,183,73,300],"hid":true},{"n":"T41.1","b":2,"r":[278.6,142.2,380,173.6],"hid":true},{"n":"T31.1","b":2,"r":[278.6,173.6,380,206.6],"hid":true}],"area":[[23644.8,4690.2,23376.0,5062.0,23652.8,4565.2,20378.5,3594.0,15497.0,15572.0,240.0],[936.5,500.0,795.8,207.2,903.8,255.0,939.5,232.8,771.8,771.8,0.0],[3249.0,452.5,3092.2,175.8,867.2,208.5,905.0,216.8,738.2,735.8,43.8],[1115.2,0.0,1005.0,264.8,1070.8,301.8,1118.2,337.2,1118.2,1118.2,0.0],[2796.5,414.2,2499.8,292.5,1033.2,180.0,1066.8,232.5,1066.8,1069.0,42.5],[1151.8,21.0,1111.8,153.8,1067.2,272.8,1116.8,344.8,1140.5,1150.2,0.0],[2294.0,297.0,2381.8,155.8,1092.5,242.5,1148.8,283.0,1147.8,1148.8,0.0],[725.8,34.8,692.2,89.8,714.5,194.2,740.2,217.8,740.2,740.2,0.0],[1457.0,410.0,1476.5,177.8,688.8,164.5,723.5,202.0,724.5,721.0,23.0],[756.0,32.5,744.8,110.8,744.8,193.0,756.0,228.0,756.0,756.0,0.0],[1476.2,418.8,1524.0,169.8,765.5,185.0,733.2,199.0,733.2,734.2,21.0],[882.0,103.2,839.0,33.5,769.5,157.2,786.5,259.2,787.5,786.8,41.2],[1719.0,812.8,1753.2,244.0,960.8,238.8,819.0,208.0,819.0,819.0,0.0],[1055.5,470.2,1053.2,277.2,942.8,159.5,938.8,137.8,787.0,797.5,0.0],[1393.5,578.8,1388.0,169.8,910.2,231.8,917.0,226.8,760.0,782.0,38.0],[1089.0,279.2,1081.8,108.2,947.5,249.5,984.0,319.8,982.8,984.8,46.8],[1039.5,186.8,1037.2,158.2,984.8,225.5,1022.8,253.2,988.8,1010.5,0.0],[1039.5,141.8,1032.8,206.0,932.2,171.5,971.8,300.2,971.8,974.8,17.2],[992.2,83.5,992.0,40.5,949.8,187.8,984.2,155.8,944.8,988.2,0.0],[676.5,34.5,667.5,155.2,592.5,134.8,614.0,197.0,611.0,617.0,30.8],[645.8,164.2,645.8,173.0,634.8,159.5,639.8,102.2,613.2,642.8,0.0],[825.0,248.8,823.0,404.8,755.5,106.0,716.5,214.5,714.5,718.5,0.0],[787.5,331.2,787.2,219.5,780.2,144.0,688.2,143.8,661.2,691.2,43.8],[882.8,1.0,882.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[587.2,0.0,587.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[907.8,0.0,907.8,18.0,41.0,0.0,0.0,0.0,0.0,0.0,0.0],[2002.5,92.5,2002.5,37.8,73.2,0.0,0.0,0.0,0.0,0.0,0.0],[765.5,584.0,690.8,37.0,15.2,0.0,15.2,0.0,0.0,0.0,0.0],[1061.5,162.0,1056.2,0.8,15.2,0.0,15.2,0.0,0.0,0.0,0.0],[1121.2,648.2,1105.8,270.2,874.8,0.0,0.0,0.0,0.0,0.0,0.0],[1007.8,548.5,961.2,78.0,510.5,0.0,0.0,0.0,0.0,0.0,0.0],[2144.0,723.2,2021.5,53.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1085.0,0.0,1085.0,0.0,10.0,0.0,0.0,0.0,0.0,0.0,0.0],[773.0,15.0,773.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]]};
+const KV_PLAN = {"date":"2026-12-04","src":"Dudullu_iş_programı.xlsx","it":{"17_0":["2026-04-26",2],"15_0":["2026-06-06",2],"19_0":["2026-07-08",2],"13_0":["2026-07-18",2],"16_0":["2026-08-05",2],"18_0":["2026-08-21",2],"20_0":["2026-10-16",2],"22_0":["2026-11-30",1],"21_0":["2026-12-22",2],"14_0":["2027-02-07",0],"24_0":["2027-02-21",0],"25_0":["2027-02-21",0],"26_0":["2027-04-26",0],"8_0":["2026-09-18",1],"10_0":["2027-06-15",0],"12_0":["2027-07-17",0],"6_0":["2027-08-16",0],"4_0":["2027-09-15",0],"2_0":["2027-10-02",0],"28_0":["2027-10-17",0],"27_0":["2027-11-08",0],"1_0":["2027-12-01",0],"3_0":["2027-12-28",0],"5_0":["2028-01-22",0],"7_0":["2028-02-13",0],"11_0":["2028-03-22",0],"15_1":["2026-06-19",2],"13_1":["2026-08-03",2],"16_1":["2026-08-24",2],"18_1":["2027-02-10",0],"22_1":["2026-12-21",0],"21_1":["2027-01-07",0],"14_1":["2027-03-18",0],"24_1":["2027-03-02",0],"23_1":["2027-03-06",0],"25_1":["2027-02-28",0],"26_1":["2027-05-24",0],"17_2":["2026-05-23",2],"15_2":["2026-07-10",2],"19_2":["2026-08-10",2],"13_2":["2026-08-14",2],"16_2":["2026-09-01",2],"18_2":["2027-03-12",2],"20_2":["2026-11-24",2],"22_2":["2027-01-18",0],"21_2":["2027-02-05",0],"14_2":["2027-03-14",0],"24_2":["2027-03-16",0],"23_2":["2027-04-03",0],"25_2":["2027-03-25",0],"26_2":["2027-06-19",0],"17_3":["2026-06-16",2],"15_3":["2026-07-18",2],"19_3":["2026-08-20",2],"13_3":["2026-08-24",2],"16_3":["2026-09-11",2],"20_3":["2026-12-20",1],"22_3":["2027-02-03",0],"21_3":["2027-02-26",0],"14_3":["2027-03-30",0],"25_3":["2027-04-07",0],"26_3":["2027-07-06",0],"17_4":["2026-06-29",2],"15_4":["2026-08-10",2],"19_4":["2026-09-08",2],"13_4":["2026-09-12",2],"16_4":["2026-09-30",2],"18_4":["2026-10-16",2],"20_4":["2027-01-19",0],"22_4":["2027-03-05",0],"21_4":["2027-03-26",0],"14_4":["2027-04-19",0],"25_4":["2027-04-26",0],"26_4":["2027-07-26",0],"17_5":["2026-07-07",2],"15_5":["2026-08-20",2],"19_5":["2026-09-18",2],"13_5":["2026-09-22",2],"16_5":["2026-10-22",2],"18_5":["2026-10-26",2],"20_5":["2027-01-28",0],"22_5":["2027-03-25",0],"21_5":["2027-04-08",0],"14_5":["2027-04-29",0],"17_6":["2026-07-29",2],"15_6":["2026-09-08",2],"19_6":["2026-10-07",2],"13_6":["2026-10-03",2],"16_6":["2026-11-26",1],"18_6":["2026-11-24",2],"20_6":["2027-02-28",0],"22_6":["2027-04-16",0],"21_6":["2027-04-27",0],"14_6":["2027-05-28",0],"17_7":["2026-08-08",2],"15_7":["2026-10-22",2],"19_7":["2026-10-28",2],"13_7":["2026-10-25",2],"16_7":["2026-12-14",1],"18_7":["2026-11-18",2],"20_7":["2027-02-17",0],"22_7":["2027-04-25",0],"21_7":["2027-05-08",0],"14_7":["2027-05-25",0],"17_8":["2026-08-28",2],"15_8":["2026-10-07",2],"19_8":["2026-11-17",2],"13_8":["2026-11-03",2],"16_8":["2026-12-25",1],"18_8":["2026-12-09",1],"20_8":["2027-04-12",0],"22_8":["2027-05-24",0],"21_8":["2027-06-04",0],"14_8":["2027-06-09",0],"17_9":["2026-09-26",2],"15_9":["2026-12-14",1],"19_9":["2026-12-25",1],"13_9":["2026-12-19",1],"16_9":["2027-01-29",0],"18_9":["2027-01-03",0],"20_9":["2027-04-13",0],"22_9":["2027-05-12",0],"21_9":["2027-06-11",0],"14_9":["2027-07-18",0],"15_10":["2026-12-23",0],"19_10":["2027-01-07",0],"16_10":["2027-02-07",0],"22_10":["2027-06-28",0],"14_10":["2027-07-23",0],"12_1":["2027-06-30",0],"10_1":["2027-06-30",0],"8_1":["2027-07-31",0],"6_1":["2027-08-31",0],"4_1":["2027-09-30",0],"2_1":["2027-10-17",0],"28_1":["2027-10-29",0],"27_1":["2027-12-08",0],"1_1":["2027-12-20",0],"7_1":["2028-03-01",0],"9_1":["2028-03-17",0],"11_1":["2028-04-03",0],"12_2":["2027-07-26",0],"10_2":["2027-07-26",0],"8_2":["2027-08-25",0],"6_2":["2027-09-24",0],"4_2":["2027-10-25",0],"2_2":["2027-11-10",0],"28_2":["2027-11-29",0],"27_2":["2027-12-26",0],"1_2":["2028-01-20",0],"3_2":["2028-02-12",0],"5_2":["2028-03-04",0],"7_2":["2028-03-21",0],"9_2":["2028-04-07",0],"11_2":["2028-04-24",0],"12_3":["2027-08-16",0],"10_3":["2027-08-16",0],"8_3":["2027-09-15",0],"4_3":["2027-11-20",0],"2_3":["2027-12-10",0],"1_3":["2028-02-18",0],"3_3":["2028-03-08",0],"5_3":["2028-03-25",0],"7_3":["2028-04-11",0],"9_3":["2028-04-28",0],"11_3":["2028-05-16",0],"12_4":["2027-08-31",0],"10_4":["2027-08-31",0],"8_4":["2027-09-29",0],"6_4":["2027-10-29",0],"4_4":["2027-12-10",0],"2_4":["2028-01-02",0],"28_4":["2028-01-22",0],"27_4":["2028-02-13",0],"1_4":["2028-03-05",0],"3_4":["2028-03-22",0],"5_4":["2028-04-08",0],"7_4":["2028-04-25",0],"9_4":["2028-05-13",0],"11_4":["2028-05-29",0],"12_5":["2027-09-11",0],"10_5":["2027-09-11",0],"8_5":["2027-10-10",0],"6_5":["2027-11-13",0],"4_5":["2027-12-28",0],"2_5":["2028-01-17",0],"28_5":["2028-02-06",0],"27_5":["2028-02-28",0],"1_5":["2028-03-16",0],"3_5":["2028-04-02",0],"5_5":["2028-04-19",0],"7_5":["2028-05-07",0],"9_5":["2028-05-24",0],"11_5":["2028-06-10",0],"12_6":["2027-10-02",0],"10_6":["2027-10-02",0],"8_6":["2027-11-01",0],"6_6":["2027-12-13",0],"4_6":["2028-01-28",0],"2_6":["2028-02-15",0],"28_6":["2028-02-12",0],"27_6":["2028-03-04",0],"1_6":["2028-04-07",0],"3_6":["2028-04-24",0],"5_6":["2028-05-11",0],"7_6":["2028-05-28",0],"9_6":["2028-06-14",0],"11_6":["2028-07-01",0],"12_7":["2027-10-14",0],"10_7":["2027-10-14",0],"8_7":["2027-11-16",0],"6_7":["2028-01-02",0],"4_7":["2028-02-12",0],"2_7":["2028-03-01",0],"1_7":["2028-04-18",0],"3_7":["2028-05-06",0],"5_7":["2028-05-23",0],"7_7":["2028-06-09",0],"9_7":["2028-06-25",0],"11_7":["2028-07-12",0],"12_8":["2027-11-05",0],"10_8":["2027-12-22",0],"8_8":["2027-12-17",0],"6_8":["2028-01-31",0],"4_8":["2028-03-08",0],"2_8":["2028-04-10",0],"1_8":["2028-05-10",0],"3_8":["2028-06-12",0],"5_8":["2028-07-16",0],"7_8":["2028-08-17",0],"9_8":["2028-09-19",0],"11_8":["2028-10-21",0],"12_9":["2027-12-19",0],"10_9":["2028-03-15",0],"8_9":["2028-04-15",0],"6_9":["2028-05-16",0],"4_9":["2028-06-14",0],"2_9":["2028-07-13",0],"1_9":["2028-08-13",0],"3_9":["2028-09-11",0],"5_9":["2028-08-14",0],"7_9":["2028-09-15",0],"9_9":["2028-10-18",0],"11_9":["2028-11-26",0],"10_10":["2028-03-23",0],"4_10":["2028-06-22",0],"2_10":["2028-07-22",0],"11_10":["2028-12-07",0]}};
+const KV_LV = { '5.BODRUM KAT': 1, '4.BODRUM KAT': 2, '3.BODRUM KAT': 3, '2.BODRUM KAT': 4, '1.BODRUM KAT': 5, 'ZEMİN KAT': 6, '1.NORMAL KAT': 7, '2.NORMAL KAT': 8, '2.KAT': 8, 'ÇATI KATI': 9, 'MERDİVEN KATI': 10 };
+function kvLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('Excel okuyucu yüklenemedi')); document.head.appendChild(sc); });
+}
+function kvParsePlan(rows, zones, src) {
+  const tx = (v) => (typeof v === 'string' ? v.trim() : '');
+  const find = (t) => { for (let i = 0; i < rows.length; i++) { const r = rows[i] || []; for (let j = 0; j < r.length; j++) if (tx(r[j]) === t) return [i, j]; } return null; };
+  const fmt = (d) => (d instanceof Date && !isNaN(d)) ? new Date(d.getTime() + 43200000).toISOString().slice(0, 10) : null;
+  const num = (v) => typeof v === 'number' ? v : 0;
+  const rp = find('RAPOR TARİHİ'); const hp = find('İMALAT SINIFI');
+  if (!rp || !hp) throw new Error('Rapor Tarihi veya başlık satırı bulunamadı');
+  const date = fmt((rows[rp[0] + 1] || [])[rp[1]]);
+  const H = (rows[hp[0]] || []).map(tx);
+  const cK = H.indexOf('KAT'), cC = H.indexOf('İMALAT SINIFI'), cB = H.indexOf('BLOK'), cZ = H.indexOf('KISIM/DÖKÜM'), cF = H.indexOf('BİTİŞ'), cA = H.indexOf('GERÇEKLEŞEN İLERLEME');
+  const idx = {}; zones.forEach((q, k) => { if (q.b > 0) idx['ABC'[q.b] + '|' + q.n] = k; });
+  const acc = {}; let hdr = null;
+  for (let i = hp[0] + 1; i < rows.length; i++) {
+    const r = rows[i] || []; const k = tx(r[cK]); const cls = r[cC];
+    if (k === 'TEMEL' && tx(cls) === 'BETONARME İŞLERİ') {
+      const key = tx(r[cB]) + '|' + String(r[cZ] == null ? '' : r[cZ]).trim() + '|0'; const a = acc[key] || (acc[key] = { f: null, acts: [], beton: null });
+      const f = fmt(r[cF]); if (f && (!a.f || f > a.f)) a.f = f; a.acts.push(num(r[cA]));
+    } else if ((cls == null || cls === '') && k.includes(' - ') && !k.includes('BLOK')) { hdr = k; }
+    else if (/^[ABC]\./.test(k) && cls && hdr) {
+      const p = hdr.lastIndexOf(' - '); const L = KV_LV[hdr.slice(0, p).trim()]; if (L === undefined) continue;
+      const key = k[0] + '|' + hdr.slice(p + 3).trim() + '|' + L; const a = acc[key] || (acc[key] = { f: null, acts: [], beton: null });
+      a.acts.push(num(r[cA])); if (tx(cls) === 'Döşeme Beton') { a.f = fmt(r[cF]); a.beton = num(r[cA]); }
+    }
+  }
+  const it = {}; const miss = {};
+  Object.keys(acc).forEach((key) => {
+    const [b, n, L] = key.split('|'); const z = idx[b + '|' + n]; const a = acc[key];
+    if (z === undefined) { miss[b + ' ' + n] = 1; return; }
+    const done = a.beton !== null ? a.beton >= 0.999 : (a.acts.length > 0 && Math.min(...a.acts) >= 0.999);
+    it[z + '_' + L] = [a.f, done ? 2 : (a.acts.some((x) => x > 0) ? 1 : 0)];
+  });
+  return { date, src, it, miss: Object.keys(miss) };
+}
+
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+_boot() {
+if (this._booted) return;
+this._booted = true;
+this.st = {}; this.sel = {}; this.M = null; this.V = null; this.area = {}; this.tot = {};
+this._cvRef = (el) => this._attach(el);
+}
+_attach(el) {
+if (!el || el === this._cv) return;
+this._cv = el;
+fetch(KV_URL).then((r) => r.json()).then((m) => {
+this.M = m;
+KV_ZN.area.forEach((ar) => { if (ar.length > 10) ar[10] = 0; });
+const LN = ["Temel", "5.BK (Asma Kat)", "4.BK", "3.BK (Asma Kat)", "2.BK", "1.BK (Asma Kat)", "ZK", "1.NK (Asma Kat)", "2.NK", "Çatı"];
+const LK = [137.0, 140.5, 144.0, 148.2, 152.0, 156.2, 160.0, 163.5, 167.0, 172.0];
+m.levels = m.levels.slice(0, 10).map((L, i) => Object.assign({}, L, { name: LN[i], kot: LK[i] }));
+const tot = {}; const area = {};
+KV_ZN.zones.forEach((zz, z) => { KV_ZN.area[z].forEach((a, L) => { area[z + '_' + L] = a; const t = zz.b + '_' + L; tot[t] = (tot[t] || 0) + a; tot[zz.b] = (tot[zz.b] || 0) + a; }); });
+const KV_EXT_C = [0,0,0,0,0,0,0,0,0,0];
+KV_EXT_C.forEach((a, L) => { if (!a) return; tot['2_' + L] = (tot['2_' + L] || 0) + a; tot[2] = (tot[2] || 0) + a; });
+this.area = area; this.tot = tot;
+let st = null;
+try { const r = window.localStorage.getItem('kesit3d_v5'); if (r) st = JSON.parse(r); } catch (e) {}
+let plan = KV_PLAN;
+try { const pr = window.localStorage.getItem('kesit3d_plan'); if (pr) plan = JSON.parse(pr); } catch (e) {}
+this.plan = plan;
+try { const tag = plan.src + '|' + plan.date; if (window.localStorage.getItem('kesit3d_planApplied') !== tag) { if (!st) st = {}; this._applyPlan(st, plan); window.localStorage.setItem('kesit3d_planApplied', tag); window.localStorage.setItem('kesit3d_v5', JSON.stringify(st)); } } catch (e) { if (!st) st = {}; this._applyPlan(st, plan); }
+if (!st) st = {};
+Object.keys(st).forEach((k) => { if (+k.split('_')[0] >= KV_ZN.zones.length) delete st[k]; });
+this.st = st;
+return kvDecode(m);
+}).then((g) => {
+if (!g) return;
+const v = kvCreate(el, this.M, g, KV_ZN.zones);
+if (!v) { this.setState({ err: 'Tarayıcınız 3B Görüntülemeyi (WebGL2) Desteklemiyor' }); return; }
+this.V = v;
+v.onClickCell = (c) => this._click(c);
+v.onSpinStop = () => this.setState({ spin: false });
+v.onFrame = () => { if (this._fq) return; this._fq = true; setTimeout(() => { this._fq = false; this.setState({ cam: ((this.state && this.state.cam) || 0) + 1 }); }, 0); };
+this._view();
+this._sync();
+this.setState({ ready: true });
+}).catch((e) => { this.setState({ err: 'Model Yüklenemedi' }); });
+}
+componentWillUnmount() { if (this.V) this.V.destroy(); }
+_save() { try { window.localStorage.setItem('kesit3d_v5', JSON.stringify(this.st)); } catch (e) {} }
+_applyPlan(st, plan) { Object.keys(plan.it || {}).forEach((k) => { const v = plan.it[k][1]; if (v) st[k] = v; else delete st[k]; }); }
+_late(all) { const p = this.plan; const out = {}; if (!p || !p.it || (this.hideLate && !all)) return out; Object.keys(p.it).forEach((k) => { const zz = KV_ZN.zones[+k.split('_')[0]]; if (!zz || zz.b === 1) return; const f = p.it[k][0]; if (f && f <= p.date && this.st[k] !== 2) out[k] = 3; }); return out; }
+_onFile(e) {
+const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+this.setState({ planMsg: 'Okunuyor…' });
+Promise.all([kvLoadXlsx(), file.arrayBuffer()]).then(([X, buf]) => {
+const wb = X.read(buf, { type: 'array', cellDates: true }); const ws = wb.Sheets[wb.SheetNames[0]];
+const rows = X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null });
+const plan = kvParsePlan(rows, KV_ZN.zones, file.name);
+if (!Object.keys(plan.it).length) throw new Error('Betonarme kalemleri bulunamadı');
+this.plan = plan; this._applyPlan(this.st, plan);
+try { window.localStorage.setItem('kesit3d_plan', JSON.stringify(plan)); window.localStorage.setItem('kesit3d_planApplied', plan.src + '|' + plan.date); } catch (er) {}
+this._save(); this._sync(); this.setState({ planMsg: '' });
+}).catch((er) => this.setState({ planMsg: 'Okunamadı: ' + (er && er.message ? er.message : er) }));
+try { e.target.value = ''; } catch (er) {}
+}
+_sync() { if (this.V) this.V.setCells(Object.assign({}, this.st, this._late()), this.sel); this.setState({ v: ((this.state && this.state.v) || 0) + 1 }); }
+_view(ns) {
+const s = Object.assign({}, this.state || {}, ns || {});
+if (!this.V) return;
+const lvl = s.lvl === undefined ? 6 : s.lvl, mode = 'all', blk = s.blk === undefined ? -1 : s.blk;
+this.V.V.maxL = mode === 'upto' ? lvl : 10;
+this.V.V.onlyL = mode === 'only' ? lvl : -1;
+this.V.V.mask = s.vis === undefined ? 7 : s.vis;
+this.V.V.explode = s.explode || 0;
+this.V.V.ghost = !!s.ghost;
+this.V.req();
+}
+_set(ns) { this.setState(ns); this._view(ns); }
+_click(c) {
+if (!c) return;
+const k = c.z + '_' + c.L;
+if (this.sel[k]) delete this.sel[k]; else this.sel[k] = true;
+this._last = c;
+const zz = KV_ZN.zones[c.z]; if (zz) this.setState({ az: c.z, blk: zz.b });
+this._sync();
+}
+_paint(v) {
+Object.keys(this.sel).forEach((k) => { if (v === 0) delete this.st[k]; else this.st[k] = v; });
+this.sel = {};
+this._save();
+this._sync();
+}
+_pct(b, L) {
+const t = L === undefined ? this.tot[b] : this.tot[b + '_' + L];
+if (!t) return null;
+let d = 0, w = 0;
+KV_ZN.zones.forEach((zz, z) => {
+if (zz.b !== b) return;
+for (let l = 0; l < 11; l++) {
+if (L !== undefined && l !== L) continue;
+const k = z + '_' + l; const v = this.st[k]; const a = this.area[k] || 0;
+if (v === 2) d += a; else if (v === 1) w += a;
+}
+});
+return { d: d / t * 100, w: w / t * 100 };
+}
+_rv0() {
+this._boot();
+const s = this.state || {};
+const M = this.M;
+const lvl = s.lvl === undefined ? 6 : s.lvl, mode = 'all', blk = s.blk === undefined ? -1 : s.blk;
+const f1 = (x) => x.toFixed(1).replace('.', ',');
+const prog = (b, L) => { const p = M ? this._pct(b, L) : null; return p ? p.d + 0.5 * p.w : null; };
+const bar = (v) => Math.max(0, Math.min(100, v || 0)).toFixed(2) + '%';
+const BLK_AREA = { 0: 102857, 1: 95869, 2: 78014 };
+const BLK_DONE = { 1: 220, 2: 32060 };
+const m2 = (x) => Math.round(x).toLocaleString('tr-TR');
+// dökülen alanlar: panelde sayının üstüne tıklanıp yazılarak girilir (tarayıcıda saklanır)
+if (this._dk === undefined) { this._dk = {}; try { const r = window.localStorage.getItem('kesit3d_dokulen'); if (r) this._dk = JSON.parse(r) || {}; } catch (e) {} }
+const dkNum = (v) => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
+const ed = s.dkEdit || {};
+const base = (b) => BLK_DONE[b] !== undefined ? BLK_DONE[b] : (prog(b) || 0) / 100 * BLK_AREA[b];
+const done = (b) => ed[b] !== undefined ? dkNum(ed[b]) : (this._dk[b] !== undefined ? this._dk[b] : base(b));
+const sums = [2, 1, 0].map((b) => { const d = done(b); const v = d / BLK_AREA[b] * 100; const dv = ed[b] !== undefined ? ed[b] : m2(d);
+  return { name: ['A', 'B', 'C'][b] + ' Blok', t: f1(v), w: bar(v), col: '#2FA866', sub: m2(d) + ' / ' + m2(BLK_AREA[b]) + ' m²', hasIn: true, dv, dw: (Math.max(1, String(dv).length) * 0.62 + 0.2).toFixed(2) + 'em', tot: ' / ' + m2(BLK_AREA[b]) + ' m²',
+    onD: (e) => { const x = Object.assign({}, (this.state || {}).dkEdit || {}); x[b] = e.target.value; this._dk[b] = dkNum(e.target.value); try { window.localStorage.setItem('kesit3d_dokulen', JSON.stringify(this._dk)); } catch (er) {} this.setState({ dkEdit: x }); },
+    onDB: () => { const x = Object.assign({}, (this.state || {}).dkEdit || {}); delete x[b]; this.setState({ dkEdit: x }); },
+    onDK: (e) => { if (e.key === 'Enter') e.target.blur(); } }; });
+let gt = 0, gd = 0;
+[0, 1, 2].forEach((b) => { gt += BLK_AREA[b]; gd += done(b); });
+const gv = gt ? gd / gt * 100 : 0;
+sums.push({ name: 'Betonarme Genel', t: f1(gv), w: bar(gv), col: '#1B1B1D', sub: m2(gd) + ' / ' + m2(gt) + ' m²', hasIn: false, noIn: true });
+const chip = (p) => {
+if (!p) return { t: '–', bg: 'transparent', fg: '#9AA3AD' };
+if (p.d >= 99.5) return { t: '%100', bg: '#2FA866', fg: '#fff' };
+if (p.d > 0 || p.w > 0) return { t: '%' + Math.round(p.d), bg: p.w > 0 ? '#FFE3D3' : '#D9F1E3', fg: p.w > 0 ? '#B8470A' : '#1D7044' };
+return { t: '%0', bg: '#EEF1F4', fg: '#5A6572' };
+};
+const levels = M ? M.levels : [];
+const mk = (label, on, fn) => ({ label, bg: on ? '#1B1B1D' : '#fff', fg: on ? '#fff' : '#2F3943', pick: fn });
+const showLab = s.labels === undefined ? true : s.labels;
+const modeChips = [mk('Tüm Bina', mode === 'all', () => this._set({ mode: 'all' })), mk('Bölge Adları', showLab, () => this.setState({ labels: !showLab }))];
+const blkChips = [mk('Tümü', blk === -1, () => this._set({ blk: -1 })), mk('C Blok', blk === 2, () => this._set({ blk: 2 })), mk('B Blok', blk === 1, () => this._set({ blk: 1 })), mk('A Blok', blk === 0, () => this._set({ blk: 0 }))];
+const reachOf = (z) => { let r = -1; for (let l = 0; l < 10; l++) if (this.st[z + '_' + l] === 2) r = l; return r; };
+const shortL = (l) => l < 0 ? 'Başlanmadı' : (M ? M.levels[l].name : '');
+const az = s.az === undefined ? -1 : s.az;
+const zoneChips = [];
+if (blk >= 0) KV_ZN.zones.forEach((zz, z) => {
+if (zz.b !== blk) return;
+const r = reachOf(z); const on = z === az;
+zoneChips.push({ label: zz.n === 'A' ? 'A Blok' : zz.n, sub: shortL(r), on: on ? 'true' : 'false', bg: on ? '#1B1B1D' : (r >= 0 ? '#E3F4EA' : '#FFFFFF'), fg: on ? '#FFFFFF' : (r >= 0 ? '#1D7044' : '#1B2433'), bd: on ? '1px solid #1B1B1D' : (r >= 0 ? '1px solid #9ED7B5' : '1px solid rgba(27,36,51,.18)'), pick: () => this.setState({ az: on ? -1 : z }) });
+});
+const setReach = (z, L) => { for (let l = 0; l < 10; l++) { const k = z + '_' + l; if (l <= L) this.st[k] = 2; else if (this.st[k] === 2) delete this.st[k]; } this._save(); this._sync(); };
+const azZ = az >= 0 ? KV_ZN.zones[az] : null;
+const azR = az >= 0 ? reachOf(az) : -1;
+const reachBtns = (M && azZ) ? M.levels.map((L, l) => ({ l, label: L.name, kot: L.kot.toFixed(2).replace('.', ','), on: l === azR ? 'true' : 'false', bg: l === azR ? '#2FA866' : (l < azR ? '#E3F4EA' : '#FFFFFF'), fg: l === azR ? '#FFFFFF' : (l < azR ? '#1D7044' : '#1B2433'), bd: l <= azR ? '1px solid #9ED7B5' : '1px solid rgba(27,36,51,.16)', pick: () => setReach(az, l) })).reverse() : [];
+const lvName = levels[lvl] ? levels[lvl].name : '';
+const bn = ['A', 'B', 'C'];
+let lastCell = '';
+if (this._last && M) { const c = this._last; const zz = KV_ZN.zones[c.z]; if (zz) lastCell = '· Son: ' + bn[zz.b] + ' Blok' + (zz.n === 'A' ? '' : ' ' + zz.n) + ', ' + (M.levels[c.L] ? M.levels[c.L].name : 'Çatı Kulesi'); }
+const vv = s.vis === undefined ? 7 : s.vis; const vb = [2, 1, 0].filter((b) => (vv >> b) & 1).map((b) => bn[b]);
+const viewLabel = (mode === 'all' ? 'Tüm Bina' : (mode === 'upto' ? lvName + ' Kotuna Kadar' : 'Sadece ' + lvName)) + ' · ' + (vb.length === 3 ? 'Tüm Bloklar' : (vb.length ? vb.join(', ') + ' Blok' : 'Blok Seçilmedi'));
+const zLabels = []; const zLines = [];
+const vis = s.vis === undefined ? 7 : s.vis; const ex = s.explode || 0;
+if (this.V && M && showLab) {
+KV_ZN.zones.forEach((zz, z) => {
+if (zz.n === 'A' || zz.hid) return;
+if (((vis >> zz.b) & 1) === 0) return;
+let L = lvl;
+if (mode === 'all') { L = -1; for (let l = 10; l >= 0; l--) { if ((KV_ZN.area[z][l] || 0) > 60) { L = l; break; } } }
+if (L < 0 || !(KV_ZN.area[z][L] > 0)) { if (mode !== 'all') return; }
+const cx = (zz.r[0] + zz.r[2]) / 2, cy = (zz.r[1] + zz.r[3]) / 2;
+const Lz = M.levels[Math.max(L, 0)].z + ex * Math.max(L, 0) * 9;
+const p0 = this.V.project(cx, cy, Lz + 0.6);
+const p = this.V.project(cx, cy, Lz + 13);
+if (!p || !p0) return;
+const ldx = p.x - p0.x, ldy = p.y - p0.y;
+zLines.push({ x: p0.x.toFixed(1) + 'px', y: p0.y.toFixed(1) + 'px', w: Math.hypot(ldx, ldy).toFixed(1) + 'px', a: Math.atan2(ldy, ldx).toFixed(4) + 'rad', o: '.35', d: '4px', dm: '-2px 0 0 -2px' });
+const v = this.st[z + '_' + L]; const sl = !!this.sel[z + '_' + L];
+zLabels.push({ t: zz.n === 'A' ? 'A BLOK' : zz.n, x: p.x.toFixed(1) + 'px', y: (p.y - 9).toFixed(1) + 'px', fs: '11px', bg: sl ? 'rgba(41,120,214,.92)' : 'rgba(255,255,255,.78)', fg: sl ? '#fff' : (v === 2 ? '#1D7044' : (v === 1 ? '#B8470A' : '#1B2433')) });
+});
+const tL = mode === 'all' ? 9 : lvl; const topZ = M.levels[tL].z + 0.6 + ex * tL * 9;
+[[0, 'A BLOK', 290, 40], [1, 'B BLOK', 74, 176], [2, 'C BLOK', 277.5, 168]].forEach((q) => {
+if (((vis >> q[0]) & 1) === 0) return;
+const a = this.V.project(q[2], q[3], topZ);
+const b = this.V.project(q[2], q[3], topZ + 80);
+if (!a || !b) return;
+const dx = b.x - a.x, dy = b.y - a.y;
+zLines.push({ x: a.x.toFixed(1) + 'px', y: a.y.toFixed(1) + 'px', w: Math.hypot(dx, dy).toFixed(1) + 'px', a: Math.atan2(dy, dx).toFixed(4) + 'rad', o: '.55', d: '5px', dm: '-2.5px 0 0 -2.5px' });
+zLabels.push({ t: q[1], x: b.x.toFixed(1) + 'px', y: (b.y - 12).toFixed(1) + 'px', fs: '12px', bg: '#1B1B1D', fg: '#fff' });
+});
+}
+const rowv = {};
+for (let i = 0; i < 10; i++) { const pf = (b) => { const v = prog(b, i); return v === null ? '–' : '%' + Math.round(v); }; rowv['cC' + i] = pf(2); rowv['cB' + i] = pf(1); rowv['cA' + i] = pf(0); rowv['pick' + i] = () => this._set({ lvl: i }); rowv['bg' + i] = i === lvl ? '#1B1B1D' : 'transparent'; rowv['fg' + i] = i === lvl ? '#fff' : '#1B2433'; }
+const visV = s.vis === undefined ? 7 : s.vis;
+const visChips = [[2, 'C Blok'], [1, 'B Blok'], [0, 'A Blok']].map((q) => { const on = ((visV >> q[0]) & 1) === 1; return { label: q[1], on: on ? 'true' : 'false', bg: on ? '#1B1B1D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#5A6572', dot: on ? ['#DED4C4', '#BFCCDD', '#D9C6CE'][q[0]] : '#C9CED4', pick: () => this._set({ vis: visV ^ (1 << q[0]) }) }; });
+return {
+...rowv,
+visChips, ghostOn: s.ghost ? 'true' : 'false', ghostBg: s.ghost ? '#1B1B1D' : '#FFFFFF', ghostFg: s.ghost ? '#FFFFFF' : '#1B2433', toggleGhost: () => this._set({ ghost: !s.ghost }), explode: s.explode || 0, setExplode: (e) => this._set({ explode: parseFloat(e.target.value) }),
+zLabels, zLines,
+cvRef: this._cvRef,
+loading: !s.ready, loadMsg: s.err || '3B Model Yükleniyor…',
+sums, modeChips, blkChips,
+spinBg: s.spin ? '#1B1B1D' : '#FFFFFF', spinFg: s.spin ? '#FFFFFF' : '#1B2433',
+onPlanFile: (e) => this._onFile(e),
+toggleLate: () => { this.hideLate = !this.hideLate; this._sync(); },
+lateOn: this.hideLate ? 'false' : 'true', lateBg: this.hideLate ? '#FFFFFF' : '#DB3333', lateFg: this.hideLate ? '#DB3333' : '#FFFFFF',
+planInfo: (() => { const p = this.plan; if (!p) return ''; const d = (p.date || '').split('-').reverse().join('.'); return 'Rapor Tarihi ' + d + ' · ' + Object.keys(this._late(true)).length + ' Kalem Kritik'; })(),
+planMsg: s.planMsg || '', hasPlanMsg: !!s.planMsg,
+toggleSpin: () => { const on = !s.spin; this.setState({ spin: on }); if (this.V) this.V.spin(on); },
+noBlk: blk < 0, hasBlk: blk >= 0, zoneChips, reachBtns, hasAz: !!azZ && azZ.b === blk, azTitle: azZ ? ['A', 'B', 'C'][azZ.b] + ' Blok · ' + (azZ.n === 'A' ? 'A Blok' : azZ.n) + ' · Şu An: ' + shortL(azR) : '', resetAz: () => { if (az >= 0) setReach(az, -1); }, zoneTitle: (blk >= 0 ? bn[blk] + ' Blok' : '') + ' Döküm Bölgeleri · Bölgeye Basıp Ulaşılan Katı Seçin',
+selCnt: Object.keys(this.sel || {}).length, lastCell, viewLabel,
+selAll: () => { KV_ZN.zones.forEach((zz, z) => { if (zz.b === blk) this.sel[z + '_' + lvl] = true; }); this._sync(); },
+clearSel: () => { this.sel = {}; this._sync(); },
+clearAll: () => { this.st = {}; this.sel = {}; this._save(); this._sync(); },
+paintDone: () => this._paint(2), paintWork: () => this._paint(1), paintNone: () => this._paint(0),
+zoomIn: () => { if (this.V) { this.V.V.dist = Math.max(40, this.V.V.dist / 1.25); this.V.req(); } },
+zoomOut: () => { if (this.V) { this.V.V.dist = Math.min(1600, this.V.V.dist * 1.25); this.V.req(); } },
+goHome: () => { if (this.V) this.V.home(); }
+};
+}
+}
+</script>
+</body>
+</html>

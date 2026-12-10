@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Personel/Makine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">Personel/Makine</h1>
+</div>
+</div>
+<sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeAll }}" style="position:fixed;inset:0;z-index:20"></div></sc-if>
+<div style="flex:1;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;min-width:0">
+<div style="flex:1 1 560px;min-width:0;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<div style="margin-right:auto"><div style="font-size:17px;font-weight:700;color:#1B2433">Personel Durumu</div><div style="font-size:12px;color:#5A6572;margin-top:2px">Firma bazlı teknik ve direkt personel sayıları</div></div>
+<button type="button" onClick="{{ P.add }}" style="min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #1B1B1D;background:#1B1B1D;color:#FFFFFF;font:600 12px Inter,Arial,sans-serif;cursor:pointer">+ Satır Ekle</button>
+<button type="button" onClick="{{ P.del }}" title="Seçili satırı siler (seçili satır yoksa son satırı)" style="min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #CBD1D7;background:#FFFFFF;color:#3D4B5C;font:600 12px Inter,Arial,sans-serif;cursor:pointer">− Satır Sil</button>
+<label title="Referans Çalışma" aria-label="Referans Çalışma" style="width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1B1B1D;color:#FFFFFF;cursor:pointer;flex:0 0 auto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg><input type="file" accept=".xlsx,.xls" onChange="{{ onFile }}" style="display:none"></label>
+</div>
+<div style="border-radius:14px;border:1px solid #D5DAE0">
+<div style="display:grid;grid-template-columns:{{ cols }};background:#1F3B5C;color:#FFFFFF;font:700 11.5px Inter,Arial,sans-serif;border-radius:14px 14px 0 0">
+<div style="padding:11px 12px">FİRMA</div><div style="padding:11px 8px;text-align:center">TEKNİK PERSONEL</div><div style="padding:11px 8px;text-align:center">DİREKT PERSONEL</div><div style="padding:11px 8px;text-align:center">TOPLAM</div>
+</div>
+<sc-for list="{{ P.rows }}" as="r" hint-placeholder-count="11">
+<div style="display:grid;grid-template-columns:{{ cols }};background:{{ r.bg }};border-top:1px solid #E3E7EB;position:relative;z-index:{{ r.z }}">
+<div style="padding:3px 4px;display:flex;align-items:center;position:relative">
+<button type="button" onClick="{{ r.toggle }}" aria-haspopup="listbox" aria-expanded="{{ r.open }}" aria-label="Firma Seç" style="width:100%;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:{{ r.kfg }};font:700 12.5px Inter,Arial,sans-serif;cursor:pointer;text-align:left"><span style="display:flex;align-items:center;gap:8px;min-width:0"><sc-if value="{{ r.hasIcon }}" hint-placeholder-val="{{ false }}"><img dc-src="{{ r.icon }}" alt="" style="width:34px;height:34px;margin:-3px 0;flex:0 0 auto;display:block"></sc-if><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.k }}</span></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position:absolute;left:4px;right:4px;top:calc(100% - 2px);z-index:40;max-height:300px;overflow-y:auto;background:#FFFFFF;border:1px solid #CBD1D7;border-radius:10px;box-shadow:0 10px 24px rgba(27,36,51,.18);padding:4px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="11"><button type="button" role="option" onClick="{{ o.pick }}" style="min-height:30px;padding:0 10px;border:0;border-radius:7px;background:{{ o.bg }};color:#1B2433;font:600 12px Inter,Arial,sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px"><sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ false }}"><img dc-src="{{ o.icon }}" alt="" style="width:24px;height:24px;flex:0 0 auto;display:block"></sc-if>{{ o.label }}</button></sc-for>
+</div></sc-if>
+</div>
+<div style="padding:3px 4px;display:flex;align-items:center"><input inputmode="decimal" value="{{ r.a }}" onChange="{{ r.chA }}" onPaste="{{ r.psA }}" onFocus="{{ r.foc }}" aria-label="Teknik Personel" style="width:100%;min-width:0;min-height:30px;box-sizing:border-box;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:600 13px Inter,Arial,sans-serif;color:#1B2433;text-align:center"></div>
+<div style="padding:3px 4px;display:flex;align-items:center"><input inputmode="decimal" value="{{ r.b }}" onChange="{{ r.chB }}" onPaste="{{ r.psB }}" onFocus="{{ r.foc }}" aria-label="Direkt Personel" style="width:100%;min-width:0;min-height:30px;box-sizing:border-box;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:600 13px Inter,Arial,sans-serif;color:#1B2433;text-align:center"></div>
+<div style="padding:3px 8px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,Arial,sans-serif;color:#1B2433;background:#EEF3F9">{{ r.sum }}</div>
+</div>
+</sc-for>
+<div style="display:grid;grid-template-columns:{{ cols }};background:#16304F;color:#FFFFFF;font:700 13px Inter,Arial,sans-serif;border-radius:0 0 14px 14px">
+<div style="padding:11px 12px">GENEL TOPLAM</div><div style="padding:11px 8px;text-align:center">{{ P.ta }}</div><div style="padding:11px 8px;text-align:center">{{ P.tb }}</div><div style="padding:11px 8px;text-align:center;background:#FF6A13">{{ P.tt }}</div>
+</div>
+</div>
+</div>
+<div style="flex:1 1 560px;min-width:0;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<div style="margin-right:auto"><div style="font-size:17px;font-weight:700;color:#1B2433">Makine / Ekipman Durumu</div><div style="font-size:12px;color:#5A6572;margin-top:2px">Makine cinsine göre Akyapı ve altyüklenici ekipman sayıları</div></div>
+<button type="button" onClick="{{ M.add }}" style="min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #1B1B1D;background:#1B1B1D;color:#FFFFFF;font:600 12px Inter,Arial,sans-serif;cursor:pointer">+ Satır Ekle</button>
+<button type="button" onClick="{{ M.del }}" title="Seçili satırı siler (seçili satır yoksa son satırı)" style="min-height:34px;padding:0 14px;border-radius:999px;border:1px solid #CBD1D7;background:#FFFFFF;color:#3D4B5C;font:600 12px Inter,Arial,sans-serif;cursor:pointer">− Satır Sil</button>
+<label title="Referans Çalışma" aria-label="Referans Çalışma" style="width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1B1B1D;color:#FFFFFF;cursor:pointer;flex:0 0 auto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg><input type="file" accept=".xlsx,.xls" onChange="{{ onFile }}" style="display:none"></label>
+</div>
+<div style="border-radius:14px;border:1px solid #D5DAE0">
+<div style="display:grid;grid-template-columns:{{ cols }};background:#1F3B5C;color:#FFFFFF;font:700 11.5px Inter,Arial,sans-serif;border-radius:14px 14px 0 0">
+<div style="padding:11px 12px">MAKİNE CİNSİ</div><div style="padding:11px 8px;text-align:center">AKYAPI</div><div style="padding:11px 8px;text-align:center">ALTYÜKLENİCİ</div><div style="padding:11px 8px;text-align:center">TOPLAM</div>
+</div>
+<sc-for list="{{ M.rows }}" as="r" hint-placeholder-count="11">
+<div style="display:grid;grid-template-columns:{{ cols }};background:{{ r.bg }};border-top:1px solid #E3E7EB;position:relative;z-index:{{ r.z }}">
+<div style="padding:3px 4px;display:flex;align-items:center;position:relative">
+<button type="button" onClick="{{ r.toggle }}" aria-haspopup="listbox" aria-expanded="{{ r.open }}" aria-label="Makine Cinsi Seç" style="width:100%;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:{{ r.kfg }};font:700 12.5px Inter,Arial,sans-serif;cursor:pointer;text-align:left"><span style="display:flex;align-items:center;gap:8px;min-width:0"><sc-if value="{{ r.hasIcon }}" hint-placeholder-val="{{ false }}"><img dc-src="{{ r.icon }}" alt="" style="width:34px;height:34px;margin:-3px 0;flex:0 0 auto;display:block"></sc-if><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.k }}</span></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position:absolute;left:4px;right:4px;top:calc(100% - 2px);z-index:40;max-height:300px;overflow-y:auto;background:#FFFFFF;border:1px solid #CBD1D7;border-radius:10px;box-shadow:0 10px 24px rgba(27,36,51,.18);padding:4px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="11"><button type="button" role="option" onClick="{{ o.pick }}" style="min-height:30px;padding:0 10px;border:0;border-radius:7px;background:{{ o.bg }};color:#1B2433;font:600 12px Inter,Arial,sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px"><sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ false }}"><img dc-src="{{ o.icon }}" alt="" style="width:24px;height:24px;flex:0 0 auto;display:block"></sc-if>{{ o.label }}</button></sc-for>
+</div></sc-if>
+</div>
+<div style="padding:3px 4px;display:flex;align-items:center"><input inputmode="decimal" value="{{ r.a }}" onChange="{{ r.chA }}" onPaste="{{ r.psA }}" onFocus="{{ r.foc }}" aria-label="Akyapı" style="width:100%;min-width:0;min-height:30px;box-sizing:border-box;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:600 13px Inter,Arial,sans-serif;color:#1B2433;text-align:center"></div>
+<div style="padding:3px 4px;display:flex;align-items:center"><input inputmode="decimal" value="{{ r.b }}" onChange="{{ r.chB }}" onPaste="{{ r.psB }}" onFocus="{{ r.foc }}" aria-label="Altyüklenici" style="width:100%;min-width:0;min-height:30px;box-sizing:border-box;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:600 13px Inter,Arial,sans-serif;color:#1B2433;text-align:center"></div>
+<div style="padding:3px 8px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,Arial,sans-serif;color:#1B2433;background:#EEF3F9">{{ r.sum }}</div>
+</div>
+</sc-for>
+<div style="display:grid;grid-template-columns:{{ cols }};background:#16304F;color:#FFFFFF;font:700 13px Inter,Arial,sans-serif;border-radius:0 0 14px 14px">
+<div style="padding:11px 12px">GENEL TOPLAM</div><div style="padding:11px 8px;text-align:center">{{ M.ta }}</div><div style="padding:11px 8px;text-align:center">{{ M.tb }}</div><div style="padding:11px 8px;text-align:center;background:#FF6A13">{{ M.tt }}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const PM_KEY = 'personel_makine_v1';
+const PM_FIRMS = ['AKYAPI', 'ÖZBAYLAR HAFRİYAT', 'VEDANTA', 'İLK İŞ GÜVENLİĞİ', 'SEYYAH KARDEŞLER', 'PROFESYONEL VİNÇ', 'AHM ZEMİN', 'TEMEL VİNÇ', 'KOZYAP', 'ZEN YAPI', 'BAYRAK İZOLASYON'];
+const PM_MACH = ['EKSKAVATÖR', 'KAZICI YÜKLEYİCİ (JCB)', 'LASTİKLİ YÜKLEYİCİ', 'KAMYON', 'KULE VİNÇ', 'MOBİL VİNÇ', 'BETON POMPASI', 'FORE KAZIK MAKİNESİ', 'ANKRAJ MAKİNESİ', 'TELEHANDLER', 'FORKLİFT', 'SİLİNDİR', 'JENERATÖR', 'KOMPRESÖR', 'SU TANKERİ', 'TRANSMİKSER'];
+// makine cinsine göre küçük görsel
+const PM_ICONS = [[/JCB|KAZICI/, '9b0722ec06803e37f82f4c457feb7c5e'], [/EKSKAVAT|PALETL[İI] KAZ/, 'dfeb1cd97b3670c4dc21c917dc624763'], [/Y[ÜU]KLEY|LOADER|KEP[CÇ]E/, 'a6c971174023e11346156bb5d1439e24'], [/TRANSM|M[İI]KSER/, '64e5bc085d2ea35512c2e528d949ef92'], [/TANKER|SU /, '02cfa80a37f58c13af94dbda9275e291'], [/KAMYON|DAMPER|TIR/, 'b5e998dca44eee0fd2b74e54401da9e7'], [/KULE/, 'd39cee4ef121cfb53ed9d98de34b1408'], [/V[İI]N[CÇ]/, '89677b488b20d831a57d850719f41565'], [/POMPA/, '235ab9190edf0b4f6b4575370d410fff'], [/FORE|KAZIK/, '04fd47dbf95c2ee87e0ec04822184df1'], [/ANKRAJ|DELG[İI]/, '5ecd74dccdfcefe02e07a97f74a0f7b3'], [/TELEHAND|MAN[İI]TOU/, 'fd691416a0e4d895fa926f277f0f9e52'], [/FORKL/, '769dd295b77d41f8a7a5d60a8bdec22f'], [/S[İI]L[İI]ND|COMPACT/, 'dc3face4b25bbb9621c7d2a51ff8e895'], [/JENERAT/, 'a44dbc2aaacf99a495973770ddd70f1b'], [/KOMPRES/, '84c1c1256fdb89f3b5a24b50988f4c0f']];
+const pmIcon = (n) => { const u = String(n || '').toLocaleUpperCase('tr-TR'); const h = PM_ICONS.find((x) => x[0].test(u)); return h ? 'assets/' + h[1] + '.svg' : ''; };
+const PM_SEED = {
+  p: PM_FIRMS.map((f) => ({ k: f, a: '', b: '' })),
+  m: PM_MACH.slice(0, 11).map((f) => ({ k: f, a: '', b: '' }))
+};
+const pmNum = (v) => { const n = parseFloat(String(v || '').replace(/\./g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const pmFmt = (n) => (n ? (Math.round(n * 100) / 100).toLocaleString('tr-TR') : '');
+function pmLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('Excel okuyucu yüklenemedi')); document.head.appendChild(sc); });
+}
+const pmUp = (v) => String(v === null || v === undefined ? '' : v).toLocaleUpperCase('tr-TR').replace(/\s+/g, ' ').trim();
+const pmKey = (v) => pmUp(v).replace(/[^A-ZÇĞİÖŞÜ0-9]/g, '');
+// Excel'deki tabloyu bul: başlık satırında ad kolonu + iki sayı kolonu aranır, altındaki satırlar TOPLAM ya da boş satıra kadar okunur
+function pmFind(rows, nameRe, aRe, bRe) {
+  for (let r = 0; r < rows.length; r++) {
+    const row = rows[r] || []; let cn = -1, ca = -1, cb = -1;
+    row.forEach((v, c) => { const u = pmUp(v); if (!u) return; if (cn < 0 && nameRe.test(u)) cn = c; else if (ca < 0 && aRe.test(u)) ca = c; else if (cb < 0 && bRe.test(u)) cb = c; });
+    if (cn < 0 || ca < 0 || cb < 0) continue;
+    const out = []; let blank = 0;
+    for (let k = r + 1; k < rows.length; k++) {
+      const q = rows[k] || []; const nm = String(q[cn] === null || q[cn] === undefined ? '' : q[cn]).trim();
+      if (/TOPLAM/.test(pmUp(nm))) break;
+      if (!nm) { if (++blank >= 2) break; continue; }
+      blank = 0;
+      const num = (v) => { const t = v === null || v === undefined ? '' : String(v).trim(); return pmNum(t) === 0 ? '' : t; };
+      out.push({ k: nm, a: num(q[ca]), b: num(q[cb]) });
+    }
+    if (out.length) return out;
+  }
+  return null;
+}
+function pmMatch(name, list) { const k = pmKey(name); const hit = list.find((x) => pmKey(x) === k) || list.find((x) => k && (pmKey(x).indexOf(k) === 0 || k.indexOf(pmKey(x)) === 0)); return hit || pmUp(name); }
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+  _onFile(e) {
+    const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+    this.setState({ msg: 'Okunuyor…' });
+    Promise.all([pmLoadXlsx(), file.arrayBuffer()]).then(([X, buf]) => {
+      const wb = X.read(buf, { type: 'array' }); let P = null, M = null;
+      wb.SheetNames.forEach((sn) => {
+        const rows = X.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: null });
+        if (!P) P = pmFind(rows, /F[İI]RMA|Y[ÜU]KLEN[İI]C[İI]/, /TEKN[İI]K/, /D[İI]REKT/);
+        if (!M) M = pmFind(rows, /MAK[İI]NE|EK[İI]PMAN|C[İI]NS/, /AKYAPI/, /ALT ?Y[ÜU]KLEN/);
+      });
+      if (!P && !M) throw new Error('Personel ya da makine tablosu bulunamadı');
+      const st = { p: this.state.p, m: this.state.m };
+      if (P) st.p = P.map((r) => ({ k: pmMatch(r.k, PM_FIRMS), a: r.a, b: r.b }));
+      if (M) st.m = M.map((r) => ({ k: pmMatch(r.k, PM_MACH), a: r.a, b: r.b }));
+      try { window.localStorage.setItem(PM_KEY, JSON.stringify(st)); } catch (er) {}
+      this.setState(Object.assign(st, { msg: (P ? P.length + ' firma' : '') + (P && M ? ', ' : '') + (M ? M.length + ' makine' : '') + ' satırı yüklendi' }));
+    }).catch((er) => this.setState({ msg: 'Okunamadı: ' + (er && er.message ? er.message : er) }));
+    try { e.target.value = ''; } catch (er) {}
+  }
+  _boot() {
+    if (this._booted) return; this._booted = true;
+    let d = null;
+    try { const r = window.localStorage.getItem(PM_KEY); if (r) d = JSON.parse(r); } catch (e) {}
+    if (!d || !Array.isArray(d.p) || !Array.isArray(d.m)) d = JSON.parse(JSON.stringify(PM_SEED));
+    this.state = Object.assign({ p: d.p, m: d.m, open: null }, this.state || {});
+  }
+  _save(t, rows, extra) {
+    const st = Object.assign({ p: this.state.p, m: this.state.m }, { [t]: rows });
+    try { window.localStorage.setItem(PM_KEY, JSON.stringify(st)); } catch (e) {}
+    this.setState(Object.assign({ [t]: rows }, extra || {}));
+  }
+  _set(t, i, k, v) { const rows = this.state[t].slice(); rows[i] = Object.assign({}, rows[i], { [k]: v }); this._save(t, rows, k === 'k' ? { open: null } : null); }
+  _paste(ev, t, i, c) {
+    const cd = ev.clipboardData || window.clipboardData; if (!cd) return;
+    const txt = String(cd.getData('text') || '').replace(/\r/g, '').replace(/\n+$/, '');
+    if (!/[\t\n]/.test(txt)) return;
+    ev.preventDefault();
+    const rows = this.state[t].slice();
+    txt.split('\n').forEach((line, a) => {
+      const ri = i + a; while (rows.length <= ri) rows.push({ k: '', a: '', b: '' });
+      line.split('\t').forEach((v, b) => { const key = ['a', 'b'][c + b]; if (key) rows[ri] = Object.assign({}, rows[ri], { [key]: v.trim() }); });
+    });
+    this._save(t, rows);
+  }
+  _table(t, opts) {
+    const S = this.state; const rows = S[t];
+    let ta = 0, tb = 0;
+    const out = rows.map((r, i) => {
+      const a = pmNum(r.a), b = pmNum(r.b); ta += a; tb += b;
+      const id = t + i; const open = S.open === id;
+      return {
+        k: r.k ? (t === 'm' ? r.k.toLocaleUpperCase('tr-TR') : r.k) : 'Seçiniz', icon: t === 'm' ? pmIcon(r.k) : '', hasIcon: t === 'm' && !!pmIcon(r.k), kfg: r.k ? '#1B2433' : '#8A96A3', a: r.a, b: r.b, sum: pmFmt(a + b),
+        bg: i % 2 ? '#F3F6F9' : '#FFFFFF', open, z: open ? '30' : '1',
+        opts: opts.map((o) => ({ label: t === 'm' ? o.toLocaleUpperCase('tr-TR') : o, icon: t === 'm' ? pmIcon(o) : '', hasIcon: t === 'm' && !!pmIcon(o), bg: o === r.k ? '#E8EEF9' : '#FFFFFF', pick: () => this._set(t, i, 'k', o) })),
+        toggle: () => this.setState({ open: open ? null : id }),
+        chA: (e) => this._set(t, i, 'a', e.target.value), chB: (e) => this._set(t, i, 'b', e.target.value),
+        psA: (e) => this._paste(e, t, i, 0), psB: (e) => this._paste(e, t, i, 1),
+        foc: () => { this['_f' + t] = i; }
+      };
+    });
+    return { rows: out, ta: pmFmt(ta), tb: pmFmt(tb), tt: pmFmt(ta + tb),
+      add: () => this._save(t, rows.concat([{ k: '', a: '', b: '' }])),
+      del: () => { const x = rows.slice(); const f = this['_f' + t]; const k = f !== undefined && f < x.length ? f : x.length - 1; if (k < 0) return; x.splice(k, 1); this['_f' + t] = undefined; this._save(t, x); } };
+  }
+  _rv0() {
+    this._boot();
+    const ex = (list, t) => { const set = list.slice(); this.state[t].forEach((r) => { if (r.k && set.indexOf(r.k) < 0) set.push(r.k); }); return set; };
+    return { msg: this.state.msg || '', onFile: (e) => this._onFile(e), P: this._table('p', ex(PM_FIRMS, 'p')), M: this._table('m', ex(PM_MACH, 'm')), anyOpen: this.state.open !== null, closeAll: () => this.setState({ open: null }),
+      cols: 'minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr)' };
+  }
+}
+</script>
+</body>
+</html>

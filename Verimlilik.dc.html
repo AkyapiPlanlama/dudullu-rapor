@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Verimlilik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" href="Iksa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">Verimlilik</h1>
+</div>
+</div>
+<div style="flex:1;min-height:560px;background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative">
+<sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeAll }}" style="position:fixed;inset:0;z-index:20"></div></sc-if>
+<div style="background:#16304F;color:#FFFFFF;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:20px;font-weight:700;letter-spacing:.01em">TİCARETHANE DUDULLU PROJESİ</div>
+<div style="font-size:14px;font-weight:700;color:#C9D6E6">İNŞAAT İŞLERİ / POZ BAZLI VERİMLİLİK SUNUM RAPORU – C BLOK</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px">
+<div style="flex:1 1 380px;font-size:12px;color:#5A6572;line-height:1.5">62 poz • 23 ana grup | Kümülatif görünüm | Kaynak veriye bağlı rapor<br>*Altyüklenici kolonu; sözleşme onaylarına göre güncel tutulmalıdır.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="padding:7px 14px;border-radius:999px;background:#E4F3E8;color:#1E7A3C;font-size:12.5px;font-weight:700">≥ %100 • Hedefte / Üzerinde</span>
+<span style="padding:7px 14px;border-radius:999px;background:#FCE7E5;color:#B42318;font-size:12.5px;font-weight:700">&lt; %100 • Hedefin Altında</span>
+</div>
+</div>
+<div style="border-radius:14px;border:1px solid #D5DAE0">
+<div style="display:grid;grid-template-columns:{{ cols }};background:#1F3B5C;color:#FFFFFF;font:700 11px Inter,Arial,sans-serif;border-radius:14px 14px 0 0">
+<div style="padding:8px 8px;display:flex;align-items:center">ANA GRUP</div><div style="padding:8px 8px;display:flex;align-items:center">ALTYÜKLENİCİ</div><div style="padding:8px 8px;display:flex;align-items:center">POZ NO</div><div style="padding:8px 8px;display:flex;align-items:center">İMALAT TANIMI</div><div style="padding:8px 8px;display:flex;align-items:center">BİRİM</div><div style="padding:8px 8px;display:flex;align-items:center">GERÇEKLEŞEN MİKTAR (KÜM.)</div><div style="padding:8px 8px;display:flex;align-items:center">PLANLANAN VERİMLİLİK (AXG)</div><div style="padding:8px 8px;display:flex;align-items:center">GERÇEKLEŞEN VERİMLİLİK (AXG)</div><div style="padding:8px 8px;display:flex;align-items:center">LPI PERFORMANS %</div><div style="padding:8px 8px;display:flex;align-items:center">DURUM</div>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="18">
+<div style="display:grid;grid-template-columns:{{ cols }};background:{{ r.bg }};font:400 12.5px Inter,Arial,sans-serif;color:#1B2433;border-top:1px solid #E3E7EB;position:relative;z-index:{{ r.z }}">
+<div style="padding:8px 8px;display:flex;align-items:center;font-weight:700;font-size:12px">{{ r.grp }}</div>
+<div style="padding:4px 4px;display:flex;align-items:center"><input value="{{ r.alt }}" onChange="{{ r.ch.alt }}" onPaste="{{ r.ps.alt }}" aria-label="Altyüklenici" style="width:100%;min-width:0;min-height:32px;box-sizing:border-box;padding:0 6px;border:1px solid transparent;border-radius:8px;background:transparent;font:700 12px Inter,Arial,sans-serif;color:#1B2433"></div>
+<div style="padding:8px 8px;display:flex;align-items:center">{{ r.poz }}</div>
+<div style="padding:8px 8px;display:flex;align-items:center;line-height:1.35">{{ r.tan }}</div>
+<div style="padding:8px 8px;display:flex;align-items:center;justify-content:center">{{ r.bir }}</div>
+<div style="padding:4px 4px;display:flex;align-items:center"><input value="{{ r.mik }}" onChange="{{ r.ch.mik }}" onPaste="{{ r.ps.mik }}" aria-label="Gerçekleşen Miktar" style="width:100%;min-width:0;min-height:32px;box-sizing:border-box;padding:0 6px;border:1px solid transparent;border-radius:8px;background:transparent;font:400 12.5px Inter,Arial,sans-serif;color:#1B2433"></div>
+<div style="padding:4px 4px;display:flex;align-items:center"><input value="{{ r.pv }}" onChange="{{ r.ch.pv }}" onPaste="{{ r.ps.pv }}" aria-label="Planlanan Verimlilik" style="width:100%;min-width:0;min-height:32px;box-sizing:border-box;padding:0 6px;border:1px solid transparent;border-radius:8px;background:transparent;font:400 12.5px Inter,Arial,sans-serif;color:#1B2433"></div>
+<div style="padding:4px 4px;display:flex;align-items:center"><input value="{{ r.gv }}" onChange="{{ r.ch.gv }}" onPaste="{{ r.ps.gv }}" aria-label="Gerçekleşen Verimlilik" style="width:100%;min-width:0;min-height:32px;box-sizing:border-box;padding:0 6px;border:1px solid transparent;border-radius:8px;background:transparent;font:400 12.5px Inter,Arial,sans-serif;color:#1B2433"></div>
+<div style="padding:4px 6px;display:flex;align-items:center;gap:2px;background:{{ r.lpiBg }};color:{{ r.lpiFg }};font-weight:700"><input value="{{ r.lpi }}" onChange="{{ r.ch.lpi }}" onPaste="{{ r.ps.lpi }}" aria-label="LPI Performans Yüzdesi" style="width:100%;min-width:0;min-height:32px;box-sizing:border-box;padding:0 4px;border:1px solid transparent;border-radius:8px;background:transparent;font:700 12.5px Inter,Arial,sans-serif;color:inherit;text-align:right"><span>%</span></div>
+<div style="padding:4px 6px;display:flex;align-items:center;background:{{ r.stBg }};position:relative">
+<button type="button" onClick="{{ r.toggle }}" aria-haspopup="listbox" aria-expanded="{{ r.open }}" style="width:100%;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:{{ r.stFg }};font:700 12px Inter,Arial,sans-serif;cursor:pointer;text-align:left"><span>{{ r.stLabel }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div role="listbox" style="position:absolute;left:6px;right:6px;top:calc(100% - 2px);z-index:40;background:#FFFFFF;border:1px solid #CBD1D7;border-radius:10px;box-shadow:0 10px 24px rgba(27,36,51,.18);padding:4px;display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="3"><button type="button" role="option" onClick="{{ o.pick }}" style="min-height:32px;padding:0 10px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};font:700 12px Inter,Arial,sans-serif;text-align:left;cursor:pointer">{{ o.label }}</button></sc-for>
+</div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const VR_KEY = 'verimlilik_v1';
+// [ana grup, altyüklenici, poz no, imalat tanımı, birim, gerçekleşen miktar, planlanan verimlilik, gerçekleşen verimlilik, lpi %, durum]
+const VR_ROWS = [
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30103001', 'Temel Beton Dökülmesi İşçiliği', 'm3', '9.026,50', '40,08', '42,38', '105,7', 'u'],
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30103002', 'Döşeme, Perde, Kolon, Kiriş Beton Dökülmesi İşçiliği', 'm3', '14.681,50', '30,01', '31,79', '105,9', 'u'],
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30101501', 'Temel Kalıp Malzeme+Kalıp İşçiliği', 'm2', '316,35', '7,72', '9,39', '120,9', 'u'],
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30101502', 'Döşeme, Perde, Kolon, Kiriş (kalıp Malzeme +Kalıp İşçiliği', 'm2', '51.091,06', '6,01', '7,33', '121,2', 'u'],
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30102001', 'Temel Nervürlü Demir Bağlanması İşçiliği', 'ton', '1.565,50', '0,79', '0,82', '102,4', 'u'],
+  ['BETONARME İŞLERİ', 'VEDANTA', 'AKY30102002', 'Döşeme, Perde, Kolon, Kiriş Nervürlü Demir Bağlanması işçiliği', 'ton', '2.739,82', '0,45', '0,48', '104,2', 'u'],
+  ['ÇELİK İŞLERİ', '', 'AKY35101005', 'Çelik Köprü Yapılması', 'kg', '—', '', '', '0,0', 'n'],
+  ['TEMEL VE PERDE İZOLASYON İŞLERİ', 'BAYRAK İZOLASYON', 'AKY95101501', 'Betonarme Perdelerde Çift Kompenentli ( iki Bileşenli) Çimento Akrilik Esaslı , Su Yalıtımı Yapılması', 'm2', '—', '', '', '0,0', 'n'],
+  ['TEMEL VE PERDE İZOLASYON İŞLERİ', 'BAYRAK İZOLASYON', 'AKY95101506', 'Bodrum perdelerinde su yalıtımı üzerine HDPE esaslı kendiliğinden keçeli drenaj ve koruma levhası temini ve döşenmesi 15 ton / m2 (çivi,gaz,fitil,file dahil.)', 'm2', '—', '—', '—', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40154001', 'Ytong Donatılı Panel Yapılması', 'm2', '—', '', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40154001', 'Ytong Donatılı Panel Yapılması Cephe', 'm2', '—', '—', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40151003', "13,5'Luk Tuğla Duvar Yapılması", 'm2', '—', '', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40157003', "20'Lik Ytoung Duvar Örülmesi (Şaft Etrafına)", 'm2', '—', '—', '—', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40156501', 'Duvar Altı Topuk Betonu Yapılması H:5-20 cm En: 10-20 cm', 'mt', '—', '', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40154002', 'Ytong Donatılı Panel Duvar Çelik İşleri', 'kg', '—', '', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40153506', 'Boardex Duvar Vidalama Yapılması Tek Kat Tek Yüz', 'm2', '—', '', '', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40153507', 'Boardex Duvar Alın Vidalama Yapılması Tek Kat Tek Yüz (40 cm ve Aşağısı)', 'mt', '—', '—', '—', '0,0', 'n'],
+  ['DUVAR VE BÖLME DUVAR İŞLERİ', '', 'AKY40153508', 'Boardex-Alçıpan Duvar Kutu Profil Konstrüksiyon Yapılması', 'kg', '—', '', '', '0,0', 'n']
+];
+const VR_ST = {
+  u: { label: 'Hedefin Üzerinde', fg: '#1E7A3C', bg: '#E4F3E8', lpiFg: '#1E7A3C', lpiBg: '#DDF0E2' },
+  a: { label: 'Hedefin Altında', fg: '#B42318', bg: '#FCE7E5', lpiFg: '#B42318', lpiBg: '#FCE7E5' },
+  n: { label: 'İmalat Başlamadı', fg: '#5A6572', bg: '#EEF1F4', lpiFg: '#B42318', lpiBg: '#FCE7E5' }
+};
+// elle düzenlenebilen kolonlar, tablodaki sırasıyla (Excel'den çok hücreli yapıştırma bu sırayla dağıtılır)
+const VR_COLS = ['grp', 'alt', 'poz', 'tan', 'bir', 'mik', 'pv', 'gv', 'lpi'];
+const VR_ED = ['alt', 'mik', 'pv', 'gv', 'lpi'];
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  return o;
+}
+  _boot() {
+    if (this._booted) return; this._booted = true;
+    let ed = {};
+    try { const r = window.localStorage.getItem(VR_KEY); if (r) ed = JSON.parse(r) || {}; } catch (e) {}
+    this.state = Object.assign({ ed, open: null }, this.state || {});
+  }
+  _set(i, k, v) {
+    const ed = Object.assign({}, this.state.ed); ed[i] = Object.assign({}, ed[i], { [k]: v });
+    try { window.localStorage.setItem(VR_KEY, JSON.stringify(ed)); } catch (e) {}
+    this.setState({ ed, open: k === 'st' ? null : this.state.open });
+  }
+  _paste(ev, i, k) {
+    const cd = ev.clipboardData || window.clipboardData; if (!cd) return;
+    const t = String(cd.getData('text') || '').replace(/\r/g, '').replace(/\n+$/, '');
+    if (!/[\t\n]/.test(t)) return;
+    ev.preventDefault();
+    const c0 = VR_COLS.indexOf(k); const ed = Object.assign({}, this.state.ed);
+    t.split('\n').forEach((line, a) => {
+      const ri = i + a; if (ri >= VR_ROWS.length) return;
+      line.split('\t').forEach((v, b) => { const key = VR_COLS[c0 + b]; if (VR_ED.indexOf(key) < 0) return; v = v.trim(); if (key === 'lpi') v = v.replace(/%/g, '').trim(); ed[ri] = Object.assign({}, ed[ri], { [key]: v }); });
+    });
+    try { window.localStorage.setItem(VR_KEY, JSON.stringify(ed)); } catch (e) {}
+    this.setState({ ed });
+  }
+  _rv0() {
+    this._boot();
+    const S = this.state;
+    const rows = VR_ROWS.map((r, i) => {
+      const e = S.ed[i] || {};
+      const g = (k, d) => (e[k] !== undefined ? e[k] : d);
+      const alt = g('alt', r[1]), mik = g('mik', r[5]), pv = g('pv', r[6]), gv = g('gv', r[7]), lpi = g('lpi', r[8]), st = e.st || r[9];
+      const T = VR_ST[st] || VR_ST.n;
+      // LPI hücresinin dolgusu girilen değere göre: ≥100 yeşil, 0–100 arası kırmızı, 0 veya boş İmalat Başlamadı grisi
+      const lv = parseFloat(String(lpi).replace(/\./g, '').replace(',', '.').replace(/[^0-9.\-]/g, ''));
+      const LP = !isFinite(lv) || lv === 0 ? { bg: VR_ST.n.bg, fg: '#B42318' } : lv >= 100 ? { bg: VR_ST.u.lpiBg, fg: VR_ST.u.lpiFg } : { bg: VR_ST.a.lpiBg, fg: VR_ST.a.lpiFg };
+      const opts = ['n', 'u', 'a'].map((k) => ({ label: VR_ST[k].label, fg: VR_ST[k].fg, bg: k === st ? VR_ST[k].bg : '#FFFFFF', pick: () => this._set(i, 'st', k) }));
+      return {
+        grp: r[0], alt, poz: r[2], tan: r[3], bir: r[4], mik, pv, gv, lpi,
+        bg: i % 2 ? '#F3F6F9' : '#FFFFFF', stLabel: T.label, stFg: T.fg, stBg: T.bg, lpiFg: LP.fg, lpiBg: LP.bg,
+        open: S.open === i, opts, z: S.open === i ? '30' : '1',
+        ch: VR_ED.reduce((o, k) => { o[k] = (ev) => this._set(i, k, k === 'lpi' ? ev.target.value.replace(/%/g, '') : ev.target.value); return o; }, {}),
+        ps: VR_ED.reduce((o, k) => { o[k] = (ev) => this._paste(ev, i, k); return o; }, {}),
+        toggle: () => this.setState({ open: S.open === i ? null : i })
+      };
+    });
+    return { rows, anyOpen: S.open !== null, closeAll: () => this.setState({ open: null }),
+      cols: 'minmax(150px,1.25fr) minmax(130px,1fr) 104px minmax(240px,2.4fr) 50px 98px 88px 92px 92px 172px' };
+  }
+}
+</script>
+</body>
+</html>

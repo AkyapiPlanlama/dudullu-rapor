@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İksa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes pgIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.pg{animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="min-height:900px;box-sizing:border-box;padding:20px;background:linear-gradient(160deg,#DDE1E5,#C3C9CF);font-family:Inter,Arial,sans-serif;color:#1B2433;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none"><a role="button" href="Anasayfa.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Ana Sayfa</a><a role="button" href="Ihale.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İhale</a><a role="button" href="Ilerleme.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">İlerleme Detay-1</a><a role="button" href="Ilerleme2.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Altyüklenici Takip Raporu</a><a role="button" href="Kesit.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">4D İlerleme</a><a role="button" style="flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#1B1B1D;color:#fff;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;white-space:nowrap">İksa</a><a role="button" href="Plan2Hafta.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">2 Haftalık Plan</a><a role="button" href="Verimlilik.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Verimlilik</a><a role="button" href="PersonelMakine.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Personel/Makine</a><a role="button" href="Vaziyet.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Vaziyet Planı</a><a role="button" href="Saha.dc.html" style="flex:0 0 auto;min-height:40px;padding:0 6px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.4);color:#2F3943;font:600 11px Inter,Arial,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap">Saha Görselleri</a><label title="Actual Situation" aria-label="Actual Situation" style="flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:{{ acBg }};color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s"><sc-if value="{{ acIdle }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg></sc-if><sc-if value="{{ acOk }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ acBad }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".xlsx,.xlsm,.xls,.csv" onChange="{{ acUp }}" style="display:none"></label></div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:18px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<img src="assets/47990ab0ac03b35c9a3f97641ae9fa7c.png" alt="Akyapı logosu" style="flex:0 0 auto;width:76px;height:48px;border-radius:10px;display:block">
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-size:13px;font-weight:600;color:#5A6572">Ticarethane Dudullu Projesi</div>
+<h1 style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.15;color:#1B2433">Zemin İyileştirme &amp; İksa İşleri İlerleme</h1>
+</div>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;min-height:660px">
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:700">İksa İlerleme Özeti</span></div>
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;margin-bottom:5px"><span style="color:#3D4B5C;font-weight:600">{{ k.name }}</span><b style="font-size:15px">%{{ k.pct }}</b></div>
+<div style="height:10px;border-radius:5px;background:#E3E7EB;overflow:hidden"><div style="width:{{ k.w }};height:10px;border-radius:5px;background:{{ k.col }}"></div></div>
+<div style="font-size:11px;color:#5A6572;margin-top:4px">{{ k.sub }}</div>
+</div></sc-for>
+</div>
+<div style="background:#FFFFFF;border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:15px;font-weight:700">Blok Bazlı Zemin İyileştirme</div>
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3"><div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;margin-bottom:5px"><span style="color:#3D4B5C;font-weight:600">{{ b.name }}</span><b style="font-size:15px">%{{ b.pct }}</b></div>
+<div style="height:10px;border-radius:5px;background:#E3E7EB;overflow:hidden"><div style="width:{{ b.w }};height:10px;border-radius:5px;background:#2FA866"></div></div>
+<div style="font-size:11px;color:#5A6572;margin-top:4px">{{ b.sub }}</div>
+</div></sc-for>
+</div>
+<div style="flex:1;background:#1B1B1D;color:#FFFFFF;border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;font-weight:600;color:#B9C0C7;letter-spacing:.04em;text-transform:uppercase">Çevre İksa Kazık Durumu</div>
+<sc-for list="{{ legend }}" as="l" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><i style="width:12px;height:12px;border-radius:3px;background:{{ l.c }};flex:0 0 auto"></i><span style="flex:1;color:#E6E9EC">{{ l.t }}</span><b>{{ l.v }}</b></div></sc-for>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;border-top:1px solid #3A3F45;padding-top:10px"><span style="flex:1;color:#FFFFFF;font-weight:700">Toplam:</span><b>{{ legendTotal }}</b></div>
+<div style="height:1px;background:#3A3F45;margin:4px 0"></div>
+<div style="font-size:12px;font-weight:600;color:#B9C0C7;letter-spacing:.04em;text-transform:uppercase">Kiriş Durumu</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:16px;row-gap:10px;align-items:center;font-size:13px">
+<span></span><span style="font-size:11px;font-weight:600;color:#B9C0C7;text-align:right">Kuşak</span><span style="font-size:11px;font-weight:600;color:#B9C0C7;text-align:right">Başlık</span>
+<span style="display:flex;align-items:center;gap:10px;color:#E6E9EC"><i style="width:12px;height:12px;border-radius:3px;background:#2FA866;flex:0 0 auto"></i>Yapıldı</span><b style="text-align:right">{{ bmKd }}</b><b style="text-align:right">{{ bmBd }}</b>
+<span style="display:flex;align-items:center;gap:10px;color:#E6E9EC"><i style="width:12px;height:12px;border-radius:3px;background:#C9786E;flex:0 0 auto"></i>Yapılmadı</span><b style="text-align:right">{{ bmKr }}</b><b style="text-align:right">{{ bmBr }}</b>
+<span style="color:#FFFFFF;font-weight:700;border-top:1px solid #3A3F45;padding-top:10px">Toplam:</span><b style="text-align:right;border-top:1px solid #3A3F45;padding-top:10px">{{ bmKn }}</b><b style="text-align:right;border-top:1px solid #3A3F45;padding-top:10px">{{ bmBn }}</b>
+</div>
+</div>
+</div>
+<div style="position:relative;min-width:0;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap;position:relative;z-index:3">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><a role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height:36px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font:600 12.5px Inter,Arial,sans-serif;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:1px solid {{ t.bd }}">{{ t.label }}</a></sc-for>
+<span style="margin-left:auto;min-height:36px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font:600 12.5px Inter,Arial,sans-serif;background:#FFFFFF;color:#3D4B5C;border:1px solid #CBD1D7;white-space:nowrap">{{ srcDate }}</span>
+</div>
+<div style="position:relative;flex:1;min-height:560px">
+<div style="position:absolute;inset:0;display:{{ d3 }}">
+<canvas ref="{{ cvRef }}" aria-label="Dudullu İksa ve Zemin İyileştirme 3B Modeli" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab"></canvas>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px Inter,Arial,sans-serif;color:#5A6572">{{ loadMsg }}</div></sc-if>
+<div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2">
+<a role="button" onClick="{{ toggleSpin }}" aria-pressed="{{ spinOn }}" aria-label="Modeli 360 Derece Döndür" title="360° Döndür" style="width:44px;height:44px;border-radius:50%;background:{{ spinBg }};color:{{ spinFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></a>
+<a role="button" onClick="{{ zoomIn }}" aria-label="Yakınlaştır" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:600 22px Inter,Arial,sans-serif">+</a>
+<a role="button" onClick="{{ zoomOut }}" aria-label="Uzaklaştır" style="width:44px;height:44px;border-radius:50%;background:#1B1B1D;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:600 22px Inter,Arial,sans-serif">−</a>
+<a role="button" onClick="{{ goHome }}" aria-label="Başlangıç Görünümü" title="Başlangıç Görünümü" style="width:44px;height:44px;border-radius:50%;background:#FFFFFF;color:#1B1B1D;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg></a>
+<label title="Güncel Çizimi Yükle (DXF)" aria-label="Güncel Çizimi Yükle (DXF)" style="width:44px;height:44px;border-radius:50%;background:{{ dxBg }};color:{{ dxFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(27,36,51,.18);transition:background .25s"><sc-if value="{{ dxIdle }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5"></path></svg></sc-if><sc-if value="{{ dxBusy }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if><sc-if value="{{ dxOk }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{ dxBad }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if><input type="file" accept=".dxf" onChange="{{ dxUp }}" style="display:none"></label>
+</div>
+<div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap;background:rgba(255,255,255,.92);border-radius:999px;padding:6px;box-shadow:0 6px 18px rgba(27,36,51,.14);z-index:2">
+<sc-for list="{{ layerChips }}" as="c" hint-placeholder-count="5"><a role="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="min-height:32px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }}"><i style="width:9px;height:9px;border-radius:50%;background:{{ c.dot }}"></i>{{ c.label }}</a></sc-for>
+</div>
+</div>
+<div style="position:absolute;inset:0;display:{{ dE }};overflow:auto;padding:12px 16px 16px">
+<canvas ref="{{ elRef }}" aria-label="Açılmış İksa Cephesi: kazıklar ve kirişler kot ve kilometreye göre" style="display:block"></canvas>
+</div>
+<div style="position:absolute;inset:0;display:{{ dP }};padding:8px 16px 16px">
+<div style="position:relative;width:100%;height:100%"><canvas ref="{{ plRef }}" aria-label="Zemin İyileştirme ve Çevre İksa Planı" style="position:absolute;left:0;top:0;display:block"></canvas></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const IK_URL = 'assets/11cdd3f622ab798afe804ab7e890d7c5.json';
+function ikPersp(fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2), r = new Float32Array(16); r[0] = t / asp; r[5] = t; r[10] = (f + n) / (n - f); r[11] = -1; r[14] = 2 * f * n / (n - f); return r; }
+function ikLook(e, c, u) {
+  let zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2]; let l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
+  let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx; l = Math.hypot(xx, xy, xz); xx /= l; xy /= l; xz /= l;
+  const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+  return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]);
+}
+function ikMul(a, b) { const r = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; r[i * 4 + j] = s; } return r; }
+// kategori: 0 çevre iksa kazığı, 1 zemin iyileştirme kazığı, 2 kuşak kirişi, 3 başlık kirişi, 4 arazi
+// çizimde her kazık iki katı (iç ve dış yüzey) olarak geliyor: aynı konumdakileri tek kazık say
+function ikDedup(D) {
+  if (D._dd) return D; D._dd = true;
+  // aynı konumda hem yapılan hem yapılmayan katı varsa kazık yapılmış sayılır
+  const uq = (arr, sIx, rIx) => { const m = new Map(); arr.forEach((p) => { const k = p[0].toFixed(2) + ',' + p[1].toFixed(2); const q = m.get(k); if (!q || (p[sIx] === 2 && q[sIx] !== 2) || (p[sIx] === q[sIx] && rIx >= 0 && p[rIx] > q[rIx])) m.set(k, p); }); return Array.from(m.values()); };
+  D.walls.forEach((w) => { w.piles = uq(w.piles, 5, 4); });
+  D.zi = uq(D.zi, 4, -1);
+  return D;
+}
+function ikGeometry(D) {
+  ikDedup(D);
+  const P = [], C = [], TT = []; const Z0 = D.z0; let curT = -1;
+  const tri = (a, b, c, k) => { P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); C.push(k, k, k); TT.push(curT, curT, curT); };
+  const quad = (a, b, c, d, k) => { tri(a, b, c, k); tri(a, c, d, k); };
+  const pile = (x, y, z0, z1, r, k) => {
+    const N = 8, ring = [];
+    for (let i = 0; i < N; i++) { const t = i / N * Math.PI * 2; ring.push([x + Math.cos(t) * r, y + Math.sin(t) * r]); }
+    for (let i = 0; i < N; i++) { const a = ring[i], b = ring[(i + 1) % N]; quad([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], k); }
+    for (let i = 1; i < N - 1; i++) tri([ring[0][0], ring[0][1], z1], [ring[i][0], ring[i][1], z1], [ring[i + 1][0], ring[i + 1][1], z1], k);
+  };
+  const box = (a, b, w, z0, z1, k) => {
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; const nx = -dy / l * w / 2, ny = dx / l * w / 2;
+    const p = [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]];
+    const v = (q, z) => [q[0], q[1], z];
+    for (let i = 0; i < 4; i++) { const q = p[i], s = p[(i + 1) % 4]; quad(v(q, z0), v(s, z0), v(s, z1), v(q, z1), k); }
+    quad(v(p[0], z1), v(p[1], z1), v(p[2], z1), v(p[3], z1), k); quad(v(p[3], z0), v(p[2], z0), v(p[1], z0), v(p[0], z0), k);
+  };
+  // simülasyon sırası: 1) çevre iksa kazıkları hat boyunca, 2) başlık + kuşak kirişleri yukarıdan aşağı, 3) zemin iyileştirme kazıkları sıra sıra
+  const PH = { f: [0.02, 0.40], b: [0.43, 0.64], z: [0.67, 0.88] };
+  const seq = { f: [], b: [], z: [] };
+  const fDone = []; D.walls.forEach((w) => w.piles.forEach((p) => { if (p[5] === 2) fDone.push(p); })); fDone.reverse();
+  fDone.forEach((p, i) => { p._t = PH.f[0] + (PH.f[1] - PH.f[0]) * i / Math.max(1, fDone.length); seq.f.push([p._t, p[0], p[1], p[3] - Z0]); });
+  const zDone = D.zi.filter((p) => p[4] === 2).slice().sort((a, b) => (Math.round(a[1] / 2.5) - Math.round(b[1] / 2.5)) || (a[0] - b[0]));
+  zDone.forEach((p, i) => { p._t = PH.z[0] + (PH.z[1] - PH.z[0]) * i / Math.max(1, zDone.length); seq.z.push([p._t, p[0], p[1], p[3] - Z0]); });
+  let xa = 1e9, xb = -1e9; D.walls.forEach((w) => w.piles.forEach((p) => { xa = Math.min(xa, p[0]); xb = Math.max(xb, p[0]); }));
+  D.walls.forEach((w) => w.piles.forEach((p) => { curT = p[5] === 2 ? p._t : -1; pile(p[0], p[1], p[2] - Z0, p[3] - Z0, Math.max(0.3, p[4]), 0 * 4 + p[5]); if (p[5] === 2) { curT = p._t + 10; pile(p[0], p[1], p[2] - Z0, p[3] - Z0, Math.max(0.3, p[4]), 0 * 4 + 2); } }));
+  D.zi.forEach((p) => { curT = p[4] === 2 ? p._t : -1; pile(p[0], p[1], p[2] - Z0, p[3] - Z0, 0.4, 1 * 4 + p[4]); if (p[4] === 2) { curT = p._t + 10; pile(p[0], p[1], p[2] - Z0, p[3] - Z0, 0.4, 1 * 4 + 2); } });
+  const bq = [];
+  D.beams.forEach((b) => {
+    const cat = b.kind === 'baslik' ? 3 : 2;
+    b.segs.forEach((sg) => {
+      const w = D.walls[sg[0]]; if (!w) return;
+      const raw = w.piles.filter((p) => p[6] >= sg[1] - 0.01 && p[6] <= sg[2] + 0.01 && p[3] >= b.z0 - 0.6 && p[2] <= b.z1 + 0.6).sort((x, y) => x[6] - y[6]);
+      // köşelerde kazık sırası zikzak yapabildiği için en yakın komşu sırasıyla diz
+      const ps = []; const left = raw.slice(); let cur = left.shift(); if (cur) ps.push(cur);
+      while (left.length) { let bi = 0, bd = 1e18; for (let i = 0; i < left.length; i++) { const d = (left[i][0] - cur[0]) ** 2 + (left[i][1] - cur[1]) ** 2; if (d < bd) { bd = d; bi = i; } } cur = left.splice(bi, 1)[0]; ps.push(cur); }
+      for (let i = 0; i + 1 < ps.length; i++) {
+        const a = ps[i], c = ps[i + 1]; if (Math.hypot(c[0] - a[0], c[1] - a[1]) > 7) continue;
+        bq.push([b, a, c, cat]);
+      }
+    });
+  });
+  const bDone = bq.filter((q) => q[0].st === 2).sort((x, y) => (y[0].z0 - x[0].z0) || (y[1][6] - x[1][6]));
+  bDone.forEach((q, i) => { q._t = PH.b[0] + (PH.b[1] - PH.b[0]) * i / Math.max(1, bDone.length); seq.b.push([q._t, q[1][0], q[1][1], q[0].z1 - Z0]); });
+  bq.forEach((q) => { curT = q[0].st === 2 ? q._t : -1; box(q[1], q[2], 0.9, q[0].z0 - Z0, q[0].z1 - Z0, q[3] * 4 + q[0].st); if (q[0].st === 2) { curT = q._t + 10; box(q[1], q[2], 0.9, q[0].z0 - Z0, q[0].z1 - Z0, q[3] * 4 + 2); } });
+  curT = -1;
+  // çevrede kazık olmayan aralıklar: arazi izini takip eden düz perde duvar, üst kotu komşu son kuşak/başlık kirişine göre
+  let gapA = null, gapB = null;
+  if (D.walls.length > 1) {
+    const s0 = D.walls[0].piles.slice().sort((a, b) => a[6] - b[6]), s1 = D.walls[1].piles.slice().sort((a, b) => a[6] - b[6]);
+    const T = D.tin, ec = new Map(), kk = (i) => T[i] + ',' + T[i + 1];
+    for (let i = 0; i + 8 < T.length; i += 9) { const v = [i, i + 3, i + 6]; for (let j = 0; j < 3; j++) { const a = v[j], c = v[(j + 1) % 3]; const ka = kk(a), kc = kk(c); const e = ka < kc ? ka + '|' + kc : kc + '|' + ka; ec.set(e, (ec.get(e) || 0) + 1); } }
+    const G = new Map(), XY = (k) => k.split(',').map((n) => +n / 10);
+    ec.forEach((c, e) => { if (c !== 1) return; const [a, b] = e.split('|'); const pa = XY(a), pb = XY(b), d = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]); if (!G.has(a)) G.set(a, []); if (!G.has(b)) G.set(b, []); G.get(a).push([b, d]); G.get(b).push([a, d]); });
+    const near = (p) => { let bk = null, bd = 1e18; G.forEach((_, k) => { const q = XY(k), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; bk = k; } }); return bd < 6 ? bk : null; };
+    const trace = (p, q) => {
+      const st = near(p), en = near(q); if (!st || !en) return [p, q];
+      const dist = new Map([[st, 0]]), prev = new Map(), done = new Set();
+      for (;;) { let u = null, du = 1e18; dist.forEach((d, k) => { if (!done.has(k) && d < du) { du = d; u = k; } }); if (u === null || u === en) break; done.add(u); (G.get(u) || []).forEach(([v, w]) => { if (du + w < (dist.has(v) ? dist.get(v) : 1e18)) { dist.set(v, du + w); prev.set(v, u); } }); if (done.size > 4000) break; }
+      if (!dist.has(en) || dist.get(en) > 4 * Math.hypot(q[0] - p[0], q[1] - p[1])) return [p, q];
+      let P = [en]; while (P[P.length - 1] !== st) P.push(prev.get(P[P.length - 1]));
+      P = P.reverse().map(XY); P[0] = [p[0], p[1]]; P[P.length - 1] = [q[0], q[1]];
+      for (let ch = true; ch;) { ch = false; for (let i = 1; i + 1 < P.length; i++) { const a = P[i - 1], m = P[i], c = P[i + 1]; const ux = m[0] - a[0], uy = m[1] - a[1], vx = c[0] - m[0], vy = c[1] - m[1]; const lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy); if (lu < 0.3 || lv < 0.3 || (ux * vx + uy * vy) / (lu * lv) < -0.5) { P.splice(i, 1); ch = true; break; } } }
+      return P;
+    };
+    const topAt = (wi, ch) => { let t = -1e9; D.beams.forEach((b) => b.segs.forEach((sg) => { if (sg[0] === wi && ch >= sg[1] - 3 && ch <= sg[2] + 3) t = Math.max(t, b.z1); })); return t; };
+    const gap = (a, wa, b, wb) => {
+      const P = trace(a, b); gap.last = P; let L = 0; const cum = [0]; for (let i = 1; i < P.length; i++) { L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); cum.push(L); }
+      let ta = topAt(wa, a[6]), tb = topAt(wb, b[6]); if (ta < -1e8) ta = a[3]; if (tb < -1e8) tb = b[3];
+      const zb = (u) => a[2] + (b[2] - a[2]) * u, zt = (u) => ta + (tb - ta) * u;
+      for (let i = 1; i < P.length; i++) {
+        const l = cum[i] - cum[i - 1], n = Math.max(1, Math.ceil(l / 2)), p0 = P[i - 1], p1 = P[i];
+        // köşelerde kesintisiz birleşim için her parçayı uçlardan biraz uzat
+        const dx = (p1[0] - p0[0]) / (l || 1), dy = (p1[1] - p0[1]) / (l || 1);
+        for (let j = 0; j < n; j++) {
+          const u = (cum[i - 1] + l * (j + 0.5) / n) / (L || 1);
+          const e0 = j === 0 ? 0.45 : 0, e1 = j === n - 1 ? 0.45 : 0;
+          const q0 = [p0[0] + (p1[0] - p0[0]) * j / n - dx * e0, p0[1] + (p1[1] - p0[1]) * j / n - dy * e0], q1 = [p0[0] + (p1[0] - p0[0]) * (j + 1) / n + dx * e1, p0[1] + (p1[1] - p0[1]) * (j + 1) / n + dy * e1];
+          box(q0, q1, 0.9, zb(u) - Z0, zt(u) - Z0, 6 * 4 + 2);
+        }
+      }
+    };
+    gap(s1[0], 1, s0[0], 0); gapA = gap.last; gap(s0[s0.length - 1], 0, s1[s1.length - 1], 1); gapB = gap.last;
+  }
+  // arazi: yalnızca iksa hattının içinde kalan kısım
+  const sw = (w) => w.piles.slice().sort((a, b) => a[6] - b[6]).map((p) => [p[0], p[1]]);
+  const poly = D.walls.length > 1 ? sw(D.walls[0]).concat(gapB || [], sw(D.walls[1]).reverse(), gapA || []) : sw(D.walls[0]);
+  const inside = (x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const T = D.tin; for (let i = 0; i + 8 < T.length; i += 9) if (inside((T[i] + T[i + 3] + T[i + 6]) / 30, (T[i + 1] + T[i + 4] + T[i + 7]) / 30)) tri([T[i] / 10, T[i + 1] / 10, T[i + 2] / 10 - Z0], [T[i + 3] / 10, T[i + 4] / 10, T[i + 5] / 10 - Z0], [T[i + 6] / 10, T[i + 7] / 10, T[i + 8] / 10 - Z0], 4 * 4);
+  // kazık makinesi (simülasyonda hareket eder): taban + direk
+  curT = -2; const rk = 5 * 4;
+  box([-2.2, 0], [2.2, 0], 3.2, 0, 1.6, rk); box([-0.4, 0], [0.4, 0], 0.8, 1.6, 22, rk); box([-1.6, 0], [0.6, 0], 0.5, 21, 21.8, rk);
+  return { P: new Float32Array(P), C: new Float32Array(C), T: new Float32Array(TT), seq, PH };
+}
+const IK_VS = `#version 300 es
+in vec3 aP; in float aC; in float aT; uniform mat4 uMVP; uniform int uSim; uniform float uTime; uniform vec3 uRig;
+out vec3 vW; flat out int vC; out float vS;
+void main(){
+  vec3 p = aP; vS = 1.0;
+  if (aT < -1.5) { vS = -1.0; }
+  else if (aT > 5.0) { vS = (uSim == 1 && uTime < aT - 10.0 + 0.018) ? 3.0 : -1.0; }
+  else if (uSim == 1 && aT > -0.5) {
+    float k = clamp((uTime - aT) / 0.018, 0.0, 1.0);
+    int st = int(aC + 0.5) % 4;
+    vS = k <= 0.0 ? (st == 2 ? -1.0 : 2.0) : k;
+    if (k <= 0.0) k = 1.0;
+    float e = 1.0 - (1.0 - k) * (1.0 - k) * (1.0 - k);
+    p.z += (1.0 - e) * 26.0;
+  }
+  vW = p; vC = int(aC + 0.5); gl_Position = uMVP * vec4(p, 1.0);
+}`;
+const IK_FS = `#version 300 es
+precision highp float; precision highp int; in vec3 vW; flat in int vC; in float vS; uniform int uPass; uniform int uShow; uniform int uGhost; uniform int uSim; uniform vec3 uEye; out vec4 o;
+void main(){
+  int cat = vC / 4; int st = vC - cat * 4;
+  if (vS < 0.0) discard;
+  if (cat == 5) { if (uPass == 1) discard; vec3 nn = normalize(cross(dFdx(vW), dFdy(vW))); o = vec4(vec3(1.0, 0.42, 0.07) * (0.6 + 0.4 * abs(nn.z)), 1.0); return; }
+  int bit = (cat == 0 || cat == 6) ? 1 : (cat == 1 ? 4 : (cat == 4 ? 8 : 2));
+  if ((uShow & bit) == 0) discard;
+  vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); vec3 V = normalize(uEye - vW); if (dot(n, V) < 0.0) n = -n;
+  float dif = 0.55 + 0.45 * max(dot(n, normalize(vec3(0.35, -0.55, 0.76))), 0.0);
+  vec3 c;
+  if (cat == 4) { if (uPass == 0) discard; c = vec3(0.74, 0.69, 0.60) * (0.75 + 0.25 * dif); o = vec4(c, 0.30); return; }
+  if (cat == 6) c = vec3(0.70, 0.71, 0.72);
+  else if (st == 2) c = vec3(0.18, 0.66, 0.40);
+  else if (cat == 0) c = st == 1 ? vec3(0.79, 0.47, 0.43) : vec3(0.62, 0.66, 0.71);
+  else if (cat == 1) c = vec3(0.79, 0.47, 0.43);
+  else if (cat == 2) c = vec3(0.33, 0.47, 0.72);
+  else c = vec3(0.33, 0.47, 0.72);
+  bool hold = vS > 2.5;
+  bool pend = uSim == 1 && vS > 1.5 && !hold;
+  if (uSim == 1 && st != 2 && cat != 6) c = vec3(0.79, 0.47, 0.43);
+  if (hold) c = vec3(0.80, 0.76, 0.69);
+  c *= dif;
+  if (uSim == 1 && vS < 1.0 && !hold) c = mix(c, vec3(1.0, 0.85, 0.35), 0.55 * (1.0 - vS));
+  bool solid = hold || (!pend && (uGhost == 0 || st == 2));
+  if (uPass == 0) { if (!solid) discard; o = vec4(c, 1.0); }
+  else { if (solid) discard; float rim = 1.0 - abs(dot(n, V)); o = vec4(mix(vec3(0.62, 0.68, 0.76), c, 0.4), 0.05 + 0.12 * rim); }
+}`;
+function ikCreate(canvas, D) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+  if (!gl) return null;
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, IK_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, IK_FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  const U = {}; ['uMVP', 'uPass', 'uShow', 'uGhost', 'uEye', 'uSim', 'uTime', 'uRig'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+  const g = ikGeometry(D); const nv = g.C.length;
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, g.P, gl.STATIC_DRAW);
+  let loc = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  const b2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b2); gl.bufferData(gl.ARRAY_BUFFER, g.C, gl.STATIC_DRAW);
+  loc = gl.getAttribLocation(pr, 'aC'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 1, gl.FLOAT, false, 0, 0);
+  const b3 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b3); gl.bufferData(gl.ARRAY_BUFFER, g.T, gl.STATIC_DRAW);
+  loc = gl.getAttribLocation(pr, 'aT'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 1, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+  const HOME = { yaw: -0.42, pitch: 0.62, dist: 560, tgt: [165, 175, 12] };
+  const V = Object.assign({ show: 15, ghost: false, spinOn: false, raf: 0, sim: false, play: false, t: 1, speed: 1 }, JSON.parse(JSON.stringify(HOME)));
+  function mats() {
+    const cp = Math.cos(V.pitch);
+    const e = [V.tgt[0] + V.dist * cp * Math.sin(V.yaw), V.tgt[1] - V.dist * cp * Math.cos(V.yaw), V.tgt[2] + V.dist * Math.sin(V.pitch)];
+    return { mvp: ikMul(ikPersp(0.62, canvas.width / Math.max(1, canvas.height), 2, 6000), ikLook(e, V.tgt, [0, 0, 1])), e };
+  }
+  function draw() {
+    const M = mats();
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(pr); gl.uniformMatrix4fv(U.uMVP, false, M.mvp); gl.uniform3f(U.uEye, M.e[0], M.e[1], M.e[2]);
+    gl.uniform1i(U.uShow, V.show); gl.uniform1i(U.uGhost, V.ghost ? 1 : 0); gl.uniform1i(U.uSim, V.sim ? 1 : 0); gl.uniform1f(U.uTime, V.t);
+    const r = rigPos(); gl.uniform3f(U.uRig, r[0], r[1], r[2]);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.bindVertexArray(vao);
+    gl.uniform1i(U.uPass, 0); gl.disable(gl.BLEND); gl.depthMask(true); gl.drawArrays(gl.TRIANGLES, 0, nv);
+    gl.uniform1i(U.uPass, 1); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES, 0, nv); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  }
+  // makinenin konumu: o an imal edilen elemanın yanında
+  function rigPos() {
+    if (!V.sim) return [0, 0, -999];
+    for (const key of ['f', 'z']) {
+      const ph = g.PH[key], sq = g.seq[key];
+      if (sq.length && V.t >= ph[0] - 0.01 && V.t <= ph[1] + 0.03) {
+        let k = 0; while (k + 1 < sq.length && sq[k + 1][0] <= V.t) k++;
+        const e = sq[k]; return [e[1] + 2.6, e[2] + 2.6, e[3] + 0.2];
+      }
+    }
+    return [0, 0, -999];
+  }
+  // kamera takibi: o an imal edilen noktaya yakınlaşır ve yavaşça döner
+  // kamera: sabit bir bakış açısından (doğudan) önce çevre iksa bölgesine, sonra zemin iyileştirme bölgesine makul mesafeden yaklaşır
+  const frameOf = (sq, k, mn) => { if (!sq.length) return { p: HOME.tgt.slice(), d: 470 }; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z = 0; sq.forEach((e) => { x0 = Math.min(x0, e[1]); x1 = Math.max(x1, e[1]); y0 = Math.min(y0, e[2]); y1 = Math.max(y1, e[2]); z += e[3]; }); return { p: [(x0 + x1) / 2, (y0 + y1) / 2, sq.length ? z / sq.length - 6 : 0], d: Math.max(mn, Math.hypot(x1 - x0, y1 - y0) * k) }; };
+  const CAM_YAW = 1.4;
+  const FR = { f: frameOf(g.seq.f, 1.7, 170), b: frameOf(g.seq.f.concat(g.seq.b), 1.7, 170), z: frameOf(g.seq.z, 2.2, 150), all: frameOf(g.seq.f.concat(g.seq.z), 1.5, 260) };
+  FR.f.pitch = 0.48; FR.b.pitch = 0.48; FR.z.pitch = 0.62;
+  // simülasyon sonu: tüm şantiyeyi güneyden gösteren son görüntü
+  FR.all = { p: [168, 150, 8], d: 540, pitch: 0.6, yaw: 0.45 };
+  function focusPt() {
+    const P = g.PH, S = g.seq;
+    if (S.f.length && V.t <= P.f[1] + 0.012) return FR.f;
+    if (S.b.length && V.t <= P.b[1] + 0.012) return FR.b;
+    if (S.z.length && V.t <= P.z[1] + 0.03) return FR.z;
+    return FR.all;
+  }
+  let lastUser = -1e9;
+  function follow(dt, now) {
+    if (drag || now - lastUser < 2500) return;
+    const f = focusPt(), a = 1 - Math.exp(-dt / 700), b = 1 - Math.exp(-dt / 1100);
+    for (let i = 0; i < 3; i++) V.tgt[i] += (f.p[i] - V.tgt[i]) * a;
+    V.dist += (f.d - V.dist) * b; V.pitch += (f.pitch - V.pitch) * b;
+    let dy = (f.yaw !== undefined ? f.yaw : CAM_YAW) - V.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); V.yaw += dy * b;
+  }
+  function phaseInfo() {
+    const t = V.t, P = g.PH, S = g.seq;
+    const cnt = (sq) => sq.filter((e) => e[0] + 0.018 <= t).length;
+    if (t < P.b[0] - 0.01) return { ph: 'Çevre İksa Kazıkları İmal Ediliyor', n: cnt(S.f), m: S.f.length };
+    if (t < P.z[0] - 0.01) return { ph: 'Başlık Ve Kuşak Kirişleri Dökülüyor', n: cnt(S.b), m: S.b.length };
+    if (t < 1) return { ph: 'Zemin İyileştirme Kazıkları İmal Ediliyor', n: cnt(S.z), m: S.z.length };
+    return { ph: 'Rapor Tarihindeki Durum', n: 0, m: 0 };
+  }
+  let last = 0, lastUi = 0;
+  function frame(t) {
+    V.raf = 0;
+    const dt = last ? Math.min(50, t - last) : 16; last = t;
+    if (V.spinOn) V.yaw += dt * 0.00018;
+    if (V.sim && V.play) { follow(dt, t); V.t = Math.min(1, V.t + dt / 34000 * V.speed); if (V.t >= 1) { V.play = false; V.settle = 2500; if (api.onSimEnd) api.onSimEnd(); } }
+    else if (V.sim && V.settle > 0) { V.settle -= dt; follow(dt, t); }
+    draw();
+    if (api.onSim && V.sim && t - lastUi > 120) { lastUi = t; api.onSim(V.t, phaseInfo()); }
+    if (V.spinOn || (V.sim && (V.play || V.settle > 0))) V.raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function req() { if (!V.raf) V.raf = requestAnimationFrame(frame); }
+  function resize() { const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } req(); }
+  let drag = null;
+  const api = { V, req, onSpinStop: null };
+  const onDown = (e) => { lastUser = performance.now(); if (V.spinOn) { V.spinOn = false; if (api.onSpinStop) api.onSpinStop(); } drag = { x: e.clientX, y: e.clientY, yaw: V.yaw, pitch: V.pitch, tgt: V.tgt.slice(), pan: e.button === 1 || e.button === 2 || e.shiftKey }; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} };
+  const onMove = (e) => {
+    if (!drag) return; lastUser = performance.now(); const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.pan) { const s = V.dist / Math.max(300, canvas.clientHeight) * 1.1; const cy = Math.cos(V.yaw), sy = Math.sin(V.yaw); V.tgt = [drag.tgt[0] - cy * dx * s - sy * dy * s, drag.tgt[1] - sy * dx * s + cy * dy * s, drag.tgt[2]]; }
+    else { V.yaw = drag.yaw - dx * 0.006; V.pitch = Math.max(-0.2, Math.min(1.5, drag.pitch + dy * 0.005)); }
+    req();
+  };
+  const onUp = () => { drag = null; };
+  const onWheel = (e) => {
+    e.preventDefault(); lastUser = performance.now();
+    const nd = Math.max(20, Math.min(2000, V.dist * Math.exp(e.deltaY * 0.0012))); const k = nd / V.dist;
+    const r0 = canvas.getBoundingClientRect(); const nx = ((e.clientX - r0.left) / r0.width) * 2 - 1, ny = 1 - ((e.clientY - r0.top) / r0.height) * 2;
+    const M = mats(); const ex = M.e[0], ey = M.e[1], ez = M.e[2];
+    let fx = V.tgt[0] - ex, fy = V.tgt[1] - ey, fz = V.tgt[2] - ez; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+    let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+    const ux = ry * fz, uy = -rx * fz, uz = rx * fy - ry * fx;
+    const th = Math.tan(0.31), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const dx = fx + rx * nx * th * asp + ux * ny * th, dy = fy + ry * nx * th * asp + uy * ny * th, dz = fz + uz * ny * th;
+    if (dz < -0.02) { const t = (V.tgt[2] - ez) / dz; const px = ex + dx * t, py = ey + dy * t; V.tgt = [V.tgt[0] + (px - V.tgt[0]) * (1 - k), V.tgt[1] + (py - V.tgt[1]) * (1 - k), V.tgt[2]]; }
+    V.dist = nd; req();
+  };
+  const onCtx = (e) => e.preventDefault(); const onAux = (e) => { if (e.button === 1) e.preventDefault(); };
+  const home = () => { Object.assign(V, JSON.parse(JSON.stringify(HOME))); req(); };
+  canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('wheel', onWheel, { passive: false }); canvas.addEventListener('contextmenu', onCtx); canvas.addEventListener('mousedown', onAux); canvas.addEventListener('dblclick', home);
+  let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(resize); ro.observe(canvas); }
+  api.home = home;
+  api.zoom = (f) => { V.dist = Math.max(20, Math.min(2000, V.dist * f)); req(); };
+  api.spin = (on) => { V.spinOn = !!on; req(); };
+  api.phase = phaseInfo;
+  api.sim = (on) => { V.sim = !!on; V.t = on ? 0 : 1; V.play = !!on; req(); };
+  api.play = (on) => { if (on && V.t >= 1) V.t = 0; V.play = !!on; req(); };
+  api.seek = (t) => { V.t = Math.max(0, Math.min(1, t)); req(); if (api.onSim) api.onSim(V.t, phaseInfo()); };
+  api.destroy = () => { if (V.raf) cancelAnimationFrame(V.raf); V.raf = 0; V.sim = false; V.spinOn = false; V.play = false; if (ro) ro.disconnect(); canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp); canvas.removeEventListener('wheel', onWheel); canvas.removeEventListener('contextmenu', onCtx); canvas.removeEventListener('mousedown', onAux); canvas.removeEventListener('dblclick', home); };
+  resize();
+  return api;
+}
+
+const IK_COL = { done: '#2FA866', red: '#C9786E', gray: '#A3ABB4', kusak: '#5478B8', baslik: '#5478B8', zi: '#C9786E' };
+const IK_WALLN = ['Doğu – Kuzey – Kuzeybatı İksa Hattı', 'Batı – Güney İksa Hattı'];
+function ikPileCol(st) { return st === 2 ? IK_COL.done : st === 1 ? IK_COL.red : IK_COL.gray; }
+// açılmış iksa cephesi: her hat için kot–kilometre görünüşü
+function ikDrawElev(cv, D) {
+  if (!cv || !D) return;
+  const SX = 2.2, SY = 7, ZT = 160, ZB = 130, PADL = 56, PADR = 24, HH = 44;
+  const walls = D.walls; const maxLen = Math.max(...walls.map((w) => w.len));
+  const W = Math.ceil(PADL + maxLen * SX + PADR), H = walls.length * ((ZT - ZB) * SY + HH + 34) + 10;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  let oy = 8;
+  walls.forEach((w, wi) => {
+    const done = w.piles.filter((p) => p[5] === 2).length;
+    const tt = IK_WALLN[wi] || ('Hat ' + (wi + 1)); g.fillStyle = '#1B2433'; g.font = '700 13px Inter, Arial, sans-serif'; g.fillText(tt, PADL, oy + 16); const tw = g.measureText(tt).width;
+    g.fillStyle = '#5A6572'; g.font = '600 11.5px Inter, Arial, sans-serif';
+    g.fillText(Math.round(w.len) + ' m · ' + w.piles.length + ' Kazık · ' + done + ' Yapıldı (%' + (done / w.piles.length * 100).toFixed(1).replace('.', ',') + ')', PADL + tw + 16, oy + 16);
+    const y0 = oy + HH; const yOf = (z) => y0 + (ZT - z) * SY; const xOf = (c) => PADL + c * SX;
+    g.fillStyle = '#F5F7F9'; g.fillRect(PADL, y0, w.len * SX, (ZT - ZB) * SY);
+    g.strokeStyle = '#E1E5EA'; g.lineWidth = 1; g.fillStyle = '#8A949F'; g.font = '500 10px Inter, Arial, sans-serif';
+    for (let z = ZB; z <= ZT; z += 5) { const y = yOf(z) + 0.5; g.beginPath(); g.moveTo(PADL, y); g.lineTo(PADL + w.len * SX, y); g.stroke(); g.fillText(z.toFixed(2).replace('.', ','), 8, y + 3); }
+    for (let c = 0; c <= w.len; c += 50) { const x = xOf(c) + 0.5; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, yOf(ZB)); g.stroke(); g.fillText(c + ' m', x - 8, yOf(ZB) + 13); }
+    w.piles.forEach((p) => { g.fillStyle = ikPileCol(p[5]); const x = xOf(p[6]); g.fillRect(x - 0.7, yOf(p[3]), 1.4, (p[3] - p[2]) * SY); });
+    D.beams.forEach((b) => b.segs.forEach((s) => {
+      if (s[0] !== wi) return;
+      g.fillStyle = b.st === 2 ? IK_COL.done : (b.kind === 'baslik' ? IK_COL.baslik : IK_COL.kusak);
+      g.globalAlpha = 0.92; g.fillRect(xOf(s[1]), yOf(b.z1), (s[2] - s[1]) * SX, Math.max(3, (b.z1 - b.z0) * SY)); g.globalAlpha = 1;
+    }));
+    oy += (ZT - ZB) * SY + HH + 34;
+  });
+}
+// zemin iyileştirme planı
+function ikDrawPlan(cv, D) {
+  if (!cv || !D) return;
+  const box = cv.parentElement; const W = Math.max(300, box.clientWidth), H = Math.max(300, box.clientHeight);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const xs = [], ys = []; D.walls.forEach((w) => w.piles.forEach((p) => { xs.push(p[0]); ys.push(p[1]); })); D.zi.forEach((p) => { xs.push(p[0]); ys.push(p[1]); });
+  const x0 = Math.min(...xs) - 10, x1 = Math.max(...xs) + 10, y0 = Math.min(...ys) - 10, y1 = Math.max(...ys) + 10;
+  const s = Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0)); const ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+  const X = (x) => ox + (x - x0) * s, Y = (y) => H - (oy + (y - y0) * s);
+  D.walls.forEach((w) => w.piles.forEach((p) => { g.fillStyle = ikPileCol(p[5]); g.beginPath(); g.arc(X(p[0]), Y(p[1]), Math.max(1.2, 0.5 * s), 0, 6.283); g.fill(); }));
+  D.zi.forEach((p) => { g.fillStyle = p[4] === 2 ? IK_COL.done : IK_COL.zi; g.beginPath(); g.arc(X(p[0]), Y(p[1]), Math.max(1.1, 0.45 * s), 0, 6.283); g.fill(); });
+  // blok sınırları (kesikli) ve blok etiketleri
+  g.save();
+  if (D.walls.length > 1) { const sw = (w) => w.piles.slice().sort((u, v) => u[6] - v[6]); const poly = sw(D.walls[0]).concat(sw(D.walls[1]).reverse()); g.beginPath(); poly.forEach((q, i) => { if (i) g.lineTo(X(q[0]), Y(q[1])); else g.moveTo(X(q[0]), Y(q[1])); }); g.closePath(); g.clip(); }
+  g.setLineDash([7, 6]); g.strokeStyle = 'rgba(61,75,92,.55)'; g.lineWidth = 1.6;
+  [IK_BLOCKS.L1, IK_BLOCKS.L2].forEach((L) => { g.beginPath(); L.forEach((q, i) => { if (i) g.lineTo(X(q[0]), Y(q[1])); else g.moveTo(X(q[0]), Y(q[1])); }); g.stroke(); });
+  g.restore();
+  const BS = ikBlockStats(D);
+  ['A', 'B', 'C'].forEach((k) => {
+    const r = BS[k]; if (!r.c) return; const cx = X(r.x / r.c), cy = Y(r.y / r.c);
+    const t1 = k + ' Blok', t2 = r.d.toLocaleString('tr-TR') + ' / ' + r.n.toLocaleString('tr-TR') + ' · %' + (r.n ? r.d / r.n * 100 : 0).toFixed(1).replace('.', ',');
+    g.font = '700 13px Inter, Arial, sans-serif'; const w1 = Math.max(g.measureText(t1).width, (g.font = '600 11px Inter, Arial, sans-serif', g.measureText(t2).width)) + 22;
+    g.fillStyle = 'rgba(27,27,29,.9)'; g.beginPath(); if (g.roundRect) g.roundRect(cx - w1 / 2, cy - 22, w1, 44, 10); else g.rect(cx - w1 / 2, cy - 22, w1, 44); g.fill();
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '700 13px Inter, Arial, sans-serif'; g.fillText(t1, cx, cy - 4);
+    g.fillStyle = '#B9C0C7'; g.font = '600 11px Inter, Arial, sans-serif'; g.fillText(t2, cx, cy + 12); g.textAlign = 'left';
+  });
+  g.fillStyle = '#5A6572'; g.font = '600 11px Inter, Arial, sans-serif'; g.fillText('K ↑', W - 36, 22);
+}
+// çizimden sayılamayan farklar için elle doğrulanmış adetler (yalnızca o çizim tarihinde geçerli)
+const IK_COUNT_FIX = { '2026-12-08': { fore: { n: 868, d: 107 }, zi: { n: 1709, d: 56 }, blk: { A: 969, B: 516, C: 224 } } };
+// blok sınırları (kullanıcının plan üzerinde çizdiği): L1 doğusu A Blok; batısında L2'nin kuzeyi C, güneyi B Blok
+const IK_BLOCKS = { L1: [[70.48, 362.8], [286.99, -87.9]], L2: [[-65.8, 46.04], [168.56, 158.63]] };
+function ikBlockOf(x, y) {
+  const side = (L) => { let bd = 1e18, c = 0; for (let i = 0; i + 1 < L.length; i++) { const a = L[i], b = L[i + 1], dx = b[0] - a[0], dy = b[1] - a[1]; const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))); const d = Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y); if (d < bd) { bd = d; c = dx * (y - a[1]) - dy * (x - a[0]); } } return c; };
+  return side(IK_BLOCKS.L1) > 0 ? 'A' : (side(IK_BLOCKS.L2) > 0 ? 'C' : 'B');
+}
+function ikBlockStats(D) {
+  ikDedup(D);
+  const R = { A: { n: 0, d: 0, x: 0, y: 0, c: 0 }, B: { n: 0, d: 0, x: 0, y: 0, c: 0 }, C: { n: 0, d: 0, x: 0, y: 0, c: 0 } };
+  D.zi.forEach((p) => { const r = R[ikBlockOf(p[0], p[1])]; r.n++; r.c++; if (p[4] === 2) r.d++; r.x += p[0]; r.y += p[1]; });
+  const fx = IK_COUNT_FIX[D.date]; if (fx && fx.blk) Object.keys(fx.blk).forEach((k) => { R[k].n = fx.blk[k]; });
+  return R;
+}
+function ikStats(D) {
+  ikDedup(D);
+  const fp = []; D.walls.forEach((w) => w.piles.forEach((p) => fp.push(p)));
+  const bl = (b) => b.segs.reduce((a, s) => a + (s[2] - s[1]), 0);
+  const kus = D.beams.filter((b) => b.kind !== 'baslik'), bas = D.beams.filter((b) => b.kind === 'baslik');
+  const R = {
+    fore: { n: fp.length, d: fp.filter((p) => p[5] === 2).length },
+    zi: { n: D.zi.length, d: D.zi.filter((p) => p[4] === 2).length },
+    kus: { n: kus.reduce((a, b) => a + bl(b), 0), d: kus.filter((b) => b.st === 2).reduce((a, b) => a + bl(b), 0), c: kus.length },
+    bas: { n: bas.reduce((a, b) => a + bl(b), 0), d: bas.filter((b) => b.st === 2).reduce((a, b) => a + bl(b), 0) }
+  };
+  const fx = IK_COUNT_FIX[D.date]; if (fx) { R.fore = { n: fx.fore.n, d: Math.max(fx.fore.d, R.fore.d) }; R.zi = { n: fx.zi.n, d: Math.max(fx.zi.d, R.zi.d) }; }
+  return R;
+}
+
+// "Actual Situation" düğmesi: seçilen dosyayı rapor deposunda data/actual klasörüne kaydeder
+function acLoadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => res(window.XLSX); sc.onerror = () => rej(new Error('xlsx')); document.head.appendChild(sc); });
+}
+// İksa: güncel çizim (DXF) tarayıcıda okunur; yapılan (yeşil) kazık ve kirişler mevcut modele işlenir
+// model, simülasyon ve toplam adetler değişmez; ilerleme yalnızca ileri gider (sayfada yeşil olan hiçbir eleman geri alınmaz)
+const IK_BSIG = [[32.49, 198.78, 142.6], [35.01, 33.87, 142.6], [32.56, 198.71, 140.05], [35.07, 33.91, 140.05], [220.98, 204.33, 140.05], [35.07, 33.91, 137.05], [220.78, 204.15, 137.05], [32.56, 198.71, 137.05], [80.51, 235.23, 143.6], [86.81, 240.96, 144.9], [220.98, 204.33, 142.55], [115.39, 290.63, 146.4], [243.58, 190.28, 145.15], [243.26, 190.48, 147.55], [243.26, 190.48, 150.05], [113.54, 286.61, 145.05], [225.07, 245.69, 152.55], [147.28, 334.06, 155.7], [193.53, 301.95, 154.7], [221.98, 273.54, 155.7], [272.64, 184.32, 155.05], [233.5, 259.99, 156.7], [270.21, 192.38, 157.7], [302.21, 75.77, 156.7], [308.53, 40.26, 152.7], [302.78, 19.9, 152.55], [307.3, 17.39, 155.05], [308.27, 16.95, 156.7], [288.27, 20.06, 155.7], [278.65, 25.39, 154.7], [269.44, 30.5, 153.7], [260.26, 35.59, 152.2], [80.51, 235.23, 142.55], [80.51, 235.23, 140.05]];
+const IK_DXKEY = 'iksa_dxf_v1';
+function ikSat(str) { let o = ''; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); o += c === 32 ? ' ' : String.fromCharCode(159 - c); } return o; }
+function ikParseDxf(text, org) {
+  const L = text.split(/\r?\n/); const zi = [], fd = [], bm = []; let n3 = 0;
+  const NUM = '(-?[\\d.]+(?:e[-+]?\\d+)?)';
+  const reCone = new RegExp('cone-surface \\$-1 -1 \\$-1 ' + NUM + ' ' + NUM);
+  const rePt = new RegExp('#point \\$-1 -1 \\$-1 ' + NUM + ' ' + NUM + ' ' + NUM, 'g');
+  let sec = null, cur = null;
+  const flush = () => {
+    if (!cur || cur.t !== '3DSOLID') return; n3++;
+    const t = ikSat(cur.s.join('')); const lay = cur.l || ''; const low = lay.toLocaleLowerCase('tr-TR');
+    const cm = t.match(reCone);
+    if (cm) {
+      const x = +cm[1] - org[0], y = +cm[2] - org[1];
+      if (lay === 'İMALATI YAPILAN KAZIK') zi.push([x, y]);
+      else if (lay === 'fore kazk' && cur.c === 3) fd.push([x, y]);
+      return;
+    }
+    if (cur.c !== 3) return;
+    if (!(low.indexOf('kiri') >= 0 || low.indexOf('başlık') >= 0 || low.indexOf('baslik') >= 0 || /^\d{3}/.test(lay))) return;
+    let sx = 0, sy = 0, k = 0, z0 = 1e9, m; rePt.lastIndex = 0;
+    while ((m = rePt.exec(t))) { sx += +m[1]; sy += +m[2]; z0 = Math.min(z0, +m[3]); k++; }
+    if (k) bm.push([sx / k - org[0], sy / k - org[1], z0]);
+  };
+  for (let i = 0; i + 1 < L.length; i += 2) {
+    const c = L[i].trim(), v = L[i + 1];
+    if (c === '0') {
+      if (v === 'SECTION') { sec = (L[i + 3] || '').trim(); cur = null; continue; }
+      if (sec === 'ENTITIES') { flush(); cur = v === 'ENDSEC' ? null : { t: v, s: [], l: '', c: null }; }
+      continue;
+    }
+    if (!cur || cur.t !== '3DSOLID') continue;
+    if (c === '8') cur.l = v.trim(); else if (c === '62') cur.c = parseInt(v, 10); else if (c === '1' || c === '3') cur.s.push(v);
+  }
+  flush();
+  return { n3, zi, fd, bm };
+}
+// çizimdeki yapılanları modele işle; eklenen yeşil sayısını döndürür
+function ikApplyDone(D, R) {
+  ikDedup(D);
+  const near = (list, tol) => { const g = new Map(); list.forEach((q) => { const k = Math.round(q[0]) + ',' + Math.round(q[1]); (g.get(k) || g.set(k, []).get(k)).push(q); }); return (x, y) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const arr = g.get((Math.round(x) + a) + ',' + (Math.round(y) + b)); if (arr) for (const q of arr) if (Math.hypot(q[0] - x, q[1] - y) <= tol) return true; } return false; }; };
+  const nz = near(R.zi, 0.3), nf = near(R.fd, 0.3); const add = { f: 0, z: 0, b: 0 };
+  D.zi.forEach((p) => { if (p[4] !== 2 && nz(p[0], p[1])) { p[4] = 2; add.z++; } });
+  D.walls.forEach((w) => w.piles.forEach((p) => { if (p[5] !== 2 && nf(p[0], p[1])) { p[5] = 2; add.f++; } }));
+  R.bm.forEach((q) => { let bi = -1, bd = 3; IK_BSIG.forEach((g, i) => { if (Math.abs(g[2] - q[2]) > 0.05) return; const d = Math.hypot(g[0] - q[0], g[1] - q[1]); if (d < bd) { bd = d; bi = i; } }); if (bi >= 0 && D.beams[bi] && D.beams[bi].st !== 2) { D.beams[bi].st = 2; add.b++; } });
+  return add;
+}
+function ikSaveDone(D, src) {
+  const z = [], f = [], b = [];
+  D.zi.forEach((p, i) => { if (p[4] === 2) z.push(i); }); D.walls.forEach((w, wi) => w.piles.forEach((p, pi) => { if (p[5] === 2) f.push([wi, pi]); })); D.beams.forEach((x, i) => { if (x.st === 2) b.push(i); });
+  try { window.localStorage.setItem(IK_DXKEY, JSON.stringify({ src, at: new Date().toISOString(), z, f, b })); } catch (e) {}
+}
+function ikLoadDone(D) {
+  let r = null; try { r = JSON.parse(window.localStorage.getItem(IK_DXKEY) || 'null'); } catch (e) {}
+  if (!r) return; ikDedup(D);
+  (r.z || []).forEach((i) => { if (D.zi[i]) D.zi[i][4] = 2; });
+  (r.f || []).forEach((q) => { const w = D.walls[q[0]]; if (w && w.piles[q[1]]) w.piles[q[1]][5] = 2; });
+  (r.b || []).forEach((i) => { if (D.beams[i]) D.beams[i].st = 2; });
+}
+function acSend(e, done) {
+  const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return;
+  try { e.target.value = ''; } catch (er) {}
+  if (!window.ghPutFile || !window.ghEnabled()) { done(false); return; }
+  const d = new Date(); const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const safe = file.name.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._ -]/g, '_');
+  window.ghPutFile('data/actual/' + day + '_' + safe, file, 'Actual Situation: ' + file.name).then(() => done(true), () => done(false));
+}
+class Component extends DCLogic {
+renderVals() {
+  const o = this._rv0() || {}; const s = this.state || {}; const st = s.acSt || 0;
+  o.acBg = ['#1B1B1D', '#2FA866', '#C9302C', '#5A6572'][st]; o.acIdle = st === 0 || st === 3; o.acOk = st === 1; o.acBad = st === 2;
+  o.acUp = (e) => { this.setState({ acSt: 3 }); acSend(e, (ok) => { this.setState({ acSt: ok ? 1 : 2 }); clearTimeout(this._acT); this._acT = setTimeout(() => this.setState({ acSt: 0 }), 5000); }); };
+  const dx = s.dxSt || 0;
+  o.dxBg = ['#FFFFFF', '#2FA866', '#C9302C', '#FFFFFF'][dx]; o.dxFg = dx === 1 || dx === 2 ? '#FFFFFF' : '#1B1B1D';
+  o.dxIdle = dx === 0; o.dxBusy = dx === 3; o.dxOk = dx === 1; o.dxBad = dx === 2;
+  o.dxUp = (e) => this._dxf(e);
+  return o;
+}
+_boot() {
+if (this._booted) return; this._booted = true;
+this.D = null; this.V = null;
+this._cvRef = (el) => this._attach(el);
+this._elRef = (el) => { this._el = el; this._redraw(); };
+this._plRef = (el) => { this._pl = el; this._redraw(); };
+}
+_attach(el) {
+if (!el || el === this._cv) return; this._cv = el;
+fetch(IK_URL).then((r) => r.json()).then((D) => {
+ikLoadDone(D); this._mount(D);
+}).catch(() => this.setState({ err: 'Model Yüklenemedi' }));
+}
+_dxf(e) {
+const file = e && e.target && e.target.files && e.target.files[0]; if (!file) return; try { e.target.value = ''; } catch (er) {}
+const fin = (ok) => { this.setState({ dxSt: ok ? 1 : 2 }); clearTimeout(this._dxT); this._dxT = setTimeout(() => this.setState({ dxSt: 0 }), 6000); };
+if (!/\.dxf$/i.test(file.name) || !this.D) { fin(false); return; }
+this.setState({ dxSt: 3 });
+file.text().then((txt) => {
+  const R = ikParseDxf(txt, this.D.origin || [431280, 4540880]);
+  if (!R.n3 || (!R.zi.length && !R.fd.length && !R.bm.length)) throw new Error('çizimde kazık bulunamadı');
+  ikApplyDone(this.D, R); ikSaveDone(this.D, file.name);
+  this._mount(this.D); fin(true);
+}).catch(() => fin(false));
+}
+_mount(D) {
+const el = this._cv; if (!el) return;
+if (this.V) { try { this.V.destroy(); } catch (er) {} this.V = null; }
+clearTimeout(this._simTo);
+this.D = D;
+const v = ikCreate(el, D);
+if (!v) { this.setState({ err: 'Tarayıcınız 3B Görüntülemeyi (WebGL2) Desteklemiyor' }); return; }
+this.V = v; v.onSpinStop = () => this.setState({ spin: false });
+v.onSim = null;
+// simülasyon sayfa açılınca kendiliğinden başlar, bitince 2 sn bekleyip yeniden başlar
+v.onSimEnd = () => { clearTimeout(this._simTo); this._simTo = setTimeout(() => { if (this.V) this.V.sim(true); }, 2000); };
+v.sim(true);
+this.setState({ ready: true }); this._redraw();
+}
+componentWillUnmount() { clearTimeout(this._simTo); if (this.V) this.V.destroy(); }
+_redraw() { setTimeout(() => { const t = (this.state && this.state.tab) || '3d'; if (t === 'el') ikDrawElev(this._el, this.D); if (t === 'pl') ikDrawPlan(this._pl, this.D); }, 30); }
+_simVals(s) {
+const sim = !!s.sim, play = !!s.simPlay, t = s.simT || 0, info = s.simInfo || { ph: '', n: 0, m: 0 }, sp = s.speed || 1;
+const P = [{ k: 'Çevre İksa Kazıkları', a: 0, b: 0.455 }, { k: 'Başlık Ve Kuşak Kirişleri', a: 0.455, b: 0.735 }, { k: 'Zemin İyileştirme', a: 0.735, b: 1 }];
+const steps = P.map((p, i) => { const act = sim && t >= p.a && t < p.b, done = sim && t >= p.b; return { no: String(i + 1), label: p.k, bg: act ? '#FF6A13' : done ? '#2FA866' : 'rgba(255,255,255,.12)', fg: act || done ? '#FFFFFF' : '#B9C0C7', op: act ? '1' : '.85', go: () => { if (this.V) { this.V.play(false); this.V.seek(p.a + 0.001); } this.setState({ simPlay: false }); } }; });
+const spd = [1, 2, 4].map((x) => ({ label: x + 'x', on: sp === x ? 'true' : 'false', bg: sp === x ? '#FFFFFF' : 'transparent', fg: sp === x ? '#1B1B1D' : '#B9C0C7', pick: () => { if (this.V) this.V.V.speed = x; this.setState({ speed: x }); } }));
+return {
+sim, simOff: !sim, simSteps: steps, simSpeeds: spd,
+simBtnBg: sim ? '#FF6A13' : '#1B1B1D', simBtnLabel: sim ? 'Simülasyonu Kapat' : 'İnşaat Simülasyonu',
+simPhase: info.ph || 'Hazırlanıyor…', simCount: info.m ? info.n.toLocaleString('tr-TR') + ' / ' + info.m.toLocaleString('tr-TR') : '', simVal: String(Math.round(t * 1000)), simPct: '%' + Math.round(t * 100),
+simPlayLabel: play ? 'Duraklat' : 'Oynat', simPlayIcon: play ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M7 4l13 8-13 8z',
+toggleSim: () => { const on = !sim; if (this.V) { if (on) { this.V.V.speed = sp; this.V.spin(false); } this.V.sim(on); } this.setState({ sim: on, simPlay: on, simT: 0, simInfo: this.V ? this.V.phase() : null, spin: false }); },
+playPause: () => { const on = !play; if (this.V) this.V.play(on); this.setState({ simPlay: on }); },
+seek: (e) => { const v = +e.target.value / 1000; if (this.V) { this.V.play(false); this.V.seek(v); } this.setState({ simPlay: false, simT: v }); }
+};
+}
+_rv0() {
+this._boot();
+const s = this.state || {}; const D = this.D; const tab = s.tab || '3d';
+const show = s.show === undefined ? 15 : s.show; const ghost = !!s.ghost;
+if (this.V) { this.V.V.show = show; this.V.V.ghost = ghost; this.V.req(); }
+const f1 = (n) => n.toFixed(1).replace('.', ','); const fi = (n) => Math.round(n).toLocaleString('tr-TR');
+let kpis = [], blocks = [], legend = [], legendTotal = '', bm = { bmKd: '', bmKr: '', bmKn: '', bmBd: '', bmBr: '', bmBn: '' };
+// güncelleme tarihi: her zaman rapor tarihi (4D İlerleme sayfasına yüklenen iş programının rapor tarihi, Ana Sayfa ile aynı kaynak)
+let rep = '2026-12-04';
+try { const pr = window.localStorage.getItem('kesit3d_plan'); const pl = pr ? JSON.parse(pr) : null; if (pl && pl.date) rep = pl.date; } catch (e) {}
+const srcDate = 'Güncelleme: ' + rep.split('-').reverse().join('.');
+if (D) {
+const S = ikStats(D);
+const k = (name, d, n, col, unit) => ({ name, pct: f1(n ? d / n * 100 : 0), w: (n ? Math.max(0.6, d / n * 100) : 0) + '%', col, sub: fi(d) + ' / ' + fi(n) + ' ' + unit });
+kpis = [k('Çevre İksa Kazıkları', S.fore.d, S.fore.n, '#2FA866', 'Adet'), k('Kuşak Kirişleri', S.kus.d, S.kus.n, '#2FA866', 'm'), k('Başlık Kirişleri', S.bas.d, S.bas.n, '#2FA866', 'm'), k('Zemin İyileştirme Kazıkları', S.zi.d, S.zi.n, '#2FA866', 'Adet')];
+const m = (v) => fi(v) + ' m';
+const BS = ikBlockStats(D);
+blocks = ['A', 'B', 'C'].map((b) => { const r = BS[b]; const pc = r.n ? r.d / r.n * 100 : 0; return { name: b + ' Blok', pct: f1(pc), w: (r.d ? Math.max(0.6, pc) : 0) + '%', sub: fi(r.d) + ' / ' + fi(r.n) + ' Adet' }; });
+bm = { bmKd: m(S.kus.d), bmKr: m(S.kus.n - S.kus.d), bmKn: m(S.kus.n), bmBd: m(S.bas.d), bmBr: m(S.bas.n - S.bas.d), bmBn: m(S.bas.n) };
+legend = [{ c: '#2FA866', t: 'Yapıldı', v: fi(S.fore.d) }, { c: '#C9786E', t: 'Başlanmadı', v: fi(S.fore.n - S.fore.d) }];
+legendTotal = fi(S.fore.n);
+
+}
+const tb = (key, label) => { const on = tab === key; return { label, sel: on ? 'true' : 'false', bg: on ? '#1B1B1D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3D4B5C', bd: on ? '#1B1B1D' : '#CBD1D7', pick: () => { this.setState({ tab: key }); this._redraw_(key); } }; };
+this._redraw_ = (key) => { setTimeout(() => { if (key === 'el') ikDrawElev(this._el, this.D); if (key === 'pl') ikDrawPlan(this._pl, this.D); if (key === '3d' && this.V) this.V.req(); }, 40); };
+const ch = (bit, label, dot) => { const on = (show & bit) !== 0; return { label, dot, on: on ? 'true' : 'false', bg: on ? '#1B1B1D' : 'transparent', fg: on ? '#FFFFFF' : '#5A6572', pick: () => this.setState({ show: show ^ bit }) }; };
+const layerChips = [ch(1, 'Çevre İksa', '#A3ABB4'), ch(2, 'Kuşaklar', '#5478B8'), ch(4, 'Zemin İyileştirme', '#C9786E'), ch(8, 'Arazi', '#BDB09A'),
+{ label: 'Sadece Yapılanlar', dot: '#2FA866', on: ghost ? 'true' : 'false', bg: ghost ? '#2FA866' : 'transparent', fg: ghost ? '#FFFFFF' : '#5A6572', pick: () => this.setState({ ghost: !ghost }) }];
+return {
+kpis, blocks, legend, legendTotal, srcDate, layerChips, ...bm,
+tabs: [tb('3d', '3D Model'), tb('el', 'Açılmış İksa Cephesi'), tb('pl', 'Zemin İyileştirme Planı')],
+d3: tab === '3d' ? 'block' : 'none', dE: tab === 'el' ? 'block' : 'none', dP: tab === 'pl' ? 'block' : 'none',
+cvRef: this._cvRef, elRef: this._elRef, plRef: this._plRef,
+loading: !s.ready, loadMsg: s.err || 'Model Yükleniyor…',
+spinOn: s.spin ? 'true' : 'false', spinBg: s.spin ? '#FF6A13' : '#FFFFFF', spinFg: s.spin ? '#FFFFFF' : '#1B1B1D',
+toggleSpin: () => { const on = !s.spin; if (this.V) this.V.spin(on); this.setState({ spin: on }); },
+zoomIn: () => { if (this.V) this.V.zoom(0.8); }, zoomOut: () => { if (this.V) this.V.zoom(1.25); },
+goHome: () => { if (this.V) this.V.home(); },
+...this._simVals(s)
+};
+}
+}
+
+</script>
+</body>
+</html>
