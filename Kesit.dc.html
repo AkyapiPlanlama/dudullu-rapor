@@ -392,9 +392,9 @@ function kvCreate(canvas, m, geo, zones) {
   }
   // hareket sırasında daha düşük çözünürlükte çiz, durunca tam çözünürlüğe dön (görüntü durunca aynı kalır)
   function fit(scale) {
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.25, window.devicePixelRatio || 1);
     let w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-    const cap = Math.sqrt(2400000 / Math.max(1, w * h)); if (cap < 1) { w *= cap; h *= cap; }
+    const cap = Math.sqrt(1500000 / Math.max(1, w * h)); if (cap < 1) { w *= cap; h *= cap; }
     w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
@@ -404,7 +404,10 @@ function kvCreate(canvas, m, geo, zones) {
     if (!V.dirty) return;
     V.dirty = false;
     const now = performance.now(); const moving = V.spinOn || (now - (V.lastE || 0) < 160); V.lastF = now;
-    fit(moving ? 0.6 : 1);
+    // hareket halindeyken kare süresine göre kaliteyi kendiliğinden ayarla (yavaş bilgisayarda daha hafif)
+    if (moving) { const dt = now - (V.prevT || now); if (dt > 0 && dt < 500) { if (dt > 30) V.q = Math.max(0.28, (V.q || 0.5) * 0.85); else if (dt < 19) V.q = Math.min(0.7, (V.q || 0.5) * 1.06); } }
+    V.prevT = now;
+    fit(moving ? (V.q || 0.5) : 1);
     clearTimeout(V.fullT); if (moving) V.fullT = setTimeout(() => { V.lastE = 0; req(); }, 220);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
