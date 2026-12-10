@@ -228,6 +228,7 @@ function kvMul(a, b) {
 const KV_VS = `#version 300 es
 in vec3 aP; in float aL; in float aT;
 uniform mat4 uMVP; uniform vec3 uO; uniform float uQ; uniform float uExp;
+invariant gl_Position;
 out vec3 vW; out float fL; out float fT;
 void main(){ int L = int(aL + 0.5); int T = int(aT + 0.5); if (T == 0 && (L == 1 || L == 3 || L == 5 || L == 7)) L += 1; if (L > 10) L = 10; vec3 w = uO + aP * uQ; vW = w; fL = float(L); fT = float(T); vec3 q = w; q.z += uExp * float(min(L, 9)) * 9.0; gl_Position = uMVP * vec4(q, 1.0); }`;
 
@@ -353,17 +354,40 @@ void main(){
   }
   o = vec4(c, 1.0);
 }`;
+// hızlı çizim: önce yalnız derinlik (gizlenen kat/blok burada elenir), sonra görünen her piksel bir kez boyanır.
+// Ana geçişte discard yok, böylece ekran kartı arkada kalan yüzeyleri hiç boyamaz. Görüntü aynı kalır.
+const KV_FSD = `#version 300 es
+precision highp float; precision highp int;
+in vec3 vW; in float fL; in float fT;
+uniform int uMaxL; uniform int uOnlyL; uniform int uMask;
+out vec4 o;
+void main(){
+  int vL = int(fL + 0.5);
+  if (vL > uMaxL) discard;
+  if (uOnlyL >= 0 && vL != uOnlyL) discard;
+  vec2 p = vW.xy; int b;
+  if (p.y < 86.0 || (p.y < 96.5 && p.x > 169.5 && p.x < 280.0) || (vL >= 3 && (p.y < 88.0 || (p.y < 91.5 && p.x < 72.0) || (p.y < 96.5 && p.x > 137.0)))) b = 0; else b = p.x >= 214.0 ? 2 : 1;
+  if (((uMask >> b) & 1) == 0) discard;
+  o = vec4(0.0);
+}`;
+const KV_FSN = ['if (vL > uMaxL) discard;', 'if (uOnlyL >= 0 && vL != uOnlyL) discard;', 'if (uPre == 1) { if (((uMask >> blockFast(vW.xy)) & 1) == 0) discard; o = vec4(0.0); return; }', 'if (((uMask >> b) & 1) == 0) discard;', 'if (uPass == 0 && !solid) discard;', 'if (uPass == 1 && solid) discard;'].reduce((t, x) => t.replace(x, ''), KV_FS);
 
 function kvCreate(canvas, m, geo, zones) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: false });
   if (!gl) return null;
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, KV_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, KV_FS));
-  gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aL'); gl.bindAttribLocation(pr, 2, 'aT');
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre', 'uZm0', 'uZm1', 'uZMin', 'uZCell'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  const mkP = (fs) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, KV_VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aP'); gl.bindAttribLocation(p, 1, 'aL'); gl.bindAttribLocation(p, 2, 'aT');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = { p }; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre', 'uZm0', 'uZm1', 'uZMin', 'uZCell'].forEach((k) => { u[k] = gl.getUniformLocation(p, k); });
+    return u;
+  };
+  const UF = mkP(KV_FS); const pr = UF.p;
+  let UD = null, UN = null; try { UD = mkP(KV_FSD); UN = mkP(KV_FSN); } catch (e) { UD = UN = null; }
+  let U = UF;
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (data, loc, size, type) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, false, 0, 0); };
   // ekran kartlarının doğrudan okuyabildiği biçim (Intel/ANGLE'da 16/8 bitlik 3'lü veriler her karede dönüştürülüyordu)
@@ -421,9 +445,10 @@ function kvCreate(canvas, m, geo, zones) {
     const P = kvMat4Persp(0.62, w / Math.max(1, h), 2, 4000);
     return { mvp: kvMul(P, kvMat4Look(e, V.tgt, [0, 0, 1])), e };
   }
-  function draw(mode, pass) {
+  function draw(mode, pass, which) {
     const M = mats();
-    gl.useProgram(pr);
+    U = which === 'd' ? UD : which === 'n' ? UN : UF;
+    gl.useProgram(U.p);
     gl.uniformMatrix4fv(U.uMVP, false, M.mvp);
     gl.uniform3f(U.uO, m.origin[0], m.origin[1], m.origin[2]);
     gl.uniform1f(U.uQ, m.q);
@@ -459,18 +484,16 @@ function kvCreate(canvas, m, geo, zones) {
     V.dirty = false;
     const now = performance.now(); const moving = V.spinOn || (now - (V.lastE || 0) < 160); V.lastF = now;
     // hareket halindeyken kare süresine göre kaliteyi kendiliğinden ayarla (yavaş bilgisayarda daha hafif)
-    if (moving) { const dt = now - (V.prevT || now); if (dt > 0 && dt < 500) { if (dt > 30) V.q = Math.max(0.28, (V.q || 0.5) * 0.85); else if (dt < 19) V.q = Math.min(0.7, (V.q || 0.5) * 1.06); } }
-    V.prevT = now;
-    fit(moving ? (V.q || 0.5) : 1);
-    clearTimeout(V.fullT); if (moving) V.fullT = setTimeout(() => { V.lastE = 0; req(); }, 220);
+    // çözünürlük hareket ederken de aynı kalır (görüntü dönerken bozulmaz)
+    fit(1);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!V.ghost && !moving) {
-      // önce sadece derinlik (ucuz), sonra her piksel bir kez renklendirilir
-      V.pre = true; gl.colorMask(false, false, false, false); draw(0, 0);
-      V.pre = false; gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
-      draw(0, 0);
+    if (!V.ghost && UD && UN) {
+      // önce sadece derinlik (ucuz), sonra görünen her piksel bir kez renklendirilir
+      V.pre = false; gl.colorMask(false, false, false, false); draw(0, 0, 'd');
+      gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.EQUAL);
+      draw(0, 0, 'n');
       gl.depthMask(true); gl.depthFunc(gl.LESS);
     } else { draw(0, 0); if (V.ghost) draw(0, 1); }
     if (api.onFrame) api.onFrame();
