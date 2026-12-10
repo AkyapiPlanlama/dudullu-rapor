@@ -90,10 +90,17 @@ componentDidMount() {
 componentWillUnmount() { this._alive = false; clearTimeout(this._ft); clearTimeout(this._ut); (this._urls || []).forEach((u) => URL.revokeObjectURL(u)); }
 _show(blobs) { (this._urls || []).forEach((u) => URL.revokeObjectURL(u)); this._urls = blobs.map((b) => URL.createObjectURL(b)); this.setState({ local: { photos: this._urls }, idx: 0, flip: null }); }
 _media() { const l = (this.state || {}).local; return { photos: (l && l.photos && l.photos.length) ? l.photos : SAHA_MEDIA.photos, video: (l && l.video) || SAHA_MEDIA.video }; }
+// fotoğraflar baştan indirilip çözülür; sayfa çevrilirken büyük resmi o an açmak donmaya yol açıyordu
+_pre(list) {
+  const key = list.join('|'); if (this._preKey === key) return; this._preKey = key;
+  this._imgs = list.map((u) => { const im = new Image(); im.decoding = 'async'; im.src = u; return { im, p: (im.decode ? im.decode() : Promise.resolve()).catch(() => {}) }; });
+}
 _go(to, dir) {
-  const s = this.state || {}; const n = this._media().photos.length; if (n < 2 || s.flip) return;
+  const s = this.state || {}; const n = this._media().photos.length; if (n < 2 || s.flip || this._wait) return;
   to = ((to % n) + n) % n; const from = s.idx || 0; if (to === from) return;
   if (!dir) dir = to > from ? 1 : -1;
+  const it = (this._imgs || [])[to];
+  if (it && !it.done) { this._wait = true; Promise.race([it.p, new Promise((r) => setTimeout(r, 1500))]).then(() => { it.done = true; this._wait = false; if (this._alive !== false) this._go(to, dir); }); return; }
   this.setState({ flip: { from, to, dir } });
   clearTimeout(this._ft); this._ft = setTimeout(() => this.setState({ idx: to, flip: null }), 900);
 }
@@ -116,7 +123,7 @@ _upload(e) {
   }).catch(() => done(false));
 }
 _rv0() {
-  const s = this.state || {}; const M = this._media(); const n = M.photos.length; const idx = Math.min(s.idx || 0, Math.max(0, n - 1)); const f = s.flip;
+  const s = this.state || {}; const M = this._media(); this._pre(M.photos); const n = M.photos.length; const idx = Math.min(s.idx || 0, Math.max(0, n - 1)); const f = s.flip;
   const up = s.upSt || 0;
   const o = {
     canUp: true, onUp: (e) => this._upload(e),
