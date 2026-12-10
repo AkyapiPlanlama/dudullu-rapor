@@ -84,7 +84,7 @@ let T = { kp: 8.53, ka: 8.95, wa: 0.16 };
 try { const tr = window.localStorage.getItem('ilerleme_toplam'); if (tr) { const t = JSON.parse(tr); if (t && typeof t.ka === 'number') T = t; } } catch (e) {}
 const onceki = T.ka - T.wa;
 // Blok genel ilerlemeleri: İlerleme Detay-1 sayfasının üst panelindeki blok daireleri
-let BG = { A: null, B: 2.322897938794695, C: 7.194536839224136 };
+let BG = { A: null, B: 1.8928979387946954, C: 7.6245368392241355 };
 try { const br = window.localStorage.getItem('blok_genel'); if (br) { const b = JSON.parse(br); if (b && 'C' in b) BG = b; } } catch (e) {}
 const bloklar = ['A', 'B', 'C'].map((k) => { const v = Math.max(0, Math.min(100, BG[k] || 0)); const t = v > 0 ? '%' + v.toFixed(2).replace('.', ',') : '—'; return { name: k + ' Blok', txt: t, aria: k + ' Blok İlerleme ' + t, off: (238.76 * (1 - v / 100)).toFixed(2), op: v > 0 ? '1' : '0' }; });
 const p2 = (n) => n.toFixed(2).replace('.', ',');
