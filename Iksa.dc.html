@@ -252,7 +252,7 @@ void main(){
   else { if (solid) discard; float rim = 1.0 - abs(dot(n, V)); o = vec4(mix(vec3(0.62, 0.68, 0.76), c, 0.4), 0.05 + 0.12 * rim); }
 }`;
 function ikCreate(canvas, D) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, IK_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, IK_FS)); gl.linkProgram(pr);
@@ -345,7 +345,7 @@ function ikCreate(canvas, D) {
     if (V.spinOn || (V.sim && (V.play || V.settle > 0))) V.raf = requestAnimationFrame(frame); else last = 0;
   }
   function req() { if (!V.raf) V.raf = requestAnimationFrame(frame); }
-  function resize() { const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } req(); }
+  function resize() { const dpr = Math.min(2, window.devicePixelRatio || 1); let cw = canvas.clientWidth * dpr, ch = canvas.clientHeight * dpr; const cap = Math.sqrt(1250000 / Math.max(1, cw * ch)); if (cap < 1) { cw *= cap; ch *= cap; } /* büyük ekranda da tasarım ekranındaki kadar piksel çizilir */ const w = Math.max(1, Math.round(cw)), h = Math.max(1, Math.round(ch)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } req(); }
   let drag = null;
   const api = { V, req, onSpinStop: null };
   const onDown = (e) => { lastUser = performance.now(); if (V.spinOn) { V.spinOn = false; if (api.onSpinStop) api.onSpinStop(); } drag = { x: e.clientX, y: e.clientY, yaw: V.yaw, pitch: V.pitch, tgt: V.tgt.slice(), pan: e.button === 1 || e.button === 2 || e.shiftKey }; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} };
@@ -624,7 +624,7 @@ _rv0() {
 this._boot();
 const s = this.state || {}; const D = this.D; const tab = s.tab || '3d';
 const show = s.show === undefined ? 15 : s.show; const ghost = !!s.ghost;
-if (this.V) { this.V.V.show = show; this.V.V.ghost = ghost; this.V.req(); }
+if (this.V && (this.V.V.show !== show || this.V.V.ghost !== ghost)) { this.V.V.show = show; this.V.V.ghost = ghost; this.V.req(); }
 const f1 = (n) => n.toFixed(1).replace('.', ','); const fi = (n) => Math.round(n).toLocaleString('tr-TR');
 let kpis = [], blocks = [], legend = [], legendTotal = '', bm = { bmKd: '', bmKr: '', bmKn: '', bmBd: '', bmBr: '', bmBn: '' };
 // güncelleme tarihi: her zaman rapor tarihi (4D İlerleme sayfasına yüklenen iş programının rapor tarihi, Ana Sayfa ile aynı kaynak)

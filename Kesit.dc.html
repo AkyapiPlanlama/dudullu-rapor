@@ -378,7 +378,7 @@ void main(){ o = vec4(0.0); }`;
 const KV_FSN = ['if (vL > uMaxL) discard;', 'if (uOnlyL >= 0 && vL != uOnlyL) discard;', 'if (uPre == 1) { if (((uMask >> blockFast(vW.xy)) & 1) == 0) discard; o = vec4(0.0); return; }', 'if (((uMask >> b) & 1) == 0) discard;', 'if (uPass == 0 && !solid) discard;', 'if (uPass == 1 && solid) discard;'].reduce((t, x) => t.replace(x, ''), KV_FS);
 
 function kvCreate(canvas, m, geo, zones) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: false });
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   const mkP = (fs) => {
@@ -485,7 +485,7 @@ function kvCreate(canvas, m, geo, zones) {
   function fit(scale) {
     const dpr = Math.min(1.25, window.devicePixelRatio || 1);
     let w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-    const cap = Math.sqrt(1500000 / Math.max(1, w * h)); if (cap < 1) { w *= cap; h *= cap; }
+    const cap = Math.sqrt(1250000 / Math.max(1, w * h)); if (cap < 1) { w *= cap; h *= cap; }
     w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
