@@ -233,7 +233,7 @@ precision highp float; precision highp int; precision highp sampler2D;
 in vec3 vW; flat in int vL; flat in int vT;
 uniform sampler2D uZn; uniform sampler2D uSt;
 uniform int uNZ;
-uniform int uMaxL; uniform int uOnlyL; uniform int uMask; uniform int uMode; uniform int uGhost; uniform int uPass;
+uniform int uMaxL; uniform int uOnlyL; uniform int uMask; uniform int uMode; uniform int uGhost; uniform int uPass; uniform int uPre;
 uniform vec3 uEye;
 out vec4 o;
 // gerçekçi beton yüzeyi: değer gürültüsü
@@ -263,9 +263,15 @@ int zoneOf(vec2 p){
   }
   return best;
 }
+// derinlik ön geçişi: bölge döngüsü olmadan blok tespiti (zoneOf ile aynı sonuç)
+int blockFast(vec2 p){
+  if (p.y < 86.0 || (p.y < 96.5 && p.x > 169.5 && p.x < 280.0) || (vL >= 3 && (p.y < 88.0 || (p.y < 91.5 && p.x < 72.0) || (p.y < 96.5 && p.x > 137.0)))) return 0;
+  return p.x >= 214.0 ? 2 : 1;
+}
 void main(){
   if (vL > uMaxL) discard;
   if (uOnlyL >= 0 && vL != uOnlyL) discard;
+  if (uPre == 1) { if (((uMask >> blockFast(vW.xy)) & 1) == 0) discard; o = vec4(0.0); return; }
   int z = zoneOf(vW.xy);
   int b = int(texelFetch(uZn, ivec2(z, 1), 0).r + 0.5);
   if (((uMask >> b) & 1) == 0) discard;
@@ -343,7 +349,7 @@ function kvCreate(canvas, m, geo, zones) {
   gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aL'); gl.bindAttribLocation(pr, 2, 'aT');
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (data, loc, size, type) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, false, 0, 0); };
   buf(geo.P, 0, 3, gl.UNSIGNED_SHORT); buf(geo.Lv, 1, 1, gl.UNSIGNED_BYTE); buf(geo.Ty, 2, 1, gl.UNSIGNED_BYTE);
@@ -378,7 +384,7 @@ function kvCreate(canvas, m, geo, zones) {
     gl.uniform1f(U.uQ, m.q);
     gl.uniform1i(U.uNZ, zones.length);
     gl.uniform1i(U.uMaxL, V.maxL); gl.uniform1i(U.uOnlyL, V.onlyL); gl.uniform1i(U.uMask, V.mask); gl.uniform1f(U.uExp, V.explode);
-    gl.uniform1i(U.uMode, mode);
+    gl.uniform1i(U.uMode, mode); gl.uniform1i(U.uPre, V.pre ? 1 : 0);
     gl.uniform1i(U.uGhost, mode === 0 ? (V.ghost ? 1 : 0) : 0); gl.uniform1i(U.uPass, pass || 0);
     gl.uniform3f(U.uEye, M.e[0], M.e[1], M.e[2]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, axT); gl.uniform1i(U.uZn, 0);
@@ -412,8 +418,13 @@ function kvCreate(canvas, m, geo, zones) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    draw(0, 0);
-    if (V.ghost) draw(0, 1);
+    if (!V.ghost) {
+      // önce sadece derinlik (ucuz), sonra her piksel bir kez renklendirilir
+      V.pre = true; gl.colorMask(false, false, false, false); draw(0, 0);
+      V.pre = false; gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
+      draw(0, 0);
+      gl.depthMask(true); gl.depthFunc(gl.LESS);
+    } else { draw(0, 0); draw(0, 1); }
     if (api.onFrame) api.onFrame();
     V.lastE = moving || V.lastF ? performance.now() : 0;
     if (V.spinOn && !V.raf) V.raf = requestAnimationFrame(frame);
