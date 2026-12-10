@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>4D İlerleme</title>
-<script src="./support.js"></script>
+<script src="./support.js?v=2026121001"></script>
 </head>
 <body>
 <x-dc>
@@ -183,6 +183,8 @@ body{margin:0}
 // sahadan bildirilen düzeltmeler (iş programının üstüne): bölge_kat -> 2 tamamlandı, 1 çalışma var, 0 başlanmadı
 const KV_FIX = { '17_1': 2, '18_1': 2, '19_1': 2, '20_1': 1, '18_3': 2, '16_6': 2, '16_7': 2, '8_0': 0 };
 function kvFix(st) { Object.keys(KV_FIX).forEach((k) => { if (KV_FIX[k]) st[k] = KV_FIX[k]; else delete st[k]; }); }
+// yayınlanan linkte (GitHub) anahtarı olmayan izleyici döşeme seçemez
+function kvViewer() { try { if (!/\.github\.io$/i.test(location.hostname)) return false; const ls = window.localStorage; return !(ls.getItem('gh_token') || ls.getItem('dc_edit')); } catch (e) { return false; } }
 function kvDecode(m) {
   const bin = atob(m.data);
   const u8 = new Uint8Array(bin.length);
@@ -574,7 +576,7 @@ function kvCreate(canvas, m, geo, zones) {
   const api = { V, req, resize, pick, setCells, onClickCell: null, destroy: null };
   const onUp = (e) => {
     const was = drag; drag = null;
-    if (was && !moved && e.button === 0 && api.onClickCell && !window.__dcViewer) api.onClickCell(pick(e.clientX, e.clientY));
+    if (was && !moved && e.button === 0 && api.onClickCell && !kvViewer()) api.onClickCell(pick(e.clientX, e.clientY));
   };
   const onWheel = (e) => {
     e.preventDefault();
