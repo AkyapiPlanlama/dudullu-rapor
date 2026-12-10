@@ -599,7 +599,7 @@ if (!v) { this.setState({ err: 'Tarayıcınız 3B Görüntülemeyi (WebGL2) Dest
 this.V = v; v.onSpinStop = () => this.setState({ spin: false });
 v.onSim = null;
 // simülasyon sayfa açılınca kendiliğinden başlar, bitince 2 sn bekleyip yeniden başlar
-v.onSimEnd = () => { clearTimeout(this._simTo); this._simTo = setTimeout(() => { if (this.V) this.V.sim(true); }, 2000); };
+v.onSimEnd = () => { clearTimeout(this._simTo); this._simTo = setTimeout(() => { if (this.V) this.V.sim(true); }, 6000); };
 v.sim(true);
 this.setState({ ready: true }); this._redraw();
 }
