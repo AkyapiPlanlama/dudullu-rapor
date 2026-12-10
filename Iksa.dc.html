@@ -338,7 +338,7 @@ function ikCreate(canvas, D) {
     V.raf = 0;
     const dt = last ? Math.min(50, t - last) : 16; last = t;
     if (V.spinOn) V.yaw += dt * 0.00018;
-    if (V.sim && V.play) { follow(dt, t); V.t = Math.min(1, V.t + dt / 34000 * V.speed); if (V.t >= 1) { V.play = false; V.settle = 2500; if (api.onSimEnd) api.onSimEnd(); } }
+    if (V.sim && V.play) { follow(dt, t); V.t = Math.min(1, V.t + dt / 34000 * 1.5 * V.speed); if (V.t >= 1) { V.play = false; V.settle = 2500; if (api.onSimEnd) api.onSimEnd(); } }
     else if (V.sim && V.settle > 0) { V.settle -= dt; follow(dt, t); }
     draw();
     if (api.onSim && V.sim && t - lastUi > 120) { lastUi = t; api.onSim(V.t, phaseInfo()); }
