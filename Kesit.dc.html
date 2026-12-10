@@ -225,12 +225,14 @@ function kvMul(a, b) {
 const KV_VS = `#version 300 es
 in vec3 aP; in float aL; in float aT;
 uniform mat4 uMVP; uniform vec3 uO; uniform float uQ; uniform float uExp;
-out vec3 vW; flat out int vL; flat out int vT;
-void main(){ int L = int(aL + 0.5); int T = int(aT + 0.5); if (T == 0 && (L == 1 || L == 3 || L == 5 || L == 7)) L += 1; if (L > 10) L = 10; vec3 w = uO + aP * uQ; vW = w; vL = L; vT = T; vec3 q = w; q.z += uExp * float(min(L, 9)) * 9.0; gl_Position = uMVP * vec4(q, 1.0); }`;
+out vec3 vW; out float fL; out float fT;
+void main(){ int L = int(aL + 0.5); int T = int(aT + 0.5); if (T == 0 && (L == 1 || L == 3 || L == 5 || L == 7)) L += 1; if (L > 10) L = 10; vec3 w = uO + aP * uQ; vW = w; fL = float(L); fT = float(T); vec3 q = w; q.z += uExp * float(min(L, 9)) * 9.0; gl_Position = uMVP * vec4(q, 1.0); }`;
 
 const KV_FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
-in vec3 vW; flat in int vL; flat in int vT;
+in vec3 vW; in float fL; in float fT;
+// düz (flat) aktarım yerine yuvarlanan değer: Intel/ANGLE sürücülerinde çok daha hızlı
+int vL; int vT;
 uniform sampler2D uZn; uniform sampler2D uSt;
 uniform int uNZ;
 uniform int uMaxL; uniform int uOnlyL; uniform int uMask; uniform int uMode; uniform int uGhost; uniform int uPass; uniform int uPre;
@@ -269,6 +271,7 @@ int blockFast(vec2 p){
   return p.x >= 214.0 ? 2 : 1;
 }
 void main(){
+  vL = int(fL + 0.5); vT = int(fT + 0.5);
   if (vL > uMaxL) discard;
   if (uOnlyL >= 0 && vL != uOnlyL) discard;
   if (uPre == 1) { if (((uMask >> blockFast(vW.xy)) & 1) == 0) discard; o = vec4(0.0); return; }
@@ -418,13 +421,13 @@ function kvCreate(canvas, m, geo, zones) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!V.ghost) {
+    if (!V.ghost && !moving) {
       // önce sadece derinlik (ucuz), sonra her piksel bir kez renklendirilir
       V.pre = true; gl.colorMask(false, false, false, false); draw(0, 0);
       V.pre = false; gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
       draw(0, 0);
       gl.depthMask(true); gl.depthFunc(gl.LESS);
-    } else { draw(0, 0); draw(0, 1); }
+    } else { draw(0, 0); if (V.ghost) draw(0, 1); }
     if (api.onFrame) api.onFrame();
     V.lastE = moving || V.lastF ? performance.now() : 0;
     if (V.spinOn && !V.raf) V.raf = requestAnimationFrame(frame);
