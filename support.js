@@ -51,7 +51,7 @@
     for (var i = 0; i < node.attributes.length; i++) {
       var a = node.attributes[i];
       if (/^hint-placeholder/.test(a.name)) continue;
-      attrs.push({ n: a.name.replace(/^dc-/, ''), raw: a.value, p: hasHole(a.value) ? parts(a.value) : null });
+      attrs.push({ n: a.name.replace(/^dc-/, ''), raw: a.value, p: hasHole(a.value) ? parts(a.value) : null, x: (/^\s*\{\{\s*([\w.]+)\s*\}\}\s*$/.exec(a.value) || [])[1] || '' });
     }
     return { k: 'el', tag: node.tagName, ns: node.namespaceURI, attrs: attrs, kids: kids };
   }
@@ -79,7 +79,15 @@
       return;
     }
     var props = {};
-    for (var a = 0; a < t.attrs.length; a++) { var at = t.attrs[a]; props[at.n] = at.p ? evalParts(at.p, scope) : at.raw; }
+    var edit = false, hide = false;
+    for (var a = 0; a < t.attrs.length; a++) {
+      var at = t.attrs[a];
+      if (VIEWER && at.x && /^on/i.test(at.n) && EDIT.test(at.x)) { edit = true; if (HIDE.test(at.x)) hide = true; continue; }
+      props[at.n] = at.p ? evalParts(at.p, scope) : at.raw;
+    }
+    if (edit && (t.tag === 'INPUT' || t.tag === 'TEXTAREA')) props.readonly = true;
+    if (edit && t.tag !== 'INPUT' && t.tag !== 'TEXTAREA') props.style = (props.style || '') + ';cursor:default';
+    if (hide) props.style = (props.style || '') + ';display:none';
     var kids = [];
     for (var k = 0; k < t.kids.length; k++) build(t.kids[k], scope, kids);
     out.push({ tag: t.tag, ns: t.ns, props: props, kids: kids });
@@ -165,11 +173,17 @@
   // Yazma yalnızca GitHub anahtarı girilmiş tarayıcıda olur; anahtar sadece o tarayıcıda saklanır.
   var SHARED = /^(il1_|il2_|ilerleme_toplam|blok_genel|ihale_durum|kesit3d_|iksa_dxf|personel_makine|verimlilik|plan2hafta|saha_media)/;
   var LS = window.localStorage, P = Storage.prototype;
+  // görüntüleme modu: anahtarı olmayan (ve adresinde ?duzenle olmayan) tarayıcıda düzenleme araçları gizlenir
+  var EDIT = /^(addRow|delRow|onStart|onStartBlur|r\.ch\w*|r\.ch\.\w+|r\.ps\w*|r\.ps\.\w+|r\.paste\w*|r\.bl\w*|r\.kd\w*|r\.key\w*|r\.fo\w*|r\.toggle|o\.pick|P\.(add|del)|M\.(add|del)|m\.on\w+|paint\w+|clearSel|clearAll|onFile|acUp|dxUp|onUp|rfUp)$/;
+  var HIDE = /^(addRow|delRow|P\.(add|del)|M\.(add|del))$/;
   var _get = P.getItem, _set = P.setItem, _rem = P.removeItem;
   var STORE = {}, storeReady = null, dirty = false, saveT = null;
   var lastGesture = 0;
   ['change', 'input', 'click', 'keydown', 'paste', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (e.isTrusted) lastGesture = Date.now(); }, true); });
   var m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+  if (/[?&]duzenle\b/.test(location.search)) { try { _set.call(LS, 'dc_edit', '1'); } catch (e) {} }
+  var VIEWER = !!m && !(function () { try { return _get.call(LS, 'gh_token') || _get.call(LS, 'dc_edit'); } catch (e) { return false; } })();
+  if (VIEWER) { var vs = document.createElement('style'); vs.textContent = 'label:has(input[type=file]){display:none!important}'; document.head.appendChild(vs); }
   var REPO = m ? { owner: m[1], name: (location.pathname.split('/')[1] || '') } : null;
   function token() { try { return _get.call(LS, 'gh_token') || ''; } catch (e) { return ''; } }
   P.getItem = function (k) { if (this === LS && SHARED.test(k) && Object.prototype.hasOwnProperty.call(STORE, k)) return STORE[k]; return _get.call(this, k); };
@@ -254,6 +268,7 @@
       var scope = Object.create(window); Object.keys(vals).forEach(function (k) { scope[k] = vals[k]; });
       var vs = []; for (var i = 0; i < tpl.length; i++) build(tpl[i], scope, vs);
       patchKids(root, vs);
+      if (VIEWER) Array.prototype.forEach.call(root.querySelectorAll('div'), function (d) { if (d.childElementCount === 0 && d.textContent.trim() === 'İlerleme Giriş Paneli' && d.parentElement) d.parentElement.style.display = 'none'; });
       var q = refQueue; refQueue = []; q.forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
     }
     inst.__schedule = function () { if (!queued) { queued = true; Promise.resolve().then(render); } };
