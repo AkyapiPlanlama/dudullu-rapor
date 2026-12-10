@@ -236,6 +236,7 @@ int vL; int vT;
 uniform sampler2D uZn; uniform sampler2D uSt;
 uniform int uNZ;
 uniform int uMaxL; uniform int uOnlyL; uniform int uMask; uniform int uMode; uniform int uGhost; uniform int uPass; uniform int uPre;
+uniform sampler2D uZm0; uniform sampler2D uZm1; uniform vec2 uZMin; uniform float uZCell;
 uniform vec3 uEye;
 out vec4 o;
 // gerçekçi beton yüzeyi: değer gürültüsü
@@ -265,6 +266,13 @@ int zoneOf(vec2 p){
   }
   return best;
 }
+// bölge haritasından tek okuma (zoneOf ile aynı sonuç, yükleme anında bir kez hesaplanır)
+int zoneAt(vec2 p){
+  ivec2 sz = textureSize(uZm0, 0);
+  ivec2 c = clamp(ivec2(floor((p - uZMin) / uZCell)), ivec2(0), sz - 1);
+  float v = vL >= 3 ? texelFetch(uZm1, c, 0).r : texelFetch(uZm0, c, 0).r;
+  return int(v * 255.0 + 0.5);
+}
 // derinlik ön geçişi: bölge döngüsü olmadan blok tespiti (zoneOf ile aynı sonuç)
 int blockFast(vec2 p){
   if (p.y < 86.0 || (p.y < 96.5 && p.x > 169.5 && p.x < 280.0) || (vL >= 3 && (p.y < 88.0 || (p.y < 91.5 && p.x < 72.0) || (p.y < 96.5 && p.x > 137.0)))) return 0;
@@ -275,7 +283,7 @@ void main(){
   if (vL > uMaxL) discard;
   if (uOnlyL >= 0 && vL != uOnlyL) discard;
   if (uPre == 1) { if (((uMask >> blockFast(vW.xy)) & 1) == 0) discard; o = vec4(0.0); return; }
-  int z = zoneOf(vW.xy);
+  int z = zoneAt(vW.xy);
   int b = int(texelFetch(uZn, ivec2(z, 1), 0).r + 0.5);
   if (((uMask >> b) & 1) == 0) discard;
   bool paint = (vT == 0 || vT == 1 || vT == 3);
@@ -352,7 +360,7 @@ function kvCreate(canvas, m, geo, zones) {
   gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aL'); gl.bindAttribLocation(pr, 2, 'aT');
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  const U = {}; ['uMVP', 'uO', 'uQ', 'uExp', 'uZn', 'uSt', 'uNZ', 'uMaxL', 'uOnlyL', 'uMask', 'uMode', 'uEye', 'uGhost', 'uPass', 'uPre', 'uZm0', 'uZm1', 'uZMin', 'uZCell'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
   const buf = (data, loc, size, type) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, false, 0, 0); };
   // ekran kartlarının doğrudan okuyabildiği biçim (Intel/ANGLE'da 16/8 bitlik 3'lü veriler her karede dönüştürülüyordu)
@@ -364,6 +372,36 @@ function kvCreate(canvas, m, geo, zones) {
   const axT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, axT);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 64, 2, 0, gl.RGBA, gl.FLOAT, znd);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  // bölge haritası: her piksel için bölge döngüsü yerine ekran kartında bir kez hesaplanıp dokuya yazılır
+  let zx0 = 1e9, zy0 = 1e9, zx1 = -1e9, zy1 = -1e9;
+  for (let i = 0; i < geo.P.length; i += 3) { const x = m.origin[0] + geo.P[i] * m.q, y = m.origin[1] + geo.P[i + 1] * m.q; if (x < zx0) zx0 = x; if (x > zx1) zx1 = x; if (y < zy0) zy0 = y; if (y > zy1) zy1 = y; }
+  zx0 -= 1; zy0 -= 1; zx1 += 1; zy1 += 1;
+  let zCell = 0.1; const zMax = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  zCell = Math.max(zCell, (zx1 - zx0) / zMax, (zy1 - zy0) / zMax);
+  const zW = Math.ceil((zx1 - zx0) / zCell), zH = Math.ceil((zy1 - zy0) / zCell);
+  const zfs = '#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\nuniform sampler2D uZn; uniform int uNZ; uniform int uLv; uniform vec2 uMin; uniform float uCell;\nint vL;\nout vec4 o;\n' +
+    KV_FS.slice(KV_FS.indexOf('int zoneOf('), KV_FS.indexOf('// bölge haritasından')) +
+    '\nvoid main(){ vL = uLv; vec2 p = uMin + gl_FragCoord.xy * uCell; o = vec4(float(zoneOf(p)) / 255.0, 0.0, 0.0, 1.0); }';
+  const zpr = gl.createProgram();
+  gl.attachShader(zpr, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
+  gl.attachShader(zpr, sh(gl.FRAGMENT_SHADER, zfs)); gl.linkProgram(zpr);
+  if (!gl.getProgramParameter(zpr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(zpr));
+  const zvao = gl.createVertexArray(); const zfb = gl.createFramebuffer();
+  const zmT = [0, 3].map((lv) => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, zW, zH, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, zfb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.viewport(0, 0, zW, zH); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(zpr);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, axT); gl.uniform1i(gl.getUniformLocation(zpr, 'uZn'), 0);
+    gl.uniform1i(gl.getUniformLocation(zpr, 'uNZ'), zones.length); gl.uniform1i(gl.getUniformLocation(zpr, 'uLv'), lv);
+    gl.uniform2f(gl.getUniformLocation(zpr, 'uMin'), zx0, zy0); gl.uniform1f(gl.getUniformLocation(zpr, 'uCell'), zCell);
+    gl.bindVertexArray(zvao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+    return t;
+  });
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   const stD = new Uint8Array(64 * 16 * 4);
   const stT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, stT);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 64, 16, 0, gl.RGBA, gl.UNSIGNED_BYTE, stD);
@@ -393,6 +431,9 @@ function kvCreate(canvas, m, geo, zones) {
     gl.uniform3f(U.uEye, M.e[0], M.e[1], M.e[2]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, axT); gl.uniform1i(U.uZn, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, stT); gl.uniform1i(U.uSt, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, zmT[0]); gl.uniform1i(U.uZm0, 2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, zmT[1]); gl.uniform1i(U.uZm1, 3);
+    gl.uniform2f(U.uZMin, zx0, zy0); gl.uniform1f(U.uZCell, zCell); gl.activeTexture(gl.TEXTURE0);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     if (pass === 1) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
     gl.bindVertexArray(vao);
