@@ -130,7 +130,7 @@
       if (o[n] === val && el.hasAttribute(n) === (val !== false && val !== null && val !== undefined)) continue;
       if (val === false || val === null || val === undefined) { if (/^aria-/.test(ln) && val === false) el.setAttribute(n, 'false'); else el.removeAttribute(n); }
       else if (val === true) el.setAttribute(n, /^aria-/.test(ln) ? 'true' : '');
-      else el.setAttribute(n, String(val));
+      else { var sv2 = String(val); if (n === 'src' && window.__ghDraftRaw && /^assets\/saha\//.test(sv2)) sv2 = window.__ghDraftRaw + sv2; el.setAttribute(n, sv2); }
     }
     for (var m in o) if (!(m in p) && m.slice(0, 2).toLowerCase() !== 'on' && m !== 'ref') el.removeAttribute(m);
   }
@@ -196,7 +196,14 @@
     try { return _set.call(this, k, v); } catch (e) {}
   };
   P.removeItem = function (k) { if (this === LS && SHARED.test(k) && k in STORE) { delete STORE[k]; if (token()) { dirty = true; clearTimeout(saveT); saveT = setTimeout(saveStore, 1500); } } return _rem.call(this, k); };
-  storeReady = fetch('data/store.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { if (j && typeof j === 'object') STORE = j; });
+  // Yayın düzeni: herkes 'main' dalındaki (yayındaki) veriyi görür. Anahtarı olan sahip ise 'taslak' dalında çalışır;
+  // yaptığı her kayıt taslağa gider ve "Raporu Güncelle" düğmesine basana kadar yayına çıkmaz.
+  var DRAFT = 'taslak', LIVE = 'main';
+  var OWNER = !!REPO && !!token();
+  function pagesStore() { return fetch('data/store.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+  storeReady = (OWNER
+    ? api('data/store.json?ref=' + DRAFT + '&t=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github.raw+json' } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(pagesStore)
+    : pagesStore()).then(function (j) { if (j && typeof j === 'object') STORE = j; });
 
   function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
   function blobB64(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(blob); }); }
@@ -207,8 +214,8 @@
   function putFile(path, contentB64, msg, tries) {
     if (!REPO) return Promise.reject(new Error('GitHub dışında kayıt yapılamaz'));
     if (!token()) return askToken().then(function () { return putFile(path, contentB64, msg, tries); });
-    return api(path + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (cur) {
-      var body = { message: msg || ('Güncelleme: ' + path), content: contentB64 }; if (cur && cur.sha) body.sha = cur.sha;
+    return api(path + '?ref=' + DRAFT + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (cur) {
+      var body = { message: msg || ('Güncelleme: ' + path), content: contentB64, branch: DRAFT }; if (cur && cur.sha) body.sha = cur.sha;
       return api(path, { method: 'PUT', body: JSON.stringify(body) });
     }).then(function (r) {
       if (r.status === 409 && (tries || 0) < 2) return putFile(path, contentB64, msg, (tries || 0) + 1);
@@ -220,9 +227,52 @@
   function saveStore() {
     if (!dirty) return; dirty = false;
     toast('Kaydediliyor…', '#5A6572');
-    putFile('data/store.json', b64(JSON.stringify(STORE)), 'Rapor verisi güncellendi').then(function () { toast('Kaydedildi · Yaklaşık 1 dakika içinde herkese yansır', '#2FA866'); }, function (e) { dirty = true; toast(e && /girilmedi/.test(e.message) ? 'Kaydedilmedi · Değişiklik sadece bu bilgisayarda görünür' : 'Kaydedilemedi: ' + e.message, '#C9302C'); });
+    putFile('data/store.json', b64(JSON.stringify(STORE)), 'Rapor verisi güncellendi').then(function () { toast('Taslağa kaydedildi · Yayınlamak için "Raporu Güncelle"', '#2FA866'); }, function (e) { dirty = true; toast(e && /girilmedi/.test(e.message) ? 'Kaydedilmedi · Değişiklik sadece bu bilgisayarda görünür' : 'Kaydedilemedi: ' + e.message, '#C9302C'); });
   }
   window.ghEnabled = function () { return !!REPO; };
+  if (OWNER) window.__ghDraftRaw = 'https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + DRAFT + '/';
+  function gh(path, opt) {
+    opt = opt || {}; opt.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token() }, opt.headers || {});
+    return fetch('https://api.github.com/repos/' + REPO.owner + '/' + REPO.name + path, opt);
+  }
+  var pubBtn = null, pubBusy = false;
+  function publish() {
+    if (pubBusy) return; pubBusy = true; pubBtn.textContent = 'Güncelleniyor…'; pubBtn.style.opacity = '.75';
+    var finish = function () { pubBusy = false; pubBtn.textContent = 'Raporu Güncelle'; pubBtn.style.opacity = '1'; };
+    // önce bekleyen kayıt varsa taslağa yaz, sonra taslağı yayına al
+    var pending = dirty ? new Promise(function (res) { clearTimeout(saveT); dirty = false; putFile('data/store.json', b64(JSON.stringify(STORE)), 'Rapor verisi güncellendi').then(res, res); }) : Promise.resolve();
+    pending.then(function () { return gh('/merges', { method: 'POST', body: JSON.stringify({ base: LIVE, head: DRAFT, commit_message: 'Rapor yayınlandı' }) }); }).then(function (r) {
+      if (r.status === 204) { toast('Rapor zaten güncel · Yayınlanacak yeni değişiklik yok', '#5A6572'); }
+      else if (r.status === 201) { toast('Rapor güncellendi · Yaklaşık 1 dakika içinde linkte herkese yansır', '#2FA866'); }
+      else throw new Error(String(r.status));
+      finish();
+    }).catch(function (e) { toast('Güncellenemedi (' + (e && e.message || 'hata') + ')', '#C9302C'); finish(); });
+  }
+  function placePub() {
+    if (!pubBtn) return;
+    var path = document.querySelector('path[d="M12 16V4M7 9l5-5 5 5M5 20h14"]');
+    var lab = path && path.closest('label');
+    if (!lab || !lab.getBoundingClientRect().width) { pubBtn.style.display = 'none'; return; }
+    pubBtn.style.display = 'inline-flex';
+    var w = pubBtn.offsetWidth || 130;
+    // geniş ekranda sekmelerle ok arasındaki boşluğa oturur; dar ekranda ok sağa sabitlenir ve düğmeye yer açılır
+    var prev = lab.previousElementSibling, free = prev ? lab.getBoundingClientRect().left - prev.getBoundingClientRect().right : 999;
+    if (free < w + 16 && !lab.__pubFix) { lab.__pubFix = 1; lab.style.position = 'sticky'; lab.style.right = '0'; lab.style.marginLeft = (w + 16) + 'px'; lab.style.boxShadow = '-' + (w + 20) + 'px 0 0 0 #D5D9DE'; }
+    var r = lab.getBoundingClientRect();
+    pubBtn.style.top = (r.top + window.scrollY + (r.height - 40) / 2) + 'px';
+    pubBtn.style.left = (r.left + window.scrollX - w - 8) + 'px';
+  }
+  function makePub() {
+    if (!OWNER || pubBtn) return;
+    pubBtn = document.createElement('button'); pubBtn.type = 'button'; pubBtn.textContent = 'Raporu Güncelle';
+    pubBtn.title = 'Taslaktaki tüm değişiklikleri yayına al (sadece sizde görünür)';
+    pubBtn.style.cssText = 'position:absolute;z-index:9990;height:40px;padding:0 16px;border:0;border-radius:999px;background:#FF6A13;color:#fff;font:600 11px Inter,Arial,sans-serif;cursor:pointer;display:none;align-items:center;white-space:nowrap;box-shadow:0 4px 14px rgba(255,106,19,.3);transition:opacity .2s';
+    pubBtn.addEventListener('click', publish);
+    document.body.appendChild(pubBtn);
+    window.addEventListener('resize', placePub); window.addEventListener('scroll', placePub, true);
+    setInterval(placePub, 1000);
+  }
+  window.__ghPlacePub = function () { makePub(); placePub(); };
   window.ghPutFile = function (path, blob, msg) { return blobB64(blob).then(function (c) { return putFile(path, c, msg); }).then(function () { return path; }); };
 
   var toastEl = null, toastT = null;
@@ -270,6 +320,7 @@
       patchKids(root, vs);
       if (VIEWER) Array.prototype.forEach.call(root.querySelectorAll('div'), function (d) { if (d.childElementCount === 0 && d.textContent.trim() === 'İlerleme Giriş Paneli' && d.parentElement) d.parentElement.style.display = 'none'; });
       var q = refQueue; refQueue = []; q.forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+      if (window.__ghPlacePub) window.__ghPlacePub();
     }
     inst.__schedule = function () { if (!queued) { queued = true; Promise.resolve().then(render); } };
     render();
