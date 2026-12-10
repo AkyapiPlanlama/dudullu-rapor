@@ -574,7 +574,7 @@ function kvCreate(canvas, m, geo, zones) {
   const api = { V, req, resize, pick, setCells, onClickCell: null, destroy: null };
   const onUp = (e) => {
     const was = drag; drag = null;
-    if (was && !moved && e.button === 0 && api.onClickCell) api.onClickCell(pick(e.clientX, e.clientY));
+    if (was && !moved && e.button === 0 && api.onClickCell && !window.__dcViewer) api.onClickCell(pick(e.clientX, e.clientY));
   };
   const onWheel = (e) => {
     e.preventDefault();

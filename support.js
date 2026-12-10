@@ -183,6 +183,7 @@
   var m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
   if (/[?&]duzenle\b/.test(location.search)) { try { _set.call(LS, 'dc_edit', '1'); } catch (e) {} }
   var VIEWER = !!m && !(function () { try { return _get.call(LS, 'gh_token') || _get.call(LS, 'dc_edit'); } catch (e) { return false; } })();
+  window.__dcViewer = VIEWER; // görüntüleme modunda 4D'de döşeme seçimi kapalı
   if (VIEWER) { var vs = document.createElement('style'); vs.textContent = 'label:has(input[type=file]){display:none!important}'; document.head.appendChild(vs); }
   var REPO = m ? { owner: m[1], name: (location.pathname.split('/')[1] || '') } : null;
   function token() { try { return _get.call(LS, 'gh_token') || ''; } catch (e) { return ''; } }
