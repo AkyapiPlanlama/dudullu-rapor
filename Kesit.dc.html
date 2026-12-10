@@ -390,26 +390,33 @@ function kvCreate(canvas, m, geo, zones) {
     gl.bindVertexArray(null);
     if (pass === 1) { gl.disable(gl.BLEND); gl.depthMask(true); }
   }
+  // hareket sırasında daha düşük çözünürlükte çiz, durunca tam çözünürlüğe dön (görüntü durunca aynı kalır)
+  function fit(scale) {
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    let w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
+    const cap = Math.sqrt(2400000 / Math.max(1, w * h)); if (cap < 1) { w *= cap; h *= cap; }
+    w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
   function frame() {
     V.raf = 0;
     if (V.spinOn) { V.yaw += 0.0045; V.dirty = true; }
     if (!V.dirty) return;
     V.dirty = false;
+    const now = performance.now(); const moving = V.spinOn || (now - (V.lastE || 0) < 160); V.lastF = now;
+    fit(moving ? 0.6 : 1);
+    clearTimeout(V.fullT); if (moving) V.fullT = setTimeout(() => { V.lastE = 0; req(); }, 220);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     draw(0, 0);
     if (V.ghost) draw(0, 1);
     if (api.onFrame) api.onFrame();
+    V.lastE = moving || V.lastF ? performance.now() : 0;
     if (V.spinOn && !V.raf) V.raf = requestAnimationFrame(frame);
   }
   function req() { V.dirty = true; if (!V.raf) V.raf = requestAnimationFrame(frame); }
-  function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    req();
-  }
+  function resize() { fit(1); V.lastE = 0; req(); }
   function pick(cx, cy) {
     const r = canvas.getBoundingClientRect();
     const x = Math.round((cx - r.left) / r.width * canvas.width), y = Math.round((cy - r.top) / r.height * canvas.height);
