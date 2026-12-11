@@ -130,7 +130,7 @@
       if (o[n] === val && el.hasAttribute(n) === (val !== false && val !== null && val !== undefined)) continue;
       if (val === false || val === null || val === undefined) { if (/^aria-/.test(ln) && val === false) el.setAttribute(n, 'false'); else el.removeAttribute(n); }
       else if (val === true) el.setAttribute(n, /^aria-/.test(ln) ? 'true' : '');
-      else { var sv2 = String(val); if (n === 'src' && window.__ghDraftRaw && /^assets\/saha\//.test(sv2)) sv2 = window.__ghDraftRaw + sv2; el.setAttribute(n, sv2); }
+      else { var sv2 = String(val); if (n === 'src' && window.__ghDraftImg && /^assets\/saha\//.test(sv2)) window.__ghDraftImg(el, sv2); el.setAttribute(n, sv2); }
     }
     for (var m in o) if (!(m in p) && m.slice(0, 2).toLowerCase() !== 'on' && m !== 'ref') el.removeAttribute(m);
   }
@@ -181,11 +181,14 @@
   var lastGesture = 0;
   ['change', 'input', 'click', 'keydown', 'paste', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (e.isTrusted) lastGesture = Date.now(); }, true); });
   var m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+  // Cloudflare Pages (şirket içi, e-posta kontrollü yayın): kaynak proje sabit
+  var CF = /\.pages\.dev$/i.test(location.hostname) || window.DC_REPO;
+  if (!m && CF) m = [location.hostname, 'AkyapiPlanlama'];
   if (/[?&]duzenle\b/.test(location.search)) { try { _set.call(LS, 'dc_edit', '1'); } catch (e) {} }
   var VIEWER = !!m && !(function () { try { return _get.call(LS, 'gh_token') || _get.call(LS, 'dc_edit'); } catch (e) { return false; } })();
   window.__dcViewer = VIEWER; // görüntüleme modunda 4D'de döşeme seçimi kapalı
   if (VIEWER) { var vs = document.createElement('style'); vs.textContent = 'label:has(input[type=file]){display:none!important}'; document.head.appendChild(vs); }
-  var REPO = m ? { owner: m[1], name: (location.pathname.split('/')[1] || '') } : null;
+  var REPO = m ? (CF ? { owner: 'AkyapiPlanlama', name: 'dudullu-rapor' } : { owner: m[1], name: (location.pathname.split('/')[1] || '') }) : null;
   function token() { try { return _get.call(LS, 'gh_token') || ''; } catch (e) { return ''; } }
   P.getItem = function (k) { if (this === LS && SHARED.test(k) && Object.prototype.hasOwnProperty.call(STORE, k)) return STORE[k]; return _get.call(this, k); };
   P.setItem = function (k, v) {
@@ -231,7 +234,10 @@
     putFile('data/store.json', b64(JSON.stringify(STORE)), 'Rapor verisi güncellendi').then(function () { toast('Taslağa kaydedildi · Yayınlamak için "Raporu Güncelle"', '#2FA866'); }, function (e) { dirty = true; toast(e && /girilmedi/.test(e.message) ? 'Kaydedilmedi · Değişiklik sadece bu bilgisayarda görünür' : 'Kaydedilemedi: ' + e.message, '#C9302C'); });
   }
   window.ghEnabled = function () { return !!REPO; };
-  if (OWNER) window.__ghDraftRaw = 'https://raw.githubusercontent.com/' + REPO.owner + '/' + REPO.name + '/' + DRAFT + '/';
+  // taslakta olup henüz yayınlanmamış saha fotoğrafı: sitede yoksa sahibin anahtarıyla taslaktan çekilir (gizli projede de çalışır)
+  if (OWNER) window.__ghDraftImg = function (el, p) {
+    el.onerror = function () { el.onerror = null; api(p + '?ref=' + DRAFT, { headers: { 'Accept': 'application/vnd.github.raw+json' } }).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) el.src = URL.createObjectURL(b); }).catch(function () {}); };
+  };
   function gh(path, opt) {
     opt = opt || {}; opt.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token() }, opt.headers || {});
     return fetch('https://api.github.com/repos/' + REPO.owner + '/' + REPO.name + path, opt);

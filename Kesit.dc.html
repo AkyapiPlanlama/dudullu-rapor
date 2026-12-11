@@ -184,7 +184,7 @@ body{margin:0}
 const KV_FIX = { '17_1': 2, '18_1': 2, '19_1': 2, '20_1': 1, '18_3': 2, '16_6': 2, '16_7': 2, '8_0': 0 };
 function kvFix(st) { Object.keys(KV_FIX).forEach((k) => { if (KV_FIX[k]) st[k] = KV_FIX[k]; else delete st[k]; }); }
 // yayınlanan linkte (GitHub) anahtarı olmayan izleyici döşeme seçemez
-function kvViewer() { try { if (!/\.github\.io$/i.test(location.hostname)) return false; const ls = window.localStorage; return !(ls.getItem('gh_token') || ls.getItem('dc_edit')); } catch (e) { return false; } }
+function kvViewer() { try { if (!/\.(github\.io|pages\.dev)$/i.test(location.hostname)) return false; const ls = window.localStorage; return !(ls.getItem('gh_token') || ls.getItem('dc_edit')); } catch (e) { return false; } }
 function kvDecode(m) {
   const bin = atob(m.data);
   const u8 = new Uint8Array(bin.length);
